@@ -240,7 +240,8 @@ UI_STRINGS = {
         "chemical_heading": "🛡️ Approved Chemical Composition (Active Ingredient)",
         "dosage_heading": "⚖️ Recommended Dosage",
         "brands_heading": "🏷️ Commercial Brand Names (CIBRC Approved)",
-        "reset_btn": "🔄 Scan Another Crop",
+        "reset_btn": "🔄 Scan Another Crop / Clear",
+        "clear_btn": "🗑️ Clear & Scan Again",
         "severity_speech_prefix": "Infection detected: ",
         "healthy_speech": "The plant is healthy! No chemical treatment required.",
         "invalid_title": "⚠️ No Paddy Crop Detected",
@@ -275,7 +276,8 @@ UI_STRINGS = {
         "chemical_heading": "🛡️ CIBRC ఆమోదిత రసాయన మిశ్రమం (Technical Formulation)",
         "dosage_heading": "⚖️ పిచికారీ చేయవలసిన మోతాదు",
         "brands_heading": "🏷️ మార్కెట్లో దొరికే ప్రముఖ బ్రాండ్లు",
-        "reset_btn": "🔄 మరో ఆకును స్కాన్ చేయండి",
+        "reset_btn": "🔄 మరో ఆకును స్కాన్ చేయండి (క్లియర్)",
+        "clear_btn": "🗑️ క్లియర్ చేసి మళ్లీ స్కాన్ చేయండి",
         "severity_speech_prefix": "తెగులు తీవ్రత స్థాయి: ",
         "healthy_speech": "పైరు ఆరోగ్యంగా ఉంది! ఎటువంటి రసాయన మందులు పిచికారీ చేయవలసిన అవసరం లేదు.",
         "invalid_title": "⚠️ వరి పైరు లేదా ఆకు గుర్తించబడలేదు",
@@ -310,7 +312,8 @@ UI_STRINGS = {
         "chemical_heading": "🛡️ CIBRC ಅನುಮೋದಿತ ರಾಸಾಯನಿಕ ಸಂಯೋಜನೆ (Technical Formulation)",
         "dosage_heading": "⚖️ ಸಿಂಪಡಣೆಯ ಪ್ರಮಾಣ",
         "brands_heading": "🏷️ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಲಭ್ಯವಿರುವ ಪ್ರಮುಖ ಬ್ರಾಂಡ್‌ಗಳು",
-        "reset_btn": "🔄 ಇನ್ನೊಂದು ಎಲೆಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+        "reset_btn": "🔄 ಇನ್ನೊಂದು ಎಲೆಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ (ತೆರವುಗೊಳಿಸಿ)",
+        "clear_btn": "🗑️ ತೆರವುಗೊಳಿಸಿ ಹೊಸ ಎಲೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
         "severity_speech_prefix": "ರೋಗದ ತೀವ್ರತೆಯ ಮಟ್ಟ: ",
         "healthy_speech": "ಬೆಳೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ! ಯಾವುದೇ ರಾಸಾಯನಿಕ ಸಿಂಪಡಣೆ ಅಗತ್ಯವಿಲ್ಲ.",
         "invalid_title": "⚠️ ಭತ್ತದ ಬೆಳೆ ಅಥವಾ ಎಲೆ ಕಂಡುಬಂದಿಲ್ಲ",
@@ -959,6 +962,15 @@ def main():
         st.session_state["triage_answers"] = {}
     if "severity_override" not in st.session_state:
         st.session_state["severity_override"] = None
+    if "uploader_key" not in st.session_state:
+        st.session_state["uploader_key"] = 0
+
+    def reset_scanner():
+        st.session_state["scan_result"] = None
+        st.session_state["triage_answers"] = {}
+        st.session_state["severity_override"] = None
+        st.session_state["uploader_key"] = st.session_state.get("uploader_key", 0) + 1
+        st.rerun()
 
     # -------------------------------------------------------------------------
     # STEP 1: CAMERA SCANNER & IMAGE UPLOAD (SEPARATE BUTTONS FOR PHONE & DESKTOP)
@@ -994,6 +1006,7 @@ def main():
             st.rerun()
 
     image_file = None
+    uploader_id = st.session_state.get("uploader_key", 0)
     if st.session_state["input_method"] == "camera":
         st.markdown(f"""
         <div style="background:#ecfdf5; border:2px solid #10b981; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
@@ -1001,7 +1014,7 @@ def main():
             <div style="color:#047857; font-size:0.85rem; margin-top:2px;">Phone / Webcam live camera mode active</div>
         </div>
         """, unsafe_allow_html=True)
-        camera_img = st.camera_input(label=T['take_photo'], label_visibility="collapsed")
+        camera_img = st.camera_input(label=T['take_photo'], label_visibility="collapsed", key=f"camera_widget_{uploader_id}")
         if camera_img:
             image_file = camera_img
     else:
@@ -1011,7 +1024,7 @@ def main():
             <div style="color:#1d4ed8; font-size:0.85rem; margin-top:2px;">Phone gallery / file storage mode active</div>
         </div>
         """, unsafe_allow_html=True)
-        uploaded_img = st.file_uploader(label=T['upload_fallback'], type=["jpg", "jpeg", "png"], label_visibility="collapsed")
+        uploaded_img = st.file_uploader(label=T['upload_fallback'], type=["jpg", "jpeg", "png"], label_visibility="collapsed", key=f"uploader_widget_{uploader_id}")
         if uploaded_img:
             image_file = uploaded_img
 
@@ -1020,8 +1033,15 @@ def main():
         img_bytes = image_file.getvalue()
         pil_img = Image.open(io.BytesIO(img_bytes))
         
-        # Display Leaf Thumbnail
-        st.image(pil_img, caption="Captured Leaf Specimen", use_container_width=True)
+        # Display Leaf Thumbnail with Quick Clear Button
+        col_thumb, col_clear = st.columns([2.2, 1.8])
+        with col_thumb:
+            st.image(pil_img, caption="Captured Leaf Specimen", use_container_width=True)
+        with col_clear:
+            st.markdown("<div style='padding-top: 18px;'></div>", unsafe_allow_html=True)
+            if st.button(f"{T['clear_btn']}", key="btn_clear_quick", use_container_width=True, type="secondary"):
+                reset_scanner()
+            st.caption("Tap above to clear this photo and scan a new leaf without refreshing.")
 
         if st.session_state["scan_result"] is None:
             with st.spinner("Analyzing foliar pathology... / ఆకును పరీక్షిస్తోంది... / ಎಲೆಯನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ..."):
@@ -1049,10 +1069,15 @@ def main():
                 <p style="font-size: 1.1rem; color: #7f1d1d; margin: 0; font-weight: 600;">{T['invalid_desc']}</p>
             </div>
             """, unsafe_allow_html=True)
-            if st.button(f"🔊 {T['listen_btn']} (Warning)", key="invalid_tts"):
-                inv_audio = generate_tts_audio(T["invalid_desc"], lang_code=cur_lang)
-                if inv_audio:
-                    play_audio_snippet(inv_audio)
+            col_act1, col_act2 = st.columns(2)
+            with col_act1:
+                if st.button(f"🔊 {T['listen_btn']} (Warning)", key="invalid_tts", use_container_width=True):
+                    inv_audio = generate_tts_audio(T["invalid_desc"], lang_code=cur_lang)
+                    if inv_audio:
+                        play_audio_snippet(inv_audio)
+            with col_act2:
+                if st.button(f"{T['clear_btn']}", key="btn_reset_invalid", use_container_width=True, type="primary"):
+                    reset_scanner()
             return
 
         # CASE 2: HEALTHY PADDY CROP
@@ -1068,10 +1093,15 @@ def main():
                 <p style="font-size: 1.15rem; margin-top: 6px;">Confidence: {result['confidence']}% | Plant foliage is clean, vibrant, and pathogen-free</p>
             </div>
             """, unsafe_allow_html=True)
-            if st.button(f"🔊 {T['listen_btn']} (Healthy Report)", key="healthy_tts"):
-                h_audio = generate_tts_audio(T["healthy_speech"], lang_code=cur_lang)
-                if h_audio:
-                    play_audio_snippet(h_audio)
+            col_act1, col_act2 = st.columns(2)
+            with col_act1:
+                if st.button(f"🔊 {T['listen_btn']} (Healthy Report)", key="healthy_tts", use_container_width=True):
+                    h_audio = generate_tts_audio(T["healthy_speech"], lang_code=cur_lang)
+                    if h_audio:
+                        play_audio_snippet(h_audio)
+            with col_act2:
+                if st.button(f"{T['reset_btn']}", key="btn_reset_healthy", use_container_width=True, type="primary"):
+                    reset_scanner()
             return
 
         # CASE 3: UNCERTAIN SCAN (CONFIDENCE < 70% SAFETY THRESHOLD)
@@ -1088,11 +1118,16 @@ def main():
                 <p style="font-size: 1.05rem; color: #78350f; margin: 0; font-weight: 600;">The AI engine detected potential foliar variation, but the prediction confidence ({result['confidence']}%) is below our 70% accuracy safety threshold. To protect your crop and avoid wasteful chemical expenditure, no fungicides are prescribed. Please turn on your camera torch or take a clearer photo in daylight 15–20 cm from the leaf.</p>
             </div>
             """, unsafe_allow_html=True)
-            if st.button(f"🔊 {T['listen_btn']} (Safety Advisory)", key="uncertain_tts"):
-                u_text = "Confidence is below 70 percent threshold. Please turn on your camera torch and retake a clearer photo."
-                u_audio = generate_tts_audio(u_text, lang_code=cur_lang)
-                if u_audio:
-                    play_audio_snippet(u_audio)
+            col_act1, col_act2 = st.columns(2)
+            with col_act1:
+                if st.button(f"🔊 {T['listen_btn']} (Safety Advisory)", key="uncertain_tts", use_container_width=True):
+                    u_text = "Confidence is below 70 percent threshold. Please turn on your camera torch and retake a clearer photo."
+                    u_audio = generate_tts_audio(u_text, lang_code=cur_lang)
+                    if u_audio:
+                        play_audio_snippet(u_audio)
+            with col_act2:
+                if st.button(f"{T['reset_btn']}", key="btn_reset_uncertain", use_container_width=True, type="primary"):
+                    reset_scanner()
             return
 
         # Diagnostic & Confidence Debug Badge for Confirmed Disease
@@ -1282,11 +1317,8 @@ def main():
 
         # Reset button
         st.markdown("<br>", unsafe_allow_html=True)
-        if st.button(T["reset_btn"]):
-            st.session_state["scan_result"] = None
-            st.session_state["triage_answers"] = {}
-            st.session_state["severity_override"] = None
-            st.rerun()
+        if st.button(f"{T['reset_btn']}", key="btn_reset_bottom", use_container_width=True, type="primary"):
+            reset_scanner()
 
 if __name__ == "__main__":
     main()
