@@ -786,9 +786,176 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
         }
 
 # -----------------------------------------------------------------------------
+# CINEMATIC NON-AI OPENING ANIMATION (KODACHROME 5207 COLOR GRADE)
+# -----------------------------------------------------------------------------
+def render_cinematic_opening_splash(auto_dismiss_seconds: float = 3.8):
+    """
+    Renders an authentic, non-AI filmic opening animation on website launch.
+    Text:
+      Top:    Agriculture is survival
+      Middle: for
+      Bottom: better future
+    Color grading: Kodak 5207 tone curve, loamy soil, unbleached linen, raw terracotta, harvest gold.
+    """
+    st.markdown(f"""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+    .paddy-splash-overlay {{
+        position: fixed;
+        inset: 0;
+        z-index: 9999999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 45%, #182014 0%, #0d130a 50%, #060905 100%);
+        box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.9);
+        animation: splashFadeOut 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: {auto_dismiss_seconds}s;
+        pointer-events: auto;
+        font-family: 'Playfair Display', Georgia, serif;
+        overflow: hidden;
+    }}
+
+    @keyframes splashFadeOut {{
+        0% {{ opacity: 1; visibility: visible; transform: scale(1); }}
+        99% {{ opacity: 0; visibility: visible; transform: scale(1.02); }}
+        100% {{ opacity: 0; visibility: hidden; pointer-events: none; display: none; }}
+    }}
+
+    .paddy-grain-layer {{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.045;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }}
+
+    .paddy-dawn-ray {{
+        position: absolute;
+        top: -20%;
+        left: -20%;
+        width: 140%;
+        height: 140%;
+        background: radial-gradient(circle at 50% 40%, rgba(229, 184, 105, 0.12) 0%, transparent 60%);
+        pointer-events: none;
+        animation: dawnPulse 5s ease-in-out infinite alternate;
+    }}
+
+    @keyframes dawnPulse {{
+        0% {{ opacity: 0.7; transform: scale(0.98); }}
+        100% {{ opacity: 1.0; transform: scale(1.03); }}
+    }}
+
+    .paddy-text-top {{
+        opacity: 0;
+        font-size: clamp(2rem, 5vw, 4.2rem);
+        font-weight: 400;
+        color: #f4efe6;
+        letter-spacing: 0.06em;
+        line-height: 1.1;
+        text-align: center;
+        text-shadow: 0 0 30px rgba(244, 239, 230, 0.25);
+        animation: textRise 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.3s;
+    }}
+
+    .paddy-text-mid {{
+        opacity: 0;
+        font-size: clamp(1.4rem, 3.2vw, 2.5rem);
+        font-style: italic;
+        font-weight: 400;
+        color: #cca174;
+        letter-spacing: 0.18em;
+        margin: 0.6rem 0;
+        position: relative;
+        animation: textBloom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.9s;
+    }}
+    .paddy-text-mid::before, .paddy-text-mid::after {{
+        content: '';
+        display: inline-block;
+        width: 32px;
+        height: 1px;
+        background: rgba(204, 161, 116, 0.35);
+        vertical-align: middle;
+        margin: 0 16px;
+    }}
+
+    .paddy-text-bot {{
+        opacity: 0;
+        font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+        font-weight: 600;
+        color: #e5b869;
+        letter-spacing: 0.05em;
+        line-height: 1.1;
+        text-align: center;
+        text-shadow: 0 0 35px rgba(229, 184, 105, 0.35), 0 0 70px rgba(184, 134, 58, 0.18);
+        animation: textRise 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 1.4s;
+    }}
+
+    .paddy-skip-hint {{
+        opacity: 0;
+        margin-top: 2.2rem;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #8c9886;
+        animation: textRise 1.0s ease forwards;
+        animation-delay: 2.0s;
+        cursor: pointer;
+        padding: 6px 18px;
+        border: 1px solid rgba(212, 163, 89, 0.25);
+        border-radius: 999px;
+        background: rgba(18, 24, 16, 0.6);
+        transition: all 0.3s ease;
+    }}
+    .paddy-skip-hint:hover {{
+        background: rgba(212, 163, 89, 0.15);
+        color: #f4efe6;
+        border-color: rgba(212, 163, 89, 0.5);
+    }}
+
+    @keyframes textRise {{
+        0% {{ opacity: 0; transform: translateY(22px); filter: blur(6px); }}
+        100% {{ opacity: 1; transform: translateY(0); filter: blur(0); }}
+    }}
+
+    @keyframes textBloom {{
+        0% {{ opacity: 0; transform: translateY(14px) scale(0.92); filter: blur(4px); }}
+        100% {{ opacity: 0.95; transform: translateY(0) scale(1); filter: blur(0); }}
+    }}
+    </style>
+
+    <div class="paddy-splash-overlay" id="paddySplashOverlay" onclick="this.style.display='none';">
+        <div class="paddy-grain-layer"></div>
+        <div class="paddy-dawn-ray"></div>
+        
+        <div style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; padding: 0 1.5rem;">
+            <div class="paddy-text-top">Agriculture is survival</div>
+            <div class="paddy-text-mid">for</div>
+            <div class="paddy-text-bot">better future</div>
+            <div class="paddy-skip-hint" onclick="document.getElementById('paddySplashOverlay').style.display='none';">
+                Entering PaddyGuard • Tap to skip
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# -----------------------------------------------------------------------------
 # MAIN APPLICATION FLOW
 # -----------------------------------------------------------------------------
 def main():
+    # Opening Website Splash Animation (Authentic Non-AI Film Grading)
+    if "splash_shown" not in st.session_state:
+        st.session_state["splash_shown"] = True
+        render_cinematic_opening_splash(auto_dismiss_seconds=3.8)
+
     # 1. TOP HEADER & PROMINENT LANGUAGE SELECTOR
     top_col1, top_col2 = st.columns([2.5, 1.2])
     
