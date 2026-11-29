@@ -1,0 +1,1235 @@
+{
+  "invalid_specimen": {
+    "group": "Invalid",
+    "disease_key": "invalid_specimen",
+    "english": "Not a Paddy Crop / Leaf",
+    "telugu": "వరి పైరు లేదా ఆకు కాదు (మనిషి / ఇతర వస్తువులు)",
+    "kannada": "ಭತ್ತದ ಬೆಳೆ ಅಥವಾ ಎಲೆ ಅಲ್ಲ (ವ್ಯಕ್ತಿ / ಇತರ ವಸ್ತುಗಳು)",
+    "chemical_cibrc": "No chemicals required. Please scan an authentic agricultural paddy crop specimen.",
+    "dosage": "N/A",
+    "brands": [],
+    "questions": []
+  },
+  "healthy": {
+    "group": "Healthy",
+    "disease_key": "healthy",
+    "english": "Healthy Plant (No Infection)",
+    "telugu": "ఆరోగ్యకరమైన పంట (Aarogyakaramaina Panta)",
+    "kannada": "ಆರೋಗ್ಯಕರ ಬೆಳೆ (Aarogyakara Bele)",
+    "chemical_cibrc": "No chemical required. Crop is healthy. Maintain regular NPK balance and proper water level.",
+    "dosage": "Standard balanced agronomy",
+    "brands": [
+      "Bio-stimulants optional (e.g., Seaweed extract, Panchagavya)"
+    ],
+    "questions": []
+  },
+  "uncertain": {
+    "group": "Uncertain",
+    "disease_key": "uncertain",
+    "english": "Uncertain Scan (Confidence < 70% Safety Threshold)",
+    "telugu": "నిర్ధారణ కాలేదు (తక్కువ స్పష్టత < 70%)",
+    "kannada": "ಅನಿಶ್ಚಿತ ಸ್ಕ್ಯಾನ್ (ಸ್ಪಷ್ಟತೆಯ ಕೊರತೆ < 70%)",
+    "chemical_cibrc": "Confidence is below the 70% threshold. Do not spray chemicals. Retake photo with torch on.",
+    "dosage": "Retake clear photo",
+    "brands": [],
+    "questions": []
+  },
+  "rice_blast": {
+    "group": "Fungal",
+    "disease_key": "rice_blast",
+    "folder": "01_Fungal_Rice_Blast_Magnaporthe_oryzae",
+    "english": "Rice Blast",
+    "telugu": "అగ్గి తెగులు (Aggi Tegulu)",
+    "kannada": "ಬೆಂಕಿ ರೋಗ (Benki Roga)",
+    "scientific_name": "Magnaporthe oryzae (Pyricularia oryzae)",
+    "chemical_cibrc": "Tricyclazole 75% WP - The absolute gold-standard systemic fungicide. Highly effective preventative against neck blast.",
+    "dosage": "120 g / Acre in 200 L water",
+    "brands": [
+      "బీమ్ / బాణ"
+    ],
+    "questions": [
+      {
+        "en": "Are you seeing black breakage at the neck of the panicle?",
+        "te": "కంకి మెడ భాగం నల్లబడి విరిగిపోతోందా?",
+        "kn": "ತೆನೆಯ ಕುತ್ತಿಗೆ ಭಾಗ ಕಪ್ಪಾಗಿ ಮುರಿದು ಬಿದ್ದಿದೆಯೇ?"
+      },
+      {
+        "en": "Did night temperatures drop below 20°C with heavy dew?",
+        "te": "రాత్రి పూట చలి ఎక్కువగా ఉండి పొగమంచు పడుతోందా?",
+        "kn": "ರಾತ್ರಿ ತಂಪು ಹೆಚ್ಚಾಗಿ ಮಂಜು ಕವಿಯುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Boot leaf stage and 10% panicle emergence. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "brown_spot": {
+    "group": "Fungal",
+    "disease_key": "brown_spot",
+    "folder": "02_Fungal_Brown_Spot_Bipolaris_oryzae",
+    "english": "Brown Spot",
+    "telugu": "ఆకు మచ్చ తెగులు (Aaku Macha Tegulu)",
+    "kannada": "ಕಂದು ಚುಕ್ಕೆ ರೋಗ (Kandu Chukke Roga)",
+    "scientific_name": "Bipolaris oryzae (Cochliobolus miyabeanus)",
+    "chemical_cibrc": "Propiconazole 25% EC - Also apply 20 kg MOP (Potash) per acre to correct potassium deficiency in the soil.",
+    "dosage": "200 ml / Acre in 200 L water",
+    "brands": [
+      "టిల్ట్"
+    ],
+    "questions": [
+      {
+        "en": "Have you applied Potash (MOP) to the soil this season?",
+        "te": "ఈ పంట కాలంలో పొటాష్ ఎరువు వేశారా?",
+        "kn": "ಈ ಹಂಗಾಮಿನಲ್ಲಿ ಪೊಟ್ಯಾಷ್ ಗೊಬ್ಬರ ಹಾಕಿದ್ದೀರಾ?"
+      }
+    ],
+    "agronomic_advice": "Apply at At first appearance of spots on foliage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "sheath_blight": {
+    "group": "Fungal",
+    "disease_key": "sheath_blight",
+    "folder": "03_Fungal_Sheath_Blight_Rhizoctonia_solani",
+    "english": "Sheath Blight",
+    "telugu": "పాముపొడ తెగులు (Paamu Poda Tegulu)",
+    "kannada": "ಹಾವು ಮಚ್ಚೆ ರೋಗ (Haavu Machche Roga) / ಎಲೆ ಕವಚದ ಕೊಳೆ ರೋಗ",
+    "scientific_name": "Rhizoctonia solani",
+    "chemical_cibrc": "Validamycin 3% L OR Thifluzamide 24% SC - Direct spray towards the stem base and leaf sheaths at water level.",
+    "dosage": "Validamycin: 500 ml/Acre | Thifluzamide: 150 ml/Acre",
+    "brands": [
+      "పులిజర్"
+    ],
+    "questions": [
+      {
+        "en": "Is your field densely planted with excessive standing water?",
+        "te": "పొలంలో పిలకలు బాగా దట్టంగా ఉండి నీరు ఎక్కువగా నిలిచి ఉందా?",
+        "kn": "ಗಿಡಗಳು ಅತಿಯಾದ ಒತ್ತಾಗಿದ್ದು ಗದ್ದೆಯಲ್ಲಿ ಸದಾ ನೀರು ನಿಂತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Tillering to panicle initiation stage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "sheath_rot": {
+    "group": "Fungal",
+    "disease_key": "sheath_rot",
+    "folder": "04_Fungal_Sheath_Rot_Sarocladium_oryzae",
+    "english": "Sheath Rot",
+    "telugu": "పొట్ట కుళ్ళు తెగులు (Potta Kullu Tegulu)",
+    "kannada": "ತೆನೆ ಕೊಳೆ ರೋಗ (Tene Kole Roga)",
+    "scientific_name": "Sarocladium oryzae",
+    "chemical_cibrc": "Hexaconazole 5% SC - Ensure flag leaves and uppermost sheaths are thoroughly covered.",
+    "dosage": "400 ml / Acre in 200 L water",
+    "brands": [
+      "కంటాఫ్"
+    ],
+    "questions": [
+      {
+        "en": "Are young panicles struggling to emerge from the leaf sheath?",
+        "te": "వరి వెన్నులు బయటకు రాలేక తొడుగు లోపలే చిక్కుకుంటున్నాయా?",
+        "kn": "ತೆನೆಗಳು ಎಲೆ ಕವಚದೊಳಗಿಂದ ಹೊರಬರಲು ಕಷ್ಟಪಡುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray at booting stage prior to panicle emergence. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "false_smut": {
+    "group": "Fungal",
+    "disease_key": "false_smut",
+    "folder": "05_Fungal_False_Smut_Ustilaginoidea_virens",
+    "english": "False Smut",
+    "telugu": "కాటిక తెగులు (Kaatika Tegulu) / లడ్డూ తెగులు (Laddu Tegulu)",
+    "kannada": "ಕಾಡಿಗೆ ರೋಗ (Kaadige Roga) / ಹಸಿರು ಕಾಡಿಗೆ ರೋಗ",
+    "scientific_name": "Ustilaginoidea virens (Villosiclava virens)",
+    "chemical_cibrc": "Copper Oxychloride 50% WP - Cannot be cured after spore balls appear; must be sprayed preventatively at booting.",
+    "dosage": "500 g / Acre in 200 L water",
+    "brands": [
+      "బ్లైటాక్స్"
+    ],
+    "questions": [
+      {
+        "en": "Are you currently in the boot-leaf stage with heavy rainfall?",
+        "te": "పంట ప్రస్తుతం పొట్ట దశలో ఉందా మరియు చిరుజల్లులు పడుతున్నాయా?",
+        "kn": "ಬೆಳೆ ಈಗ ಬೂಟ್ ಎಲೆ ಹಂತದಲ್ಲಿದ್ದು ಮಳೆ ಬರುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Mandatory spray at 50% boot-leaf stage before panicle emerges. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "bakanae": {
+    "group": "Fungal",
+    "disease_key": "bakanae",
+    "folder": "06_Fungal_Bakanae_Fusarium_fujikuroi",
+    "english": "Bakanae Disease (Foolish Seedling)",
+    "telugu": "వెర్రి కంకి తెగులు (Verri Kanki Tegulu) / బకనే తెగులు",
+    "kannada": "ಹುಚ್ಚು ಸಸಿ ರೋಗ (Huchchu Sasi Roga) / ಬಕಾನೆ ರೋಗ",
+    "scientific_name": "Fusarium fujikuroi (Gibberella fujikuroi)",
+    "chemical_cibrc": "Carbendazim 50% WP (Seed Treatment) - Bakanae is seed-borne. Routine seed treatment provides complete control.",
+    "dosage": "Treat seed stock before soaking",
+    "brands": [
+      "బావిస్టిన్ విత్తన శుద్ధి"
+    ],
+    "questions": [
+      {
+        "en": "Did you treat your paddy seeds with fungicide before sowing?",
+        "te": "విత్తనాలు చల్లే ముందు మందుతో విత్తన శుద్ధి చేశారా?",
+        "kn": "ಬಿತ್ತನೆ ಮಾಡುವ ಮೊದಲು ಬೀಜೋಪಚಾರ ಮಾಡಿದ್ದೀರಾ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Seed treatment prior to nursery broadcasting. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "stem_rot": {
+    "group": "Fungal",
+    "disease_key": "stem_rot",
+    "folder": "07_Fungal_Stem_Rot_Sclerotium_oryzae",
+    "english": "Stem Rot",
+    "telugu": "కాండం కుళ్ళు తెగులు (Kaandam Kullu Tegulu)",
+    "kannada": "ಕಾಂಡ ಕೊಳೆ ರೋಗ (Kaanda Kole Roga)",
+    "scientific_name": "Sclerotium oryzae (Nakataea oryzae)",
+    "chemical_cibrc": "Hexaconazole 5% EC - Drain standing water immediately from field to aerate stem base.",
+    "dosage": "400 ml / Acre",
+    "brands": [
+      "కంటాఫ్"
+    ],
+    "questions": [
+      {
+        "en": "If you split the stem, do you see tiny black mustard-seed bodies inside?",
+        "te": "కాండం చీల్చినప్పుడు లోపల ఆవగింజల వంటి నల్లటి గింజలు కనిపిస్తున్నాయా?",
+        "kn": "ಕಾಂಡ ಸೀಳಿದಾಗ ಒಳಗೆ ಸಾಸಿವೆ ಕಾಳಿನಂತಹ ಕಪ್ಪು ಕಣಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray at maximum tillering stage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "narrow_brown_spot": {
+    "group": "Fungal",
+    "disease_key": "narrow_brown_spot",
+    "folder": "08_Fungal_Narrow_Brown_Leaf_Spot_Cercospora_janseana",
+    "english": "Narrow Brown Leaf Spot",
+    "telugu": "సన్నపాటి గోధుమ రంగు మచ్చ తెగులు (Sannapaati Godhuma Rangu)",
+    "kannada": "ಕಿರಿದಾದ ಕಂದು ಚುಕ್ಕೆ ರೋಗ (Kiridaada Kandu Chukke Roga)",
+    "scientific_name": "Cercospora janseana",
+    "chemical_cibrc": "Propiconazole 25% EC - Systemic triazole provides complete curative foliar coverage.",
+    "dosage": "200 ml / Acre",
+    "brands": [
+      "Propiconazole 25% EC"
+    ],
+    "questions": [
+      {
+        "en": "Are the spots strictly thin parallel lines between the veins?",
+        "te": "మచ్చలు ఆకు ఈనెల మధ్య సన్నటి గీతల వలె మాత్రమే ఉన్నాయా?",
+        "kn": "ಮಚ್ಚೆಗಳು ಎಲೆಯ ನರಗಳ ನಡುವೆ ಕಿರಿದಾದ ಗೆರೆಗಳಂತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Apply at boot stage or early heading. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "leaf_smut": {
+    "group": "Fungal",
+    "disease_key": "leaf_smut",
+    "folder": "09_Fungal_Leaf_Smut_Entyloma_oryzae",
+    "english": "Leaf Smut",
+    "telugu": "ఆకు కాటిక తెగులు (Aaku Kaatika Tegulu)",
+    "kannada": "ಎಲೆ ಕಾಡಿಗೆ ರೋಗ (Ele Kaadige Roga)",
+    "scientific_name": "Entyloma oryzae",
+    "chemical_cibrc": "Azoxystrobin 18.2% + Difenoconazole 11.4% SC - Broad-spectrum combination restores healthy leaf greening.",
+    "dosage": "200 ml / Acre",
+    "brands": [
+      "కస్టోడియా"
+    ],
+    "questions": [
+      {
+        "en": "Do the black spots rub off like dirt or are they embedded in the leaf?",
+        "te": "నల్లటి మచ్చలు తుడిస్తే పోతాయా లేక ఆకు కణజాలంలోనే ఉన్నాయా?",
+        "kn": "ಕಪ್ಪು ಚುಕ್ಕೆಗಳು ಒರೆಸಿದರೆ ಹೋಗುತ್ತವೆಯಾ ಅಥವಾ ಎಲೆಯೊಳಗೇ ಇವೆಯಾ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Foliar spray at early lesion development. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "stackburn": {
+    "group": "Fungal",
+    "disease_key": "stackburn",
+    "folder": "10_Fungal_Stackburn_Alternaria_padwickii",
+    "english": "Stackburn Disease",
+    "telugu": "గింజ మచ్చ తెగులు (Ginja Macha Tegulu)",
+    "kannada": "ಬೀಜದ ಮೇಲಿನ ಚುಕ್ಕೆ (Beejada Melina Chukke)",
+    "scientific_name": "Alternaria padwickii (Trichoconiella padwickii)",
+    "chemical_cibrc": "Carbendazim 12% + Mancozeb 63% WP - Prevents fungal grain discoloration and ensures high market grain grade.",
+    "dosage": "400 g / Acre",
+    "brands": [
+      "సాఫ్"
+    ],
+    "questions": [
+      {
+        "en": "Are you seeing discoloration on developing grains?",
+        "te": "వరి గింజలపై నల్లటి లేదా గోధుమ రంగు మచ్చలు వస్తున్నాయా?",
+        "kn": "ಬೆಳೆಯುತ್ತಿರುವ ಕಾಳುಗಳ ಮೇಲೆ ಕಂದು ಬಣ್ಣದ ಚುಕ್ಕೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray at heading stage to protect panicle grains. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "crown_sheath_rot": {
+    "group": "Fungal",
+    "disease_key": "crown_sheath_rot",
+    "folder": "11_Fungal_Crown_Sheath_Rot_Gaeumannomyces_graminis",
+    "english": "Crown Sheath Rot",
+    "telugu": "మొదలు కుళ్ళు తెగులు (Modalu Kullu Tegulu)",
+    "kannada": "ಬುಡದ ಕವಚ ಕೊಳೆ ರೋಗ (Budada Kavacha Kole Roga)",
+    "scientific_name": "Gaeumannomyces graminis var. graminis",
+    "chemical_cibrc": "Thifluzamide 24% SC - Ensure spray nozzle is positioned low towards the root crown.",
+    "dosage": "150 ml / Acre",
+    "brands": [
+      "పులిజర్"
+    ],
+    "questions": [
+      {
+        "en": "Is the black rot concentrated specifically at the root crown at ground level?",
+        "te": "మొదలు నల్లబడటం నేల మట్టం వద్ద మాత్రమే ఎక్కువగా ఉందా?",
+        "kn": "ಕಪ್ಪು ಕೊಳೆತ ಮಣ್ಣಿನ ಬುಡ ಭಾಗದಲ್ಲಿ ಮಾತ್ರ ಹೆಚ್ಚಾಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Direct base spray at crown level. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "bacterial_leaf_blight": {
+    "group": "Bacterial",
+    "disease_key": "bacterial_leaf_blight",
+    "folder": "12_Bacterial_Leaf_Blight_Xanthomonas_oryzae",
+    "english": "Bacterial Leaf Blight (BLB)",
+    "telugu": "బ్యాక్టీరియా ఆకు ఎండు తెగులు (Bacteria Aaku Endu Tegulu)",
+    "kannada": "ದುಂಡಾಣು ಎಲೆ ಕಮರುವ ರೋಗ (Dundaanu Ele Kamaruva Roga)",
+    "scientific_name": "Xanthomonas oryzae pv. oryzae",
+    "chemical_cibrc": "Copper Hydroxide 77% WP + Bronopol 20% WP - CRITICAL REGULATION: Streptocycline is completely phased out by CIBRC. Do NOT apply Urea fertilizer as excess nitrogen accelerates blight.",
+    "dosage": "Copper Hydroxide: 400 g + Bronopol: 100 g / Acre",
+    "brands": [
+      "కోసైడ్ + బ్రోనోపోల్"
+    ],
+    "questions": [
+      {
+        "en": "Did you apply top-dressing Urea fertilizer in the last 7 days?",
+        "te": "గడిచిన వారం రోజుల్లో పొలానికి యూరియా ఎరువు వేశారా?",
+        "kn": "ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಗದ್ದೆಗೆ ಯೂರಿಯಾ ಗೊಬ್ಬರ ಹಾಕಿದ್ದೀರಾ?"
+      },
+      {
+        "en": "Are the yellow drying stripes distinctly wavy along the leaf edges?",
+        "te": "ఆకు అంచుల వెంబడి ఎండిపోవడం అలల ఆకారంలో ఉందా?",
+        "kn": "ಎಲೆಯ ಅಂಚುಗಳು ಅಲೆಯಾಕಾರದಲ್ಲಿ ಹಳದಿಯಾಗಿ ಒಣಗುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at At initial onset of wavy leaf margins. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "bacterial_leaf_streak": {
+    "group": "Bacterial",
+    "disease_key": "bacterial_leaf_streak",
+    "folder": "13_Bacterial_Leaf_Streak_Xanthomonas_oryzicola",
+    "english": "Bacterial Leaf Streak (BLS)",
+    "telugu": "బ్యాక్టీరియా ఆకు చారల తెగులు (Bacteria Aaku Chaarala)",
+    "kannada": "ದುಂಡಾಣು ಎಲೆ ಗೆರೆ ರೋಗ (Dundaanu Ele Gere Roga)",
+    "scientific_name": "Xanthomonas oryzae pv. oryzicola",
+    "chemical_cibrc": "Copper Oxychloride 50% WP - Avoid field working during morning dew to prevent mechanical bacterial spread.",
+    "dosage": "500 g / Acre in 200 L water",
+    "brands": [
+      "Copper Oxychloride 50% WP"
+    ],
+    "questions": [
+      {
+        "en": "Do you see tiny golden-yellow beads of bacterial slime on the leaf in morning?",
+        "te": "ఉదయం పూట ఆకులపై పసుపు రంగు జిగురు చుక్కలు కనిపిస్తున్నాయా?",
+        "kn": "ಮುಂಜಾನೆ ಎಲೆಗಳ ಮೇಲೆ ಹಳದಿ ಬಣ್ಣದ ಅಂಟಿನ ಹನಿಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray immediately upon noticing interveinal streaks. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "bacterial_panicle_blight": {
+    "group": "Bacterial",
+    "disease_key": "bacterial_panicle_blight",
+    "folder": "14_Bacterial_Panicle_Blight_Burkholderia_glumae",
+    "english": "Bacterial Panicle Blight",
+    "telugu": "బ్యాక్టీరియా కంకి కుళ్ళు తెగులు (Bacteria Kanki Kullu)",
+    "kannada": "ಬ್ಯಾಕ್ಟೀರಿಯಾ ತೆನೆ ಕೊಳೆ ರೋಗ (Bacteria Tene Kole Roga)",
+    "scientific_name": "Burkholderia glumae",
+    "chemical_cibrc": "Kasugamycin 3% + Copper Oxychloride 45% WP - Provides dual protection against bacterial blight and fungal grain blast.",
+    "dosage": "400 g / Acre in 200 L water",
+    "brands": [
+      "Kasugamycin 3% + Copper Oxychloride 45% WP"
+    ],
+    "questions": [
+      {
+        "en": "Are the panicles standing straight up instead of drooping with grain weight?",
+        "te": "కంకులు బరువుతో వంగిపోకుండా నిటారుగా నిలబడి ఉన్నాయా?",
+        "kn": "ತೆನೆಗಳು ಕಾಳುಗಳ ತೂಕದಿಂದ ಬಾಗದೆ ನೆಟ್ಟಗೆ ನಿಂತಿರುತ್ತವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Apply at 10% panicle emergence. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "bacterial_foot_rot": {
+    "group": "Bacterial",
+    "disease_key": "bacterial_foot_rot",
+    "folder": "15_Bacterial_Foot_Rot_Erwinia_chrysanthemi",
+    "english": "Bacterial Foot Rot",
+    "telugu": "బ్యాక్టీరియా మొదలు కుళ్ళు తెగులు (Bacteria Modalu Kullu)",
+    "kannada": "ದುಂಡಾಣು ಕಾಂಡದ ಬುಡ ಕೊಳೆ ರೋಗ (Dundaanu Kaandada Buda Kole)",
+    "scientific_name": "Dickeya zeae (formerly Erwinia chrysanthemi pv. zeae)",
+    "chemical_cibrc": "Bleaching Powder (Chlorination) + Copper Hydroxide - Chlorination sanitizes water and arrests systemic bacterial penetration.",
+    "dosage": "Broadcast 2 kg bleaching powder in standing irrigation water",
+    "brands": [
+      "ఎకరానికి 2 కేజీలు + కాపర్ హైడ్రాక్సైడ్ మొదళ్ళ స్ప్రే"
+    ],
+    "questions": [
+      {
+        "en": "Do the pulled tillers produce a pungent, rotting odor?",
+        "te": "ఊడివచ్చిన పిలకల మొదలు నుండి మురుగు వాసన వస్తోందా?",
+        "kn": "ಕಿತ್ತುಬಂದ ಸಸಿಗಳ ಬುಡದಿಂದ ಕೊಳೆತ ದುರ್ವಾಸನೆ ಬರುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at At first detection of foul-smelling rotting tillers. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "rice_tungro": {
+    "group": "Viral",
+    "disease_key": "rice_tungro",
+    "folder": "16_Viral_Rice_Tungro_Virus_RTBV_RTSV",
+    "english": "Rice Tungro Disease",
+    "telugu": "తుంగ్రో వైరస్ తెగులు (Tungro Virus Tegulu)",
+    "kannada": "ತುಂಗ್ರೊ ರೋಗ (Tungro Roga)",
+    "scientific_name": "RTBV + RTSV (Vector: Green Leafhopper - Nephotettix virescens)",
+    "chemical_cibrc": "Triflumezopyrim 10% SC OR Dinotefuran 20% SG - VIRAL LOGIC: Chemical kills vector insect only. Rogue out (destroy) severely infected stunted yellow hills.",
+    "dosage": "Triflumezopyrim: 94 ml / Acre | Dinotefuran: 80 g / Acre",
+    "brands": [
+      "ఓషిన్"
+    ],
+    "questions": [
+      {
+        "en": "Do you see small wedge-shaped green insects jumping when you brush through the crop?",
+        "te": "పైరు కదిలించినప్పుడు చిన్న పచ్చటి దీపపు పురుగులు ఎగురుతున్నాయా?",
+        "kn": "ಬೆಳೆಯನ್ನು ಅಲ್ಲಾಡಿಸಿದಾಗ ಸಣ್ಣ ಹಸಿರು ಜಿಗಿಹುಳುಗಳು ಹಾರಾಡುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Immediate application upon seeing leafhoppers or yellow-orange foliage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "grassy_stunt": {
+    "group": "Viral",
+    "disease_key": "grassy_stunt",
+    "folder": "17_Viral_Rice_Grassy_Stunt_Virus_RGSV",
+    "english": "Rice Grassy Stunt Virus (RGSV)",
+    "telugu": "గడ్డి గుబురు వైరస్ తెగులు (Gaddi Guburu Virus Tegulu)",
+    "kannada": "ಹುಲ್ಲಿನಂತಾಗುವ ರೋಗ (Hullinantaaguva Roga)",
+    "scientific_name": "Rice grassy stunt virus (Vector: Brown Planthopper - Nilaparvata lugens)",
+    "chemical_cibrc": "Pymetrozine 50% WG - Causes immediate feeding paralysis in hoppers, halting viral transmission across healthy plants.",
+    "dosage": "120 g / Acre in 200 L water",
+    "brands": [
+      "చెస్"
+    ],
+    "questions": [
+      {
+        "en": "Are there brown hoppers swarming around the waterline at the base of the stems?",
+        "te": "మొక్కల మొదళ్ళ వద్ద నీటి మట్టం దగ్గర గోధుమ రంగు సుడి దోమలు ఉన్నాయా?",
+        "kn": "ಬುಡ ಭಾಗದಲ್ಲಿ ನೀರಿನ ಮಟ್ಟದ ಹತ್ತಿರ ಕಂದು ಜಿಗಿಹುಳುಗಳಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at At first detection of BPH nymphs at base of hills. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "ragged_stunt": {
+    "group": "Viral",
+    "disease_key": "ragged_stunt",
+    "folder": "18_Viral_Rice_Ragged_Stunt_Virus_RRSV",
+    "english": "Rice Ragged Stunt Virus (RRSV)",
+    "telugu": "ఆకులు ముడత పడే తెగులు (Aakulu Mudata Pade Tegulu)",
+    "kannada": "ಮುದುಡಿದ ಗಿಡ್ಡ ರೋಗ (Mududida Gidda Roga)",
+    "scientific_name": "Rice ragged stunt virus (Vector: Brown Planthopper)",
+    "chemical_cibrc": "Pymetrozine 50% WG OR Triflumezopyrim 10% SC - Eradicates BPH vector before ragged stunting spreads field-wide.",
+    "dosage": "120 g / Acre",
+    "brands": [
+      "Pymetrozine 50% WG OR Triflumezopyrim 10% SC"
+    ],
+    "questions": [
+      {
+        "en": "Are leaf edges notched or torn like saw-teeth?",
+        "te": "ఆకుల అంచులు రంపపు పళ్ళ వలె చిరిగి ఉన్నాయా?",
+        "kn": "ಎಲೆಯ ಅಂಚುಗಳು ಗರಗಸದ ಹಲ್ಲಿನಂತೆ ಹರಿದಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Target spray at base of hills. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "stripe_virus": {
+    "group": "Viral",
+    "disease_key": "stripe_virus",
+    "folder": "19_Viral_Rice_Stripe_Virus_RSV",
+    "english": "Rice Stripe Virus (RSV)",
+    "telugu": "ఆకు చారల వైరస్ తెగులు (Aaku Chaarala Virus Tegulu)",
+    "kannada": "ಎಲೆ ಗೆರೆ ವೈರಸ್ ರೋಗ (Ele Gere Virus Roga)",
+    "scientific_name": "Rice stripe tenuivirus (Vector: Small Brown Planthopper)",
+    "chemical_cibrc": "Dinotefuran 20% SG - Systemic neonicotinoid protects against Small Brown Planthopper vectors.",
+    "dosage": "80 g / Acre in 200 L water",
+    "brands": [
+      "ఓషిన్"
+    ],
+    "questions": [
+      {
+        "en": "Are young leaves curling into spirals without unrolling?",
+        "te": "లేత ఆకులు విచ్చుకోకుండా ముడుచుకుపోతున్నాయా?",
+        "kn": "ಹೊಸ ಎಲೆಗಳು ಬಿಚ್ಚಿಕೊಳ್ಳದೆ ತಿರುಚಿಕೊಳ್ಳುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray at seedling / early tillering stage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "yellow_mottle": {
+    "group": "Viral",
+    "disease_key": "yellow_mottle",
+    "folder": "20_Viral_Rice_Yellow_Mottle_Virus_RYMV",
+    "english": "Rice Yellow Mottle Virus (RYMV)",
+    "telugu": "పసుపు మచ్చల వైరస్ తెగులు (Pasupu Machala Virus Tegulu)",
+    "kannada": "ಹಳದಿ ಮಚ್ಚೆ ವೈರಸ್ ರೋಗ (Haladi Machche Virus Roga)",
+    "scientific_name": "Rice yellow mottle sobemovirus (Vector: Chrysomelid beetles)",
+    "chemical_cibrc": "Lambda-Cyhalothrin 5% EC - Contact pyrethroid eliminates flea beetles transmitting the virus.",
+    "dosage": "200 ml / Acre",
+    "brands": [
+      "కరాటే"
+    ],
+    "questions": [
+      {
+        "en": "Do you see small shiny flea beetles chewing tiny holes in the leaves?",
+        "te": "ఆకులపై చిన్న చిన్న రంధ్రాలు చేస్తూ పెంకు పురుగులు కనిపిస్తున్నాయా?",
+        "kn": "ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ ರಂಧ್ರಗಳನ್ನು ಕೊರೆಯುವ ದುಂಬಿಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray upon noticing beetle feeding holes on leaves. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "rice_dwarf": {
+    "group": "Viral",
+    "disease_key": "rice_dwarf",
+    "folder": "21_Viral_Rice_Dwarf_Virus_RDV",
+    "english": "Rice Dwarf Virus (RDV)",
+    "telugu": "పొట్టి వైరస్ తెగులు (Potti Virus Tegulu)",
+    "kannada": "ಗಿಡ್ಡ ವೈರಸ್ ರೋಗ (Gidda Virus Roga) / ಕುಬ್ಜ ರೋಗ",
+    "scientific_name": "Rice dwarf phytoreovirus (Vector: Green Rice Leafhopper)",
+    "chemical_cibrc": "Flonicamid 50% WG - Specialized selective feeding blocker; safe for beneficial predatory spiders.",
+    "dosage": "60 g / Acre",
+    "brands": [
+      "ఉలాలా"
+    ],
+    "questions": [
+      {
+        "en": "Are there lines of white dots following the leaf veins?",
+        "te": "ఆకు ఈనెల వెంబడి తెల్లటి చుక్కల వరుసలు కనిపిస్తున్నాయా?",
+        "kn": "ಎಲೆಯ ನರಗಳ ಮೇಲೆ ಬಿಳಿ ಚುಕ್ಕೆಗಳ ಸಾಲುಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray upon leafhopper detection. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "hoja_blanca": {
+    "group": "Viral",
+    "disease_key": "hoja_blanca",
+    "folder": "22_Viral_Hoja_Blanca_White_Leaf_Virus",
+    "english": "Hoja Blanca (White Leaf) Virus",
+    "telugu": "తెల్ల ఆకు వైరస్ తెగులు (Tella Aaku Virus Tegulu)",
+    "kannada": "ಬಿಳಿ ಎಲೆ ವೈರಸ್ ರೋಗ (Bili Ele Virus Roga)",
+    "scientific_name": "Rice hoja blanca tenuivirus (Vector: Tagosodes orizicolus)",
+    "chemical_cibrc": "Buprofezin 25% SC - Insect growth regulator stops hopper nymphs from molting into adults.",
+    "dosage": "300 ml / Acre",
+    "brands": [
+      "అప్పలాడ్"
+    ],
+    "questions": [
+      {
+        "en": "Are the newly emerging leaves completely snow-white?",
+        "te": "కొత్తగా వస్తున్న ఆకులు పూర్తిగా తెల్లగా ఉన్నాయా?",
+        "kn": "ಹೊಸದಾಗಿ ಬರುತ್ತಿರುವ ಎಲೆಗಳು ಸಂಪೂರ್ಣ ಬಿಳಿಯಾಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Early hopper nymphal stage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "yellow_dwarf": {
+    "group": "Phytoplasma",
+    "disease_key": "yellow_dwarf",
+    "folder": "23_Phytoplasma_Rice_Yellow_Dwarf",
+    "english": "Rice Yellow Dwarf",
+    "telugu": "పసుపు మరుగుజ్జు తెగులు (Pasupu Marugujju Tegulu)",
+    "kannada": "ಹಳದಿ ಕುಬ್ಜ ರೋಗ (Haladi Kubja Roga)",
+    "scientific_name": "Candidatus Phytoplasma oryzae (Vector: Green Leafhopper)",
+    "chemical_cibrc": "Dinotefuran 20% SG + Zinc Sulphate Foliar - Eradicates vector leafhoppers while correcting micronutrient chlorosis.",
+    "dosage": "Dinotefuran: 80 g + Zinc: 400 g / Acre",
+    "brands": [
+      "Dinotefuran 20% SG + Zinc Sulphate Foliar"
+    ],
+    "questions": [
+      {
+        "en": "Are the yellow leaves soft and drooping with profuse bushy tillers?",
+        "te": "పసుపు ఆకులు మెత్తగా వంగిపోయి పిలకలు గుబురుగా ఉన్నాయా?",
+        "kn": "ಹಳದಿ ಎಲೆಗಳು ಮೃದುವಾಗಿ ಬಾಗಿ, ಗಿಡದಲ್ಲಿ ಅತಿಯಾದ ಕವಲುಗಳಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Spray upon noticing leaf yellowing and bushy tillering. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "ufra_nematode": {
+    "group": "Nematode",
+    "disease_key": "ufra_nematode",
+    "folder": "24_Nematode_Ufra_Stem_Nematode_Ditylenchus_angustus",
+    "english": "Ufra Disease (Rice Stem Nematode)",
+    "telugu": "కాండం నులిపురుగు తెగులు (Kaandam Nulipurugu Tegulu)",
+    "kannada": "ಕಾಂಡದ ಜಂತು ಹುಳು ರೋಗ (Kaandada Jantuhulu Roga)",
+    "scientific_name": "Ditylenchus angustus",
+    "chemical_cibrc": "Cartap Hydrochloride 4% GR - REGULATORY NOTE: Carbofuran is highly restricted. Use Cartap granules as safe CIBRC alternative.",
+    "dosage": "10 kg / Acre broadcasted in standing water",
+    "brands": [
+      "పడాన్"
+    ],
+    "questions": [
+      {
+        "en": "Are the leaf sheaths wrinkled with panicles trapped inside like a splash?",
+        "te": "ఆకు తొడుగు ముడుచుకుపోయి వెన్ను బయటకు రాలేక లోపలే ఉండిపోయిందా?",
+        "kn": "ತೆನೆಗಳು ಎಲೆ ಕವಚದೊಳಗೆ ಸಿಲುಕಿ ತಿರುಚಿಕೊಂಡಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Broadcast into water at 30-40 days after transplanting. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "white_tip_nematode": {
+    "group": "Nematode",
+    "disease_key": "white_tip_nematode",
+    "folder": "25_Nematode_White_Tip_Aphelenchoides_besseyi",
+    "english": "White Tip Disease",
+    "telugu": "తెల్ల కొన తెగులు (Tella Kona Tegulu)",
+    "kannada": "ಬಿಳಿ ತುದಿಯ ರೋಗ (Bili Tudiya Roga)",
+    "scientific_name": "Aphelenchoides besseyi",
+    "chemical_cibrc": "Hot Water Seed Soak (52°C) OR Fipronil 0.3% GR - Nematode is primarily seed-transmitted inside grain hulls.",
+    "dosage": "Fipronil 0.3% GR @ 10 kg / Acre in standing water",
+    "brands": [
+      "52°C లేదా ఫిప్రోనిల్ గుళికలు"
+    ],
+    "questions": [
+      {
+        "en": "Are exactly the top few centimeters of the leaf tips bleached white?",
+        "te": "ఆకు కొన భాగం మాత్రమే తెల్లగా పాలిపోయి ఎండిపోయిందా?",
+        "kn": "ಎಲೆಯ ತುದಿ ಭಾಗ ಮಾತ್ರ ಬಿಳಿಯಾಗಿ ಒಣಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at Seed stage or early vegetative stage. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "root_knot_nematode": {
+    "group": "Nematode",
+    "disease_key": "root_knot_nematode",
+    "folder": "26_Nematode_Root_Knot_Meloidogyne_graminicola",
+    "english": "Root-Knot Nematode",
+    "telugu": "వేరు ముడి నులిపురుగు తెగులు (Veeru Mudi Nulipurugu)",
+    "kannada": "ಬೇರು ಗಂಟು ಜಂತುಹುಳು ರೋಗ (Beru Gantu Jantuhulu Roga)",
+    "scientific_name": "Meloidogyne graminicola",
+    "chemical_cibrc": "Cartap Hydrochloride 4% GR OR Neem Cake - Organic neem cake suppresses root galling significantly and improves soil health.",
+    "dosage": "Cartap: 10 kg / Acre OR Neem Cake: 100 kg / Acre in nursery",
+    "brands": [
+      "ఎకరానికి 100 కేజీలు"
+    ],
+    "questions": [
+      {
+        "en": "When you uproot a plant, do you see spiral hook-like swellings on the root tips?",
+        "te": "మొక్కను వేర్లతో పీకి చూస్తే వేర్ల చివర్లలో కొక్కెం ముడులు కనిపిస్తున్నాయా?",
+        "kn": "ಗಿಡವನ್ನು ಬೇರು ಸಮೇತ ಕಿತ್ತಾಗ ಬೇರಿನ ತುದಿಯಲ್ಲಿ ಕೊಕ್ಕೆಯಂತಹ ಗಂಟುಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at At nursery bed preparation and transplanting. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "rice_root_nematode": {
+    "group": "Nematode",
+    "disease_key": "rice_root_nematode",
+    "folder": "27_Nematode_Rice_Root_Nematode_Hirschmanniella_oryzae",
+    "english": "Rice Root Nematode",
+    "telugu": "వరి వేరు నులిపురుగు తెగులు (Vari Veeru Nulipurugu)",
+    "kannada": "ಭತ್ತದ ಬೇರಿನ ಜಂತುಹುಳು ರೋಗ (Bhattada Berina Jantuhulu Roga)",
+    "scientific_name": "Hirschmanniella oryzae",
+    "chemical_cibrc": "Fipronil 0.3% GR - Ensures root rhizosphere protection from burrowing endoparasitic nematodes.",
+    "dosage": "10 kg / Acre in standing water",
+    "brands": [
+      "రీజెంట్"
+    ],
+    "questions": [
+      {
+        "en": "Are the roots brown to black with very few white active feeder rootlets?",
+        "te": "వేర్లు తెల్లగా కాకుండా నల్లగా మారి పీచు వేర్లు తగ్గిపోయాయా?",
+        "kn": "ಬೇರುಗಳು ಬಿಳಿಯಾಗಿರದೆ ಕಪ್ಪಾಗಿ ಕೊಳೆತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply at 15 to 20 days after transplanting. Ensure 200 L water/acre for full canopy coverage."
+  },
+  "nitrogen_deficiency": {
+    "folder": "28_Nutrient_Nitrogen_Deficiency",
+    "group": "Primary Macronutrient",
+    "english": "Nitrogen (N) Deficiency - General Chlorosis",
+    "telugu": "నత్రజని లోపం - ఆకుల పసుపు రంగు (Nitrogen Lopam)",
+    "kannada": "ಸಾರಜನಕ ಕೊರತೆ - ಎಲೆಗಳ ಹಳದಿ ರೋಗ (Sarajanaka Korathe)",
+    "scientific_name": "Nutritional Disorder: Available Nitrogen < 250 kg/ha",
+    "chemical_cibrc": "Apply Urea (46% N) @ 25-30 kg/acre as top dressing in 3 split doses (Basal, Active Tillering, Panicle Initiation). Urgent correction: Foliar spray 1-2% Urea (2 kg in 100 L water). Use Leaf Color Chart (LCC) for real-time monitoring.",
+    "dosage": "Urea: 25-30 kg/acre split application; or 1-2% foliar spray (200-400 g in 20 L water)",
+    "brands": [
+      "IFFCO Neem Coated Urea",
+      "Coromandel Gromor Urea",
+      "KRIBHCO Urea",
+      "Nagarjuna Urea"
+    ],
+    "questions": [
+      {
+        "en": "Is the yellowing starting on older bottom leaves while top leaves stay lighter green?",
+        "te": "పసుపు రంగు ప్రధానంగా క్రింది పాత ఆకులలో ప్రారంభమైందా?",
+        "kn": "ಹಳದಿ ಬಣ್ಣವು ಮುಖ್ಯವಾಗಿ ಕೆಳಗಿನ ಹಳೆಯ ಎಲೆಗಳಲ್ಲಿ ಪ್ರಾರಂಭವಾಗಿದೆಯೇ?"
+      },
+      {
+        "en": "Are plants severely stunted with few tillers and thin stems?",
+        "te": "మొక్కలు పిలకలు తక్కువగా ఉండి సన్నటి కాండాలతో ఎదగకుండా ఉన్నాయా?",
+        "kn": "ಗಿಡಗಳು ಕಡಿಮೆ ಕವಲುಗಳೊಂದಿಗೆ ಸಣ್ಣ ಕಾಂಡಗಳನ್ನು ಹೊಂದಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Do not apply all nitrogen at once. Divide into 3 splits matching root uptake stages. Maintain 2-3 cm shallow water during top-dressing."
+  },
+  "phosphorus_deficiency": {
+    "folder": "29_Nutrient_Phosphorus_Deficiency",
+    "group": "Primary Macronutrient",
+    "english": "Phosphorus (P) Deficiency - Purpling & Dark-Green Stunting",
+    "telugu": "భాస్వరం లోపం - ముదురు ఆకుపచ్చ / ఊదా రంగు ఆకులు (Bhaswaram Lopam)",
+    "kannada": "ರಂಜಕದ ಕೊರತೆ - ಕಡು ಹಸಿರು ಮತ್ತು ನೇರಳೆ ಬಣ್ಣದ ಎಲೆಗಳು (Ranjaka Korathe)",
+    "scientific_name": "Nutritional Disorder: Available P < 10 kg/ha (Olsen P)",
+    "chemical_cibrc": "Apply Single Super Phosphate (SSP 16% P2O5) @ 100-125 kg/acre or DAP @ 40-50 kg/acre basal during final puddling. For foliar correction, spray 1% 12:61:00 (MAP) or 19:19:19 @ 5 g/L water.",
+    "dosage": "SSP: 100-125 kg/acre basal; or 12:61:00 foliar spray @ 5 g/L (1 kg/200 L water)",
+    "brands": [
+      "Coromandel Gromor SSP / DAP",
+      "IFFCO DAP",
+      "Mahadhan 12:61:00",
+      "Aries Fertimax P"
+    ],
+    "questions": [
+      {
+        "en": "Are leaves erect, narrow, and dark dirty-green with purplish edges?",
+        "te": "ఆకులు నిటారుగా, సన్నగా ఉండి ముదురు ఆకుపచ్చ లేదా ఊదా రంగు అంచులతో ఉన్నాయా?",
+        "kn": "ಎಲೆಗಳು ನೆಟ್ಟಗೆ, ಕಿರಿದಾಗಿ ಮತ್ತು ನೇರಳೆ ಅಂಚುಗಳೊಂದಿಗೆ ಕಡು ಹಸಿರಾಗಿವೆಯೇ?"
+      },
+      {
+        "en": "Is tillering severely retarded with delayed flowering?",
+        "te": "పిలకల సంఖ్య చాలా తగ్గి పూత ఆలస్యమవుతోందా?",
+        "kn": "ಕವಲುಗಳು ಒಡೆಯುವುದು ವಿಳಂಬವಾಗಿ ಹೂವಾಡುವಿಕೆ ತಡವಾಗುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Apply all phosphorus as basal dose before transplanting because phosphorus is immobile in soil and crucial for early seedling root establishment."
+  },
+  "potassium_deficiency": {
+    "folder": "30_Nutrient_Potassium_Deficiency",
+    "group": "Primary Macronutrient",
+    "english": "Potassium (K) Deficiency - Marginal Scorching & Firing",
+    "telugu": "పొటాషియం లోపం - ఆకుల అంచుల ఎండిపోవడం (Potassium Lopam)",
+    "kannada": "ಪೊಟ್ಯಾಷ್ ಕೊರತೆ - ಎಲೆಗಳ ಅಂಚು ಕಂದುಗಟ್ಟುವಿಕೆ (Potash Korathe)",
+    "scientific_name": "Nutritional Disorder: Exchangeable K < 120 kg/ha",
+    "chemical_cibrc": "Apply Muriate of Potash (MOP 60% K2O) @ 20-25 kg/acre in two splits (50% basal + 50% at panicle initiation). For foliar recovery, spray 1% Potassium Nitrate (13:0:45) or SOP (0:0:50) @ 5 g/L water.",
+    "dosage": "MOP: 20-25 kg/acre in 2 splits; Foliar: 13:0:45 @ 5 g/L (1 kg/200 L water)",
+    "brands": [
+      "IPL Muriate of Potash (MOP)",
+      "IFFCO Potash",
+      "Mahadhan 13:0:45",
+      "Haifa Multi-K"
+    ],
+    "questions": [
+      {
+        "en": "Are leaf tips and margins yellowing and drying like burnt scorch marks?",
+        "te": "ఆకుల చివరలు మరియు అంచులు కాలినట్లుగా ఎండిపోతున్నాయా?",
+        "kn": "ಎಲೆಗಳ ತುದಿ ಮತ್ತು ಅಂಚುಗಳು ಬೆಂಕಿಯಲ್ಲಿ ಸುಟ್ಟಂತೆ ಕಂದುಬಣ್ಣಕ್ಕೆ ತಿರುಗಿ ಒಣಗುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Are plants lodging easily with weak stalks and high brown spot infection?",
+        "te": "కాండం బలహీనపడి పంట నేలకొరుగుతోందా మరియు మచ్చలు ఎక్కువగా ఉన్నాయా?",
+        "kn": "ಕಾಂಡಗಳು ದುರ್ಬಲವಾಗಿ ಬೆಳೆ ನೆಲಕ್ಕುರುಳುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Top-dressing 50% potash at panicle initiation strengthens stems, prevents lodging, and drastically increases grain test weight."
+  },
+  "sulfur_deficiency": {
+    "folder": "31_Nutrient_Sulfur_Deficiency",
+    "group": "Secondary Macronutrient",
+    "english": "Sulfur (S) Deficiency - Upper Leaf Chlorosis",
+    "telugu": "గంధకం లోపం - లేత ఆకుల పసుపు రంగు (Gandhakam Lopam)",
+    "kannada": "ಗಂಧಕದ ಕೊರತೆ - ಮೇಲಿನ ಎಳೆಯ ಎಲೆಗಳ ಹಳದಿ ರೋಗ (Gandhaka Korathe)",
+    "scientific_name": "Nutritional Disorder: Available S < 10 mg/kg",
+    "chemical_cibrc": "Apply Ammonium Sulfate (24% S) @ 30 kg/acre, Agricultural Gypsum (13-18% S) @ 100 kg/acre, or Bentonite Sulfur 90% granules @ 10 kg/acre. Foliar: Micronized Sulfur 80% WDG @ 2.5 g/L.",
+    "dosage": "Bentonite Sulfur: 10 kg/acre; or Micronized Sulfur 80% WDG @ 500 g in 200 L water",
+    "brands": [
+      "Coromandel Gromor Sulphur",
+      "Mahadhan Bensulf 90%",
+      "Aries Fertimax-S",
+      "Excel Sulflo"
+    ],
+    "questions": [
+      {
+        "en": "Is the yellowing appearing on the youngest top leaves first rather than older lower leaves?",
+        "te": "పసుపు రంగు క్రింది పాత ఆకులలో కాకుండా పై లేత ఆకులలో మొదట కనిపిస్తోందా?",
+        "kn": "ಹಳದಿ ಬಣ್ಣವು ಹಳೆಯ ಎಲೆಗಳಲ್ಲಿ ಅಲ್ಲದೆ ಮೇಲಿನ ಎಳೆಯ ಎಲೆಗಳಲ್ಲಿ ಮೊದಲು ಕಾಣಿಸಿಕೊಂಡಿದೆಯೇ?"
+      },
+      {
+        "en": "Are seedlings pale green to yellow with reduced plant height and fewer tillers?",
+        "te": "మొక్కలు లేత పసుపు రంగులో ఉండి ఎత్తు తక్కువగా ఉన్నాయా?",
+        "kn": "ಸಸಿಗಳು ತೆಳು ಹಸಿರು ಅಥವಾ ಹಳದಿಯಾಗಿದ್ದು ಗಿಡದ ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Sulfur is immobile in plants, so unlike nitrogen, symptoms start on top young leaves. Using Ammonium Sulfate or Gypsum provides immediate bio-available sulfate."
+  },
+  "calcium_deficiency": {
+    "folder": "32_Nutrient_Calcium_Deficiency",
+    "group": "Secondary Macronutrient",
+    "english": "Calcium (Ca) Deficiency - White Tip & Hooked Tips",
+    "telugu": "కాల్షియం లోపం - తెల్లటి చివరలు & ఆకుల ముడుచుకోవడం (Calcium Lopam)",
+    "kannada": "ಕ್ಯಾಲ್ಸಿಯಂ ಕೊರತೆ - ಎಲೆಯ ತುದಿ ಬಿಳಿ ಬಣ್ಣ ಮತ್ತು ಬಾಗುವಿಕೆ (Calcium Korathe)",
+    "scientific_name": "Nutritional Disorder: Exchangeable Ca < 2 meq/100g",
+    "chemical_cibrc": "Apply Agricultural Gypsum (CaSO4) @ 150-200 kg/acre or Agricultural Lime (CaCO3) @ 100 kg/acre in acidic soils. Foliar spray Calcium Nitrate (18.8% Ca) @ 5 g/L (1 kg/200 L water).",
+    "dosage": "Calcium Nitrate: 1 kg in 200 L water foliar; or Gypsum @ 150 kg/acre soil application",
+    "brands": [
+      "Mahadhan Calcium Nitrate",
+      "YaraLiva Nitrabor",
+      "Aries Chelacal",
+      "Coromandel Cal-Mag"
+    ],
+    "questions": [
+      {
+        "en": "Are the tips of the youngest emerging leaves white, rolled, curled, or hooked backward?",
+        "te": "కొత్తగా వచ్చే లేత ఆకుల చివరలు తెల్లబడి కొక్కెంలాగా వెనక్కి ముడుచుకుంటున్నాయా?",
+        "kn": "ಹೊಸದಾಗಿ ಬರುವ ಎಳೆಯ ಎಲೆಗಳ ತುದಿಗಳು ಬಿಳಿಯಾಗಿ, ಸುತ್ತಿಕೊಂಡು ಕೊಕ್ಕೆಯಂತೆ ಬಾಗುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Is the growing tip of the tiller dying in severe patches?",
+        "te": "తీవ్రమైన ప్రాంతాలలో మొక్క ఎదుగుదల కొనలు చనిపోతున్నాయా?",
+        "kn": "ತೀವ್ರ ಹಂತದಲ್ಲಿ ಗಿಡದ ತುದಿಯ ಕುಡಿಗಳು ಸಾಯುತ್ತಿದ್ದಾವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Common in acidic sandy soils and high magnesium soils. Liming or applying Gypsum restores root membrane integrity and prevents white tip curling."
+  },
+  "magnesium_deficiency": {
+    "folder": "33_Nutrient_Magnesium_Deficiency",
+    "group": "Secondary Macronutrient",
+    "english": "Magnesium (Mg) Deficiency - Interveinal Chlorosis & Tiger Stripes",
+    "telugu": "మెగ్నీషియం లోపం - ఈనెల మధ్య పసుపు చారలు (Magnesium Lopam)",
+    "kannada": "ಮೆಗ್ನೀಸಿಯಮ್ ಕೊರತೆ - ಎಲೆಗಳ ನರಗಳ ನಡುವೆ ಹಳದಿ ಪಟ್ಟೆಗಳು (Magnesium Korathe)",
+    "scientific_name": "Nutritional Disorder: Exchangeable Mg < 1 meq/100g",
+    "chemical_cibrc": "Apply Magnesium Sulfate (MgSO4.7H2O) @ 10-15 kg/acre to soil. For fast foliar recovery, spray Magnesium Sulfate @ 10 g/L (2 kg/200 L water). In acid soils, use Dolomitic limestone.",
+    "dosage": "Magnesium Sulfate: 10-15 kg/acre basal; Foliar: 10 g/L (2 kg/200 L water)",
+    "brands": [
+      "Aries Magmix",
+      "Coromandel Magnesium Sulphate",
+      "Mahadhan Epsom Salt",
+      "Multiplex Magnesium"
+    ],
+    "questions": [
+      {
+        "en": "Are you seeing distinct yellow or orange stripes between the green leaf veins on older leaves?",
+        "te": "పాత ఆకుల ఈనెల మధ్య భాగంలో పసుపు లేదా నారింజ రంగు చారలు కనిపిస్తున్నాయా?",
+        "kn": "ಹಳೆಯ ಎಲೆಗಳ ಹಸಿರು ನರಗಳ ನಡುವೆ ಹಳದಿ ಅಥವಾ ಕೇಸರಿ ಬಣ್ಣದ ಪಟ್ಟೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Do leaf margins appear wavy while the leaf veins remain distinctly green?",
+        "te": "ఈనెలు ఆకుపచ్చగా ఉండి ఆకుల అంచులు అలలుగా వంకర్లు తిరుగుతున్నాయా?",
+        "kn": "ನರಗಳು ಹಸಿರಾಗಿದ್ದು ಎಲೆಯ ಅಂಚುಗಳು ಅಲೆಯಂತೆ ಬಾಗಿದಂತೆ ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Magnesium is the central atom of chlorophyll. Foliar application of Magnesium Sulfate restores photosynthesis within 48 to 72 hours."
+  },
+  "zinc_deficiency": {
+    "folder": "34_Nutrient_Zinc_Deficiency",
+    "group": "Micronutrient",
+    "english": "Zinc (Zn) Deficiency - Khaira Disease (Rusty Brown Spots)",
+    "telugu": "జింక్ లోపం - ఖైరా తెగులు / తుప్పు మచ్చలు (Zinc Lopam / Khaira Tegulu)",
+    "kannada": "ಸತು (ಜಿಂಕ್) ಕೊರತೆ - ಖೈರಾ ರೋಗ / ತುಕ್ಕು ಚುಕ್ಕೆಗಳು (Khyra Roga)",
+    "scientific_name": "Physiological Disorder: DTPA-extractable Zn < 0.8 mg/kg",
+    "chemical_cibrc": "Basal: Zinc Sulfate Heptahydrate 21% @ 20-25 kg/acre or Zinc Monohydrate 33% @ 10-12 kg/acre. Standing crop foliar spray: 0.5% Zinc Sulfate (5 g/L) + 0.25% Lime (2.5 g/L) or Chelated Zinc EDTA 12% @ 1 g/L water (200 g/200 L water).",
+    "dosage": "Zinc Sulfate 21%: 20-25 kg/acre; Foliar: Chelated Zn-EDTA 12% @ 1 g/L (200 g in 200 L water)",
+    "brands": [
+      "Aries Chelamin 12% (Zn-EDTA)",
+      "Tata Rallis Zincshakti",
+      "Coromandel Gromor Zinc",
+      "IFFCO Zinc 33%"
+    ],
+    "questions": [
+      {
+        "en": "Did symptoms appear 2 to 4 weeks after transplanting as dusty reddish-brown spots on middle leaves?",
+        "te": "నాటిన 2-4 వారాల తర్వాత మధ్య ఆకులపై తుప్పు వంటి ఎర్రటి-గోధుమ మచ్చలు కనిపించాయా?",
+        "kn": "ನಾಟಿ ಮಾಡಿದ 2 ರಿಂದ 4 ವಾರಗಳ ನಂತರ ಮಧ್ಯದ ಎಲೆಗಳ ಮೇಲೆ ತುಕ್ಕು ಬಣ್ಣದ ಕಂದು ಚುಕ್ಕೆಗಳು ಬಂದಿವೆಯೇ?"
+      },
+      {
+        "en": "Is the midrib at the base of young leaves bleached white while field growth is uneven in patches?",
+        "te": "లేత ఆకుల మొదట్లో మధ్య ఈనె తెల్లబడి పొలంలో అక్కడక్కడా మొక్కలు ఎదుగుదల లోపించాయా?",
+        "kn": "ಎಳೆಯ ಎಲೆಗಳ ನಡುದಿಂಡು ಬಿಳಚಿಕೊಂಡಿದ್ದು ಹೊಲದಲ್ಲಿ ಅಲ್ಲಲ್ಲಿ ತೇಪೆ ತೇಪೆಯಾಗಿ ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Never mix Zinc Sulfate with DAP or SSP in the same tank/application, as insoluble Zinc Phosphate precipitates out and becomes unavailable."
+  },
+  "iron_deficiency": {
+    "folder": "35_Nutrient_Iron_Deficiency",
+    "group": "Micronutrient",
+    "english": "Iron (Fe) Deficiency - Iron Chlorosis (Bleached White Leaves)",
+    "telugu": "ఇనుము లోపం - ఆకుల పాలిపోవడం / తెల్లబడటం (Inumu Lopam)",
+    "kannada": "ಕಬ್ಬಿಣದ ಕೊರತೆ - ಎಳೆಯ ಎಲೆಗಳು ಸಂಪೂರ್ಣ ಬಿಳಿಯಾಗುವುದು (Kabbinada Korathe)",
+    "scientific_name": "Nutritional Disorder: DTPA-extractable Fe < 4.5 mg/kg",
+    "chemical_cibrc": "Foliar spray: Ferrous Sulfate (FeSO4) @ 10 g/L (1%) + Citric Acid (1 g/L) to prevent oxidation, or Chelated Iron Fe-EDTA 12% @ 1 g/L water twice at 7-day intervals. Drain excess standing alkaline water.",
+    "dosage": "Fe-EDTA 12%: 1 g/L (200 g in 200 L water); or FeSO4 @ 1% (2 kg + 200 g Citric acid / 200 L water)",
+    "brands": [
+      "Aries Chelafer (Fe-EDTA)",
+      "Coromandel Ferrous Sulphate",
+      "Multiplex Iron Plus",
+      "Mahadhan Fe-EDTA"
+    ],
+    "questions": [
+      {
+        "en": "Are newly emerging leaves completely chlorotic, turning papery ivory to bleached white?",
+        "te": "కొత్తగా వచ్చే పై ఆకులు పూర్తిగా పాలిపోయి కాగితంలా తెల్లగా మారుతున్నాయా?",
+        "kn": "ಹೊಸದಾಗಿ ಚಿಗುರುವ ಮೇಲಿನ ಎಲೆಗಳು ಸಂಪೂರ್ಣವಾಗಿ ಹಳದಿಯಾಗಿ ಕಾಗದದಂತೆ ಬಿಳಿಯಾಗುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Is the soil calcareous, alkaline (pH > 7.5), or light sandy upland soil?",
+        "te": "మీ నేల సున్నపు నేల, క్షార నేల (pH > 7.5) లేదా మెరక ఇసుక నేలా?",
+        "kn": "ನಿಮ್ಮ ಜಮೀನು ಸುಣ್ಣದ ಮಣ್ಣು, ಕ್ಷಾರ ಮಣ್ಣು ಅಥವಾ ಮರಳು ಮಿಶ್ರಿತ ಮೆಟ್ಟಲು ಭೂಮಿಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Do not apply iron to high pH soil as it precipitates immediately. Foliar spraying with Fe-EDTA is the only rapid and effective method."
+  },
+  "boron_deficiency": {
+    "folder": "36_Nutrient_Boron_Deficiency",
+    "group": "Micronutrient",
+    "english": "Boron (B) Deficiency - White Rolled Tips & Chaffy Panicles",
+    "telugu": "బోరాన్ లోపం - గింజ కట్టకపోవడం / తాలు గింజలు (Boron Lopam)",
+    "kannada": "ಬೋರಾನ್ ಕೊರತೆ - ಕಾಳು ಕಟ್ಟದಿರುವುದು / ಜಳ್ಳು ಭತ್ತ (Boron Korathe)",
+    "scientific_name": "Nutritional Disorder: Hot water-extractable B < 0.5 mg/kg",
+    "chemical_cibrc": "Soil application of Borax (10.5% B) @ 4-5 kg/acre during final land preparation. Foliar spray: Di-Sodium Octaborate Tetrahydrate (Solubor 20% B) @ 1.0-1.5 g/L water at panicle initiation stage.",
+    "dosage": "Solubor 20%: 1-1.5 g/L (200-300 g in 200 L water); or Borax @ 4 kg/acre soil application",
+    "brands": [
+      "Aries Borosol 20%",
+      "Mahadhan Solubor 20%",
+      "Coromandel Boron",
+      "Multiplex Multibor"
+    ],
+    "questions": [
+      {
+        "en": "Are the emerging leaf tips white, rolled, split, or frayed?",
+        "te": "చిగురించే ఆకుల చివరలు తెల్లగా ముడుచుకుని చీలిపోయినట్లు ఉన్నాయా?",
+        "kn": "ಹೊಸ ಎಲೆಗಳ ತುದಿಗಳು ಬಿಳಿಯಾಗಿ, ಸುತ್ತಿಕೊಂಡು ಸೀಳಿದಂತೆ ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Are panicles failing to fill, producing high percentage of empty, sterile, chaffy grains?",
+        "te": "వెన్నులలో గింజలు కట్టకుండా తాలు గింజలు ఎక్కువగా ఉన్నాయా?",
+        "kn": "ತೆನೆಗಳಲ್ಲಿ ಕಾಳುಗಳು ಸರಿಯಾಗಿ ತುಂಬದೆ ಜಳ್ಳು ಕಾಳುಗಳು ಅಧಿಕ ಸಂಖ್ಯೆಯಲ್ಲಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Boron is critical for pollen tube elongation and grain filling. One foliar spray of Solubor at boot-leaf stage prevents grain sterility."
+  },
+  "manganese_deficiency": {
+    "folder": "37_Nutrient_Manganese_Deficiency",
+    "group": "Micronutrient",
+    "english": "Manganese (Mn) Deficiency - Interveinal Necrotic Streaks",
+    "telugu": "మాంగనీస్ లోపం - ఈనెల మధ్య గోధుమ మచ్చల చారలు",
+    "kannada": "ಮ್ಯಾಂಗನೀಸ್ ಕೊರತೆ - ಎಲೆಗಳ ನಡುವೆ ಕಂದು ಗೆರೆಗಳು",
+    "scientific_name": "Nutritional Disorder: Available Mn < 3 mg/kg",
+    "chemical_cibrc": "Foliar spray of Manganese Sulfate (MnSO4) @ 0.5% (5 g/L water; 1 kg in 200 L water). Ensure proper soil compaction in porous light soils to keep Mn in reduced, bio-available state.",
+    "dosage": "Manganese Sulfate: 1 kg in 200 L water foliar spray (0.5% solution)",
+    "brands": [
+      "Aries Manganese Sulphate",
+      "Multiplex Manganese",
+      "Coromandel Micronutrients"
+    ],
+    "questions": [
+      {
+        "en": "Are pale yellowish-brown spots and streaks appearing between veins on middle leaves?",
+        "te": "మధ్య ఆకుల ఈనెల మధ్య లేత పసుపు-గోధుమ మచ్చలు మరియు చారలు ఏర్పడుతున్నాయా?",
+        "kn": "ಮಧ್ಯದ ಎಲೆಗಳ ನರಗಳ ನಡುವೆ ತೆಳು ಹಳದಿ-ಕಂದು ಚುಕ್ಕೆಗಳು ಮತ್ತು ಗೆರೆಗಳು ಉಂಟಾಗುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Are leaves soft, limp, and droopy while plants remain stunted?",
+        "te": "ఆకులు మెత్తగా, వాలిపోయి ఉండి మొక్క ఎదుగుదల తగ్గిందా?",
+        "kn": "ಎಲೆಗಳು ಮೃದುವಾಗಿ ಬಾಗಿಕೊಂಡಿದ್ದು ಗಿಡಗಳ ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Occurs in upland sandy soils with high organic matter or over-limed soils. Two foliar sprays of Manganese Sulfate completely correct symptoms."
+  },
+  "copper_deficiency": {
+    "folder": "38_Nutrient_Copper_Deficiency",
+    "group": "Micronutrient",
+    "english": "Copper (Cu) Deficiency - Bluish-Green Needle Leaves",
+    "telugu": "రాగి లోపం - సూదిలా మారే ఆకులు & కంకి తాలు",
+    "kannada": "ತಾಮ್ರದ ಕೊರತೆ - ಸೂಜಿಯಂತಹ ಎಲೆಗಳು ಮತ್ತು ಬಂಜೆ ತೆನೆ",
+    "scientific_name": "Nutritional Disorder: Available Cu < 0.2 mg/kg",
+    "chemical_cibrc": "Soil application of Copper Sulfate (CuSO4) @ 2-3 kg/acre or foliar spray of Chelated Copper Cu-EDTA @ 0.5-1.0 g/L water (100-200 g in 200 L water).",
+    "dosage": "Chelated Cu-EDTA: 1 g/L (200 g in 200 L water); or Copper Sulfate @ 2 kg/acre soil",
+    "brands": [
+      "Aries Chelacop (Cu-EDTA)",
+      "Multiplex Copper",
+      "BASF Copper Shield"
+    ],
+    "questions": [
+      {
+        "en": "Are younger leaves failing to unroll, remaining rolled like bluish-green needles with withered white tips?",
+        "te": "లేత ఆకులు విచ్చుకోకుండా సూదిలా చుట్టుకుని చివరలు తెల్లబడి ఎండిపోతున్నాయా?",
+        "kn": "ಎಳೆಯ ಎಲೆಗಳು ಅರಳದೆ ಸೂಜಿಯಂತೆ ಸುತ್ತಿಕೊಂಡು ತುದಿಗಳು ಬಿಳಿಯಾಗಿ ಒಣಗುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Is spikelet sterility high with empty upright panicles?",
+        "te": "కంకులు గింజలు లేకుండా నిటారుగా తాలుగా మిగిలిపోతున్నాయా?",
+        "kn": "ತೆನೆಗಳಲ್ಲಿ ಕಾಳು ಕಟ್ಟದೆ ನೇರವಾಗಿ ನಿಲ್ಲುವ ಜಳ್ಳು ತೆನೆಗಳು ಹೆಚ್ಚಾಗುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Common in peat and organic soils with high organic matter binding copper. Avoid applying excessive copper as it is toxic in high doses."
+  },
+  "molybdenum_deficiency": {
+    "folder": "39_Nutrient_Molybdenum_Deficiency",
+    "group": "Micronutrient",
+    "english": "Molybdenum (Mo) Deficiency - Pale Yellowing & Tip Scorch",
+    "telugu": "మాలిబ్డినం లోపం - ఆకుల పాలిపోవడం & చివరల ఎండిపోవడం",
+    "kannada": "ಮಾಲಿಬ್ಡಿನಮ್ ಕೊರತೆ - ಎಲೆಗಳ ತುದಿ ಒಣಗುವಿಕೆ",
+    "scientific_name": "Nutritional Disorder: Available Mo < 0.05 mg/kg",
+    "chemical_cibrc": "Apply Sodium Molybdate or Ammonium Molybdate @ 200-300 g/acre to soil, or foliar spray @ 0.5 g/L water. Lime acidic soils (pH < 5.5) to unlock native soil molybdenum.",
+    "dosage": "Sodium Molybdate: 100 g in 200 L water foliar spray; or 300 g/acre soil application",
+    "brands": [
+      "Aries Moly-Max",
+      "Multiplex Molybdenum",
+      "Bio-Moly"
+    ],
+    "questions": [
+      {
+        "en": "Do symptoms resemble mild nitrogen deficiency with pale yellow leaves and scorched margins?",
+        "te": "లక్షణాలు నత్రజని లోపంలా ఉండి ఆకులు పాలిపోయి అంచులు మాడినట్లు ఉన్నాయా?",
+        "kn": "ಲಕ್ಷಣಗಳು ಸಾರಜನಕ ಕೊರತೆಯಂತೆ ಕಾಣುತ್ತಿದ್ದು ಎಲೆಗಳು ತಿಳಿ ಹಳದಿಯಾಗಿ ಅಂಚುಗಳು ಕಪ್ಪಾಗುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Is the soil strongly acidic (pH < 5.0)?",
+        "te": "మీ నేల తీవ్ర ఆమ్ల నేలా (pH < 5.0)?",
+        "kn": "ನಿಮ್ಮ ಜಮೀನು ತೀವ್ರ ಆಮ್ಲೀಯ ಮಣ್ಣಾಗಿದೆಯೇ (pH < 5.0)?"
+      }
+    ],
+    "agronomic_advice": "Molybdenum availability increases with soil pH. Liming acidic soils often cures Mo deficiency without needing chemical fertilizers."
+  },
+  "chlorine_deficiency": {
+    "folder": "40_Nutrient_Chlorine_Deficiency",
+    "group": "Micronutrient",
+    "english": "Chlorine (Cl) Deficiency - Leaf Tip Wilting & Accelerated Drying",
+    "telugu": "క్లోరిన్ లోపం - ఆకుల చివరలు వడలిపోవడం",
+    "kannada": "ಕ್ಲೋರಿನ್ ಕೊರತೆ - ಎಲೆಗಳ ತುದಿ ಬಾಡುವಿಕೆ",
+    "scientific_name": "Nutritional Disorder: Soil Cl < 2 mg/kg",
+    "chemical_cibrc": "Apply Potassium Chloride (MOP - Muriate of Potash 60% K2O, 47% Cl) @ 20 kg/acre. Normal agricultural fertilizer practices supply sufficient chloride.",
+    "dosage": "MOP: 20 kg/acre soil application",
+    "brands": [
+      "IPL MOP",
+      "IFFCO Potash"
+    ],
+    "questions": [
+      {
+        "en": "Are leaf tips wilting and curling inward followed by premature leaf yellowing?",
+        "te": "ఆకుల చివరలు వడలిపోయి లోపలికి ముడుచుకుని సమయానికంటే ముందే ఎండిపోతున్నాయా?",
+        "kn": "ಎಲೆಯ ತುದಿಗಳು ಬಾಡಿ ಒಳಮುಖವಾಗಿ ಸುರುಟಿಕೊಂಡು ಬೇಗನೆ ಹಳದಿಯಾಗುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Are roots stubby with restricted lateral branching?",
+        "te": "వేర్లు పిలక వేర్లు లేకుండా మొద్దుబారిపోయాయా?",
+        "kn": "ಬೇರುಗಳು ಗಿಡ್ಡದಾಗಿ ಕವಲುಗಳು ಕಡಿಮೆಯಾಗಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Extremely rare in lowland rice. Applying normal MOP fertilizer instantly supplies 100% of crop chlorine needs."
+  },
+  "nickel_deficiency": {
+    "folder": "41_Nutrient_Nickel_Deficiency",
+    "group": "Micronutrient",
+    "english": "Nickel (Ni) Deficiency - Urea Toxicity / Tip Necrosis",
+    "telugu": "నికెల్ లోపం - యూరియా విషతుల్యత / ఆకుల కొనల మాడు",
+    "kannada": "ನಿಕಲ್ ಕೊರತೆ - ಯೂರಿಯಾ ವಿಷತ್ವ ಮತ್ತು ಎಲೆ ತುದಿ ಕಪ್ಪಾಗುವಿಕೆ",
+    "scientific_name": "Nutritional Disorder: Soil Ni < 0.1 mg/kg",
+    "chemical_cibrc": "Foliar spray of Nickel Sulfate (NiSO4) @ 0.1-0.2 g/L (20-40 g in 200 L water). Required for urease enzyme activation to metabolize urea nitrogen.",
+    "dosage": "Nickel Sulfate: 20-40 g in 200 L water foliar spray (0.01% solution)",
+    "brands": [
+      "Aries Micronutrient Mix",
+      "Sigma Agri-Ni"
+    ],
+    "questions": [
+      {
+        "en": "Are leaf tips becoming necrotic and scorched following urea application?",
+        "te": "యూరియా వేసిన తర్వాత ఆకుల చివరలు మాడిపోయి ఎండిపోతున్నాయా?",
+        "kn": "ಯೂರಿಯಾ ಗೊಬ್ಬರ ಹಾಕಿದ ನಂತರ ಎಲೆಗಳ ತುದಿಗಳು ಕಪ್ಪಾಗಿ ಸುಡುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Is the soil over-limed or an organic peat soil?",
+        "te": "మీ నేలలో సున్నం ఎక్కువగా వాడారా లేదా అది పీట్ నేలా?",
+        "kn": "ಮಣ್ಣಿನಲ್ಲಿ ಅತಿಯಾಗಿ ಸುಣ್ಣ ಬಳಸಲಾಗಿದೆಯೇ ಅಥವಾ ಅದು ಜವುಗು ಮಣ್ಣಾಗಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Nickel is a structural component of urease. Without nickel, urea accumulates in leaf tips to toxic levels, causing scorched necrosis."
+  },
+  "silicon_deficiency": {
+    "folder": "42_Nutrient_Silicon_Deficiency",
+    "group": "Beneficial Element",
+    "english": "Silicon (Si) Deficiency - Soft Droopy Leaves & Severe Lodging",
+    "telugu": "సిలికాన్ లోపం - మెత్తటి ఆకులు & పైరు నేలకొరగడం (Silicon Lopam)",
+    "kannada": "ಸಿಲಿಕಾನ್ ಕೊರತೆ - ಗಿಡ ನೆಲಕ್ಕುರುಳುವುದು ಮತ್ತು ಮೃದು ಎಲೆಗಳು",
+    "scientific_name": "Agronomic Stress: Available Si < 40 mg/kg (acetate buffer)",
+    "chemical_cibrc": "Soil application of Calcium Silicate slag @ 200-300 kg/acre, incorporation of Rice Husk Ash (RHA), or foliar spray of Orthosilicic Acid (OSA 2%) @ 2 ml/L water (400 ml in 200 L water).",
+    "dosage": "Orthosilicic Acid 2%: 2 ml/L (400 ml in 200 L water); or Calcium Silicate @ 200 kg/acre",
+    "brands": [
+      "Silixol OSA (2% Si)",
+      "Aries Sil-Star",
+      "Multiplex Silico",
+      "Agri-Sil"
+    ],
+    "questions": [
+      {
+        "en": "Are leaves soft, limp, and drooping horizontally rather than standing erect?",
+        "te": "ఆకులు నిటారుగా కాకుండా మెత్తగా కిందకు వాలిపోతున్నాయా?",
+        "kn": "ಎಲೆಗಳು ನೆಟ್ಟಗೆ ನಿಲ್ಲದೆ ಮೃದುವಾಗಿ ಕೆಳಗೆ ಬಾಗುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Is the crop severely lodging under mild winds and suffering heavy blast / spot infections?",
+        "te": "పైరు గాలికి త్వరగా నేలకొరుగుతోందా మరియు తెగుళ్లు విపరీతంగా ఆశిస్తున్నాయా?",
+        "kn": "ಬೆಳೆ ಸಣ್ಣ ಗಾಳಿಗೂ ನೆಲಕ್ಕುರುಳಿ ಬೆಂಕಿ ರೋಗ ಮತ್ತು ಮಚ್ಚೆ ರೋಗಕ್ಕೆ ಸುಲಭವಾಗಿ ತುತ್ತಾಗುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Silicon forms a rigid 'double silica layer' under the leaf cuticle, physically blocking fungal hyphae (Blast) and insect mouthparts while keeping leaves upright for maximum sunlight."
+  },
+  "iron_toxicity": {
+    "folder": "43_Toxicity_Iron_Bronzing",
+    "group": "Nutrient Toxicity & Soil Imbalance",
+    "english": "Iron (Fe) Toxicity - Bronzing (Orange-Brown Spots & Purple Foliage)",
+    "telugu": "ఇనుము విషతుల్యత - కాంస్య వర్ణం / తుప్పు రంగు ఆకులు (Inumu Vishatulyata - Bronzing)",
+    "kannada": "ಕಬ್ಬಿಣದ ವಿಷತ್ವ - ಕಂದು-ನೇರಳೆ ಬಣ್ಣಕ್ಕೆ ತಿರುಗುವ ಎಲೆಗಳು (Bronzing Roga)",
+    "scientific_name": "Soil Toxicity: Soluble Fe2+ > 300 mg/kg in soil solution",
+    "chemical_cibrc": "Intermittent drainage / mid-season drying of waterlogged acid fields to aerate roots. Apply Agricultural Lime (CaCO3) @ 200-300 kg/acre to raise pH > 5.5. Boost Potassium (MOP @ 25 kg/acre) and Phosphorus (SSP @ 100 kg/acre) to block excess Fe2+ entry into roots.",
+    "dosage": "Lime: 200-300 kg/acre; MOP: 25 kg/acre; SSP: 100 kg/acre + Field Drainage",
+    "brands": [
+      "Agricultural Calcite Lime",
+      "IPL MOP",
+      "Coromandel SSP"
+    ],
+    "questions": [
+      {
+        "en": "Are lower older leaves turning a dark reddish-brown, bronze, or purplish color with tiny brown spots coalescing together?",
+        "te": "క్రింది పాత ఆకులపై చిన్న గోధుమ మచ్చలు కలిసిపోయి ఆకులు కాంస్య (కంచు) లేదా ఊదా రంగులోకి మారాయా?",
+        "kn": "ಕೆಳಗಿನ ಹಳೆಯ ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ ಕಂದು ಚುಕ್ಕೆಗಳು ಒಟ್ಟಾಗಿ ಎಲೆಗಳು ಕಂಚಿನ ಬಣ್ಣ ಅಥವಾ ಕಡು ಕಂದು-ನೇರಳೆ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿವೆಯೇ?"
+      },
+      {
+        "en": "Is the field continuously flooded acid sulfate soil (pH < 5.0) with an oily scum on standing water?",
+        "te": "పొలంలో నీరు నిలిచిపోయిన ఆమ్ల నేలల్లో నీటిపై నూనె లాంటి పొర కనిపిస్తోందా?",
+        "kn": "ನಿಮ್ಮ ಜಮೀನು ಸದಾ ನೀರು ನಿಲ್ಲುವ ಆಮ್ಲ ಮಣ್ಣಾಗಿದ್ದು ನೀರಿನ ಮೇಲೆ ಎಣ್ಣೆಯಂತಹ ಪದರ ತೇಲುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Draining the field oxidizes soluble toxic Fe2+ into insoluble non-toxic Fe3+ oxides, providing immediate relief. Adequate potassium strengthens root oxidation power."
+  },
+  "sulfide_toxicity": {
+    "folder": "44_Toxicity_Hydrogen_Sulfide_Akiochi",
+    "group": "Nutrient Toxicity & Soil Imbalance",
+    "english": "Hydrogen Sulfide (H2S) Toxicity - Akiochi Disease (Rotting Black Roots)",
+    "telugu": "హైడ్రోజన్ సల్ఫైడ్ విషతుల్యత - అకియోచి తెగులు / నల్లటి కుళ్ళిన వేర్లు",
+    "kannada": "ಹೈಡ್ರೋಜನ್ ಸಲ್ಫೈಡ್ ವಿಷತ್ವ - ಅಕಿಯೋಚಿ ರೋಗ / ಕಪ್ಪಾಗಿ ಕೊಳೆಯುವ ಬೇರುಗಳು (Akiochi Roga)",
+    "scientific_name": "Soil Toxicity: High soluble H2S under severe soil reduction",
+    "chemical_cibrc": "Immediately drain the field to aerate the soil and oxidize toxic H2S into harmless sulfate. Avoid sulfate-containing fertilizers (use Urea instead of Ammonium Sulfate). Apply ferric oxide (red laterite soil @ 5-10 tonnes/acre) to precipitate sulfide as harmless FeS.",
+    "dosage": "Field Drainage + Avoid S fertilizers + Apply red laterite soil rich in Fe",
+    "brands": [
+      "Intermittent Drainage",
+      "IFFCO Urea (Non-sulfate)",
+      "Red Earth Addition"
+    ],
+    "questions": [
+      {
+        "en": "Are roots completely black, rotten, and giving off a foul rotten-egg odor instead of healthy reddish-brown roots?",
+        "te": "వేర్లు ఎర్రటి రంగులో కాకుండా నల్లగా కుళ్ళిపోయి కుళ్ళిన గుడ్డు వాసన వస్తున్నాయా?",
+        "kn": "ಬೇರುಗಳು ಆರೋಗ್ಯಕರ ಕೆಂಪು-ಕಂದು ಬಣ್ಣದಲ್ಲಿರದೆ ಕಪ್ಪಾಗಿ ಕೊಳೆತು ಕೊಳೆತ ಮೊಟ್ಟೆಯ ದುರ್ವಾಸನೆ ಬೀರುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Did the crop grow well initially but suddenly decline with severe brown spotting (Akiochi)?",
+        "te": "మొదట్లో బాగా పెరిగిన పైరు చివర్లో అకస్మాత్తుగా క్షీణించి ఆకులపై మచ్చలు వచ్చాయా?",
+        "kn": "ಬೆಳೆ ಆರಂಭದಲ್ಲಿ ಚೆನ್ನಾಗಿ ಬೆಳೆದು ನಂತರ ಹಠಾತ್ತಾಗಿ ಕುಸಿದು ಎಲೆಗಳ ಮೇಲೆ ಕಂದು ಚುಕ್ಕೆಗಳು ಉಂಟಾಗುತ್ತಿದ್ದಾವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Akiochi ('Autumn decline') happens when roots lose oxidation power and hydrogen sulfide poisons root respiration. Mid-season aeration drainage is mandatory."
+  },
+  "aluminum_toxicity": {
+    "folder": "45_Toxicity_Aluminum_Toxicity",
+    "group": "Nutrient Toxicity & Soil Imbalance",
+    "english": "Aluminum (Al) Toxicity - Root Stunting & Interveinal Mottling",
+    "telugu": "అల్యూమినియం విషతుల్యత - వేర్ల ఎదుగుదల లోపం & ఆమ్ల నేలలు",
+    "kannada": "ಅಲ್ಯೂಮಿನಿಯಂ ವಿಷತ್ವ - ಬೇರುಗಳ ಕುಂಠಿತ ಬೆಳವಣಿಗೆ (ಆಮ್ಲ ಮಣ್ಣು)",
+    "scientific_name": "Soil Toxicity: Soluble Al3+ > 10 mg/kg in strongly acidic soils (pH < 4.5)",
+    "chemical_cibrc": "Soil Liming: Apply Agricultural Lime (CaCO3) or Dolomite @ 200-400 kg/acre 2-3 weeks before transplanting to bring soil pH > 5.5. Apply Single Super Phosphate (SSP) @ 100 kg/acre to precipitate soluble toxic Aluminum.",
+    "dosage": "Agricultural Lime: 200-400 kg/acre; SSP: 100 kg/acre",
+    "brands": [
+      "Agricultural Dolomite Lime",
+      "Calcite Powder",
+      "Coromandel SSP"
+    ],
+    "questions": [
+      {
+        "en": "Are roots stunted, stubby, thickened, and brittle with blackened tips and no fine root hairs?",
+        "te": "వేర్లు సన్నటి పీచు వేర్లు లేకుండా మొద్దుబారి, గట్టిపడి విరిగిపోతున్నాయా?",
+        "kn": "ಬೇರುಗಳು ಬೆಳೆಯದೆ ದಪ್ಪಗಾಗಿ, ಗಿಡ್ಡದಾಗಿ ಸುಲಭವಾಗಿ ತುಂಡಾಗುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Are leaves showing interveinal yellowing or orange mottling on strongly acidic soils (pH < 4.8)?",
+        "te": "తీవ్రమైన ఆమ్ల నేలల్లో ఆకుల ఈనెల మధ్య పసుపు లేదా నారింజ మచ్చలు కనిపిస్తున్నాయా?",
+        "kn": "ತೀವ್ರ ಆಮ್ಲ ಮಣ್ಣಿನಲ್ಲಿ ಎಲೆಗಳ ನರಗಳ ನಡುವೆ ಹಳದಿ ಅಥವಾ ಕೇಸರಿ ಬಣ್ಣದ ಕಲೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Soluble Aluminum is toxic only at soil pH below 5.0. Raising the soil pH with lime neutralizes active Al3+ into harmless aluminum hydroxide precipitate."
+  },
+  "manganese_toxicity": {
+    "folder": "46_Toxicity_Manganese_Toxicity",
+    "group": "Nutrient Toxicity & Soil Imbalance",
+    "english": "Manganese (Mn) Toxicity - Brown Specks & Stunted Tillers",
+    "telugu": "మాంగనీస్ విషతుల్యత - ఆకులపై దట్టమైన గోధుమ మచ్చలు",
+    "kannada": "ಮ್ಯಾಂಗನೀಸ್ ವಿಷತ್ವ - ಎಲೆಗಳ ಮೇಲೆ ಕಂದು ಚುಕ್ಕೆಗಳು",
+    "scientific_name": "Soil Toxicity: Plant tissue Mn > 800 mg/kg",
+    "chemical_cibrc": "Apply Agricultural Lime @ 200 kg/acre to raise soil pH > 6.0 (acidic conditions mobilize toxic Mn). Improve field drainage and apply balanced NPK with adequate Silicon (Calcium Silicate @ 150 kg/acre).",
+    "dosage": "Lime: 200 kg/acre; Calcium Silicate: 150 kg/acre",
+    "brands": [
+      "Agricultural Lime",
+      "Silixol Silicon"
+    ],
+    "questions": [
+      {
+        "en": "Are numerous small dark brown specks or freckles developing along veins of older leaves?",
+        "te": "పాత ఆకుల ఈనెల వెంట చిన్న చిన్న ముదురు గోధుమ రంగు చుక్కలు విస్తారంగా వస్తున్నాయా?",
+        "kn": "ಹಳೆಯ ಎಲೆಗಳ ನರಗಳ ಉದ್ದಕ್ಕೂ ಅನೇಕ ಸಣ್ಣ ಕಪ್ಪು-ಕಂದು ಚುಕ್ಕೆಗಳು ಮೂಡುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Are plants stunted and stiff with reduced tillering?",
+        "te": "మొక్కలు పిలకలు రాకుండా నిటారుగా బిగుసుకుపోయి ఎదగడం లేదా?",
+        "kn": "ಗಿಡಗಳು ಕವಲುಗಳಿಲ್ಲದೆ ಮರದಂತೆ ಬಿಗಿಯಾಗಿ ನಿಂತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Liming strongly reduces excessive manganese solubility. Silicon fertilizers prevent manganese accumulation in localized leaf spots."
+  },
+  "boron_toxicity": {
+    "folder": "47_Toxicity_Boron_Toxicity",
+    "group": "Nutrient Toxicity & Soil Imbalance",
+    "english": "Boron (B) Toxicity - Brown Elliptical Spots & Tip Necrosis",
+    "telugu": "బోరాన్ విషతుల్యత - ఆకుల అంచుల ఎండిపోవడం & నల్లటి మచ్చలు",
+    "kannada": "ಬೋರಾನ್ ವಿಷತ್ವ - ಎಲೆಯ ಅಂಚುಗಳ ಕಪ್ಪಾಗುವಿಕೆ ಮತ್ತು ಒಣಗುವಿಕೆ",
+    "scientific_name": "Soil/Water Toxicity: Irrigation water B > 2 mg/L or Soil B > 5 mg/kg",
+    "chemical_cibrc": "Copious leaching / flushing with good-quality, low-boron irrigation water. Apply Agricultural Gypsum @ 200-300 kg/acre to displace Boron. Avoid using tubewell water with Boron > 2 ppm.",
+    "dosage": "Gypsum: 200-300 kg/acre + Fresh water leaching",
+    "brands": [
+      "Agricultural Gypsum",
+      "Fresh Irrigation Water Flushing"
+    ],
+    "questions": [
+      {
+        "en": "Are leaf tips and margins turning chlorotic yellow followed by dark brown to black elliptical necrotic spots?",
+        "te": "ఆకుల చివరలు మరియు అంచులు పసుపుగా మారి ఆపై నల్లటి-గోధుమ గుండ్రటి మచ్చలతో ఎండిపోతున్నాయా?",
+        "kn": "ಎಲೆಯ ತುದಿ ಮತ್ತು ಅಂಚುಗಳು ಹಳದಿಯಾಗಿ ನಂತರ ಕಡು ಕಂದು ಬಣ್ಣದ ದುಂಡಗಿನ ಚುಕ್ಕೆಗಳಾಗಿ ಒಣಗುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Is the irrigation water saline or from deep arid-zone tubewells?",
+        "te": "సాగునీరు ఉప్పునీరా లేదా లోతైన బోరుబావుల నీరా?",
+        "kn": "ನೀವು ಬಳಸುವ ನೀರು ಉಪ್ಪುನೀರಾ ಅಥವಾ ಆಳವಾದ ಕೊಳವೆಬಾವಿಯ ನೀರೇ?"
+      }
+    ],
+    "agronomic_advice": "Boron toxicity is difficult to treat once in soil; heavy flushing with canal water and applying gypsum to promote drainage is the only reliable remedy."
+  },
+  "salinity_toxicity": {
+    "folder": "48_Toxicity_Salinity_Sodium_Toxicity",
+    "group": "Nutrient Toxicity & Soil Imbalance",
+    "english": "Salinity & Sodium (Na) Toxicity - White Leaf Tips & Patchy Wilting",
+    "telugu": "ఉప్పు / క్షార నేలల సమస్య - తెల్లటి ఆకుల చివరలు (Uppu Nela Samasya)",
+    "kannada": "ಉಪ್ಪು / ಕ್ಷಾರ ಮಣ್ಣಿನ ವಿಷತ್ವ - ಬಿಳಿ ಎಲೆ ತುದಿಗಳು (Kshara Bele Samasya)",
+    "scientific_name": "Soil Salinity: Electrical Conductivity (ECe) > 3 dS/m; SAR > 13",
+    "chemical_cibrc": "Leaching with good quality fresh water followed by deep surface drainage. Apply Agricultural Gypsum (CaSO4) @ 500-1000 kg/acre to displace exchangeable sodium. Grow salt-tolerant rice varieties (CSR-10, CSR-27, CSR-36, Lunishree). Apply Zinc Sulfate @ 25 kg/acre.",
+    "dosage": "Gypsum: 500-1000 kg/acre based on soil test; Zinc Sulfate: 25 kg/acre",
+    "brands": [
+      "Agricultural Gypsum",
+      "Zinc Sulfate 21%",
+      "CSR Salt-Tolerant Seeds"
+    ],
+    "questions": [
+      {
+        "en": "Are leaf tips turning whitish, rolling, and withering across patchy salty depressions in the field?",
+        "te": "పొలంలో అక్కడక్కడా తెల్లటి ఉప్పు తేలి ఆకుల చివరలు తెల్లబడి వడలిపోతున్నాయా?",
+        "kn": "ಹೊಲದಲ್ಲಿ ಅಲ್ಲಲ್ಲಿ ಉಪ್ಪಿನ ಪದರ ತೇಲಿ ಎಲೆಯ ತುದಿಗಳು ಬಿಳಿಯಾಗಿ ಬಾಡಿ ಒಣಗುತ್ತಿದ್ದಾವೆಯೇ?"
+      },
+      {
+        "en": "Is there a white salt crust visible on the soil surface when the field dries?",
+        "te": "పొలం ఆరినప్పుడు నేలపై తెల్లటి ఉప్పు పొర కనిపిస్తోందా?",
+        "kn": "ಜಮೀನು ಒಣಗಿದಾಗ ಮಣ್ಣಿನ ಮೇಲೆ ಬಿಳಿ ಉಪ್ಪಿನ ಪದರ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತಿದೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Never let saline fields dry out completely as capillary action brings toxic salts to the surface root zone. Maintain continuous shallow flooding with fresh water."
+  }
+}

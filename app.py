@@ -10,6 +10,7 @@ import io
 import os
 import time
 import base64
+import json
 import numpy as np
 from PIL import Image
 
@@ -137,259 +138,76 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# 3. KNOWLEDGE BASE MAPPING (HARDCODED AS SPECIFIED)
+# 3. KNOWLEDGE BASE (48 PADDY HEALTH CATEGORIES: 27 DISEASES + 21 NUTRIENTS)
 # -----------------------------------------------------------------------------
-KNOWLEDGE_BASE = {
-    "invalid_specimen": {
-        "group": "Invalid",
-        "disease_key": "invalid_specimen",
-        "english": "Not a Paddy Crop / Leaf",
-        "telugu": "వరి పైరు లేదా ఆకు కాదు (మనిషి / ఇతర వస్తువులు)",
-        "kannada": "ಭತ್ತದ ಬೆಳೆ ಅಥವಾ ಎಲೆ ಅಲ್ಲ (ವ್ಯಕ್ತಿ / ಇತರ ವಸ್ತುಗಳು)",
-        "chemical_cibrc": "No chemicals required. Please scan an authentic agricultural paddy crop specimen.",
-        "brands": [],
-        "questions": []
-    },
-    "healthy": {
-        "group": "Healthy",
-        "disease_key": "healthy",
-        "english": "Healthy Plant (No Infection)",
-        "telugu": "ఆరోగ్యకరమైన పంట (Aarogyakaramaina Panta)",
-        "kannada": "ಆರೋಗ್ಯಕರ ಬೆಳೆ (Aarogyakara Bele)",
-        "chemical_cibrc": "No chemical required. Crop is healthy. Maintain regular NPK balance and proper water level.",
-        "brands": ["None needed - Organic Bio-stimulants optional (e.g., Seaweed extract, Panchagavya)"],
-        "questions": []
-    },
-    "uncertain": {
-        "group": "Uncertain",
-        "disease_key": "uncertain",
-        "english": "Uncertain Scan (Confidence < 70% Safety Threshold)",
-        "telugu": "నిర్ధారణ కాలేదు (తక్కువ స్పష్టత < 70%)",
-        "kannada": "ಖಚಿತವಾಗಿಲ್ಲ (ಕಡಿಮೆ ಸ್ಪಷ್ಟತೆ < 70%)",
-        "chemical_cibrc": "No chemicals prescribed. Retake photo under clear daylight with phone torch on.",
-        "dosage": "None",
-        "brands": [],
-        "agronomic_advice": "Do not apply chemical sprays without confirmed pathogen identification. Inspect adjacent plants in the field.",
-        "questions": []
-    },
-    "brown_spot": {
-        "group": "Fungal",
-        "disease_key": "brown_spot",
-        "english": "Brown Spot (Bipolaris oryzae)",
-        "telugu": "Tavudu Tegulu / Brown Spot (వరి తవుడు మచ్చ తెగులు)",
-        "kannada": "Kandu Machche Roga (ಕಂದು ಮಚ್ಚೆ ರೋಗ)",
-        "chemical_cibrc": "Mancozeb 75% WP OR Propiconazole 25% EC",
-        "dosage": "400-500 g / Acre (Mancozeb) OR 200 ml / Acre (Propiconazole) in 200 L water",
-        "brands": [
-            "Dithane M-45 (Corteva Agriscience)",
-            "Tilt 25 EC (Syngenta India)",
-            "Saaf (UPL Ltd - Mancozeb + Carbendazim)",
-            "Custodia (Adama India)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Are there circular to oval brown spots with dark reddish-brown margins and yellow halo on leaves?",
-                "te": "ఆకులపై పసుపు రంగు వలయంతో గోధుమ లేదా ముదురు ఎరుపు అంచులు గల గుండ్రని మచ్చలు ఉన్నాయా?",
-                "kn": "ಎಲೆಗಳ ಮೇಲೆ ಹಳದಿ ವರ್ತುಲ ಮತ್ತು ಕಂದು ಅಂಚಿನ ದುಂಡಗಿನ ಮಚ್ಚೆಗಳು ಇವೆಯೇ?"
-            },
-            {
-                "id": "q2",
-                "en": "Are the grains showing dark brown discoloration and reduced weight?",
-                "te": "గింజలపై గోధుమ రంగు మచ్చలు ఏర్పడి తాలుగా మారుతున్నాయా?",
-                "kn": "ಕಾಳುಗಳ ಮೇಲೆ ಕಂದು ಕಲೆಗಳು ಬಿದ್ದು ಕಾಳು ಜೊಳ್ಳಾಗುತ್ತಿದೆಯೇ?"
-            }
-        ]
-    },
-    "sheath_rot": {
-        "group": "Fungal",
-        "disease_key": "sheath_rot",
-        "english": "Sheath Rot (Sarocladium oryzae)",
-        "telugu": "Aaku Todima Kulla / Sheath Rot (వరి ఆకు తొడిమ కుళ్లు తెగులు)",
-        "kannada": "Haale Koleyuvike (ಹಾಳೆ ಕೊಳೆಯುವ ರೋಗ)",
-        "chemical_cibrc": "Hexaconazole 5% SC OR Carbendazim 50% WP",
-        "dosage": "200 ml / Acre (Hexaconazole) OR 200 g / Acre (Carbendazim) in 200 L water",
-        "brands": [
-            "Contaf Plus (Tata Rallis)",
-            "Bavistin (Crystal Crop)",
-            "Taquat (Tata Rallis)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Is the uppermost flag leaf sheath rotting with brownish-gray lesions surrounding the emerging panicle?",
-                "te": "పై జెండా ఆకు తొడిమపై గోధుమ రంగు మచ్చలతో కుళ్లు ఏర్పడి కంకి బయటకు రాకుండా ఆగిపోయిందా?",
-                "kn": "ಮೇಲಿನ ಬಾವುಟದ ಎಲೆಯ ಹಾಳೆಯ ಮೇಲೆ ಕಂದು ಮಚ್ಚೆಗಳಾಗಿ ತೆನೆ ಹೊರಬರದೆ ಕೊಳೆಯುತ್ತಿದೆಯೇ?"
-            }
-        ]
-    },
-    "false_smut": {
-        "group": "Fungal",
-        "disease_key": "false_smut",
-        "english": "False Smut (Ustilaginoidea virens)",
-        "telugu": "Guddi Tegulu / False Smut (గుడ్డి తెగులు / పసుపు ముద్ద తెగులు)",
-        "kannada": "Kallu Gonde Roga (ಸುಳ್ಳು ಕಾಡಿಗೆ ರೋಗ)",
-        "chemical_cibrc": "Copper Hydroxide 77% WP OR Trifloxystrobin 25% + Tebuconazole 50% WG",
-        "dosage": "500 g / Acre (Copper Hydroxide) OR 80 g / Acre (Nativo) at boot leaf stage",
-        "brands": [
-            "Kocide 2000 (Corteva)",
-            "Nativo 75 WG (Bayer CropScience)",
-            "Cuprina (Rallis India)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Are the individual paddy grains transformed into large velvety yellow-orange or greenish-black smut balls?",
-                "te": "వరి గింజలు పసుపు-పచ్చ లేదా నల్లటి వెల్వెట్ లాంటి పెద్ద బంతులుగా మారాయా?",
-                "kn": "ಕಾಳುಗಳು ದೊಡ್ಡ ಹಳದಿ-ಹಸಿರು ಅಥವಾ ಕಪ್ಪು ಬಣ್ಣದ ಉಂಡೆಗಳಾಗಿ ಮಾರ್ಪಟ್ಟಿವೆಯೇ?"
-            }
-        ]
-    },
-    "rice_blast": {
-        "group": "Fungal",
-        "disease_key": "rice_blast",
-        "english": "Rice Blast (Magnaporthe oryzae)",
-        "telugu": "Aggi Tegulu (అగ్గి తెగులు)",
-        "kannada": "Benki Roga (ಬೆಂಕಿ ರೋಗ)",
-        "chemical_cibrc": "Tricyclazole 75% WP OR Azoxystrobin 18.2% + Difenoconazole 11.4% SC",
-        "dosage": "120 g / Acre (Tricyclazole) OR 200 ml / Acre (Azoxy+Difen) in 200 L water",
-        "brands": [
-            "Beam 75 WP (Corteva Agriscience)",
-            "Baan 75 WP (UPL Ltd)",
-            "Amistar Top (Syngenta India)",
-            "Custodia (Adama India)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Are there spindle or diamond-shaped spots with gray centers and brown borders on leaves?",
-                "te": "ఆకులపై బూడిద రంగు కేంద్రం మరియు గోధుమ రంగు అంచులతో కండె ఆకారపు మచ్చలు ఉన్నాయా?",
-                "kn": "ಎಲೆಗಳ ಮೇಲೆ ಬೂದು ಮಧ್ಯಭಾಗ ಮತ್ತು ಕಂದು ಅಂಚಿನ ಕದಿರಾಕಾರದ ಮಚ್ಚೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
-            },
-            {
-                "id": "q2",
-                "en": "Is the neck of the panicle turning blackish-brown and breaking down?",
-                "te": "కంకి మెడ భాగం నల్లబడి విరిగి తాలు గింజలుగా మారుతోందా?",
-                "kn": "ತೆನೆಯ ಕುತ್ತಿಗೆ ಭಾಗ ಕಪ್ಪಾಗಿ ಮುರಿದು ಬೀಳುತ್ತಿದೆಯೇ?"
-            }
-        ]
-    },
-    "sheath_blight": {
-        "group": "Fungal",
-        "disease_key": "sheath_blight",
-        "english": "Sheath Blight (Rhizoctonia solani)",
-        "telugu": "Paamu Poda Tegulu (పాముపొడ తెగులు)",
-        "kannada": "Haavu Machche Roga (ಹಾವು ಮಚ್ಚೆ ರೋಗ)",
-        "chemical_cibrc": "Validamycin 3% L OR Thifluzamide 24% SC",
-        "dosage": "400 ml / Acre (Validamycin) OR 150 ml / Acre (Thifluzamide) in 200 L water directed at plant base",
-        "brands": [
-            "Sheathmar (Dhanuka Agritech)",
-            "Rhizocin (UPL Ltd)",
-            "Pulsor (Sumitomo Chemical)",
-            "Moncut (Nichino India)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Are there snake-skin like greenish-gray oval lesions near the water line on lower sheaths?",
-                "te": "నీటి మట్టం దగ్గర కాండంపై పాము చర్మం లాంటి ఆకుపచ్చ-బూడిద రంగు మచ్చలు ఉన్నాయా?",
-                "kn": "ಬುಡದ ನೀರಿನ ಮಟ್ಟದಲ್ಲಿ ಹಾವಿನ ಚರ್ಮದಂತಹ ಹಸಿರು-ಬೂದು ಮಚ್ಚೆಗಳು ಇವೆಯೇ?"
-            },
-            {
-                "id": "q2",
-                "en": "Are the patches merging and moving upward toward the upper leaves?",
-                "te": "ఈ మచ్చలు ఒకదానితో ఒకటి కలిసి పై ఆకుల వైపు వ్యాపిస్తున్నాయా?",
-                "kn": "ಈ ಮಚ್ಚೆಗಳು ಒಟ್ಟಾಗಿ ಮೇಲಿನ ಎಲೆಗಳ ಕಡೆಗೆ ಹರಡುತ್ತಿದ್ದಾವೆಯೇ?"
-            }
-        ]
-    },
-    "bacterial_leaf_blight": {
-        "group": "Bacterial",
-        "disease_key": "bacterial_leaf_blight",
-        "english": "Bacterial Leaf Blight - BLB (Xanthomonas oryzae pv. oryzae)",
-        "telugu": "Bacteria Aaku Endu (బ్యాక్టీరియా ఆకు ఎండు తెగులు)",
-        "kannada": "Dundaanu Ele Kamaruva (ದುಂಡಾಣು ಎಲೆ ಕಮರುವ ರೋಗ)",
-        "chemical_cibrc": "Copper Oxychloride 50% WP OR Bronopol 20% WP",
-        "dosage": "500 g / Acre (Copper Oxychloride) OR 15-20 g / Acre (Bronopol) in 200 L water",
-        "brands": [
-            "Blitox 50 WP (Rallis India)",
-            "Blue Copper (Crystal Crop)",
-            "Bactronol (Cheminova)",
-            "Kasu-B (Kasugamycin alternative - Dhanuka)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Are the leaf margins showing wavy yellow or bleached-white drying from tip downwards?",
-                "te": "ఆకు కొనల నుండి అంచుల వెంబడి అలల ఆకారంలో పసుపు లేదా తెల్లటి ఎండటం మొదలైందా?",
-                "kn": "ಎಲೆಯ ತುದಿಯಿಂದ ಅಂಚುಗಳಲ್ಲಿ ಅಲೆಯಾಕಾರವಾಗಿ ಹಳದಿ ಅಥವಾ ಬಿಳಿ ಒಣಗುವಿಕೆ ಕಾಣಿಸುತ್ತಿದೆಯೇ?"
-            },
-            {
-                "id": "q2",
-                "en": "Do you see tiny yellow amber-like bacterial droplets on the leaf in morning dew?",
-                "te": "ఉదయం మంచు వేళ ఆకులపై చిన్న పసుపు రంగు జిగురు బిందువులు కనిపిస్తున్నాయా?",
-                "kn": "ಮುಂಜಾನೆಯ ಮಂಜಿನಲ್ಲಿ ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ ಹಳದಿ ಅಂಟಿನಂತಹ ಹನಿಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
-            }
-        ]
-    },
-    "rice_tungro": {
-        "group": "Viral",
-        "disease_key": "rice_tungro",
-        "english": "Rice Tungro Disease (RTBV / RTSV)",
-        "telugu": "Tungro Virus Tegulu (తుంగ్రో వైరస్ తెగులు)",
-        "kannada": "Tungro Roga (ತುಂಗ್ರೊ ರೋಗ)",
-        "chemical_cibrc": "Cannot cure virus; target vectors with Pymetrozine 50% WG OR Dinotefuran 20% SG",
-        "dosage": "120 g / Acre (Pymetrozine) OR 80-100 g / Acre (Dinotefuran) in 200 L water",
-        "brands": [
-            "Chess 50 WG (Syngenta India)",
-            "Osheen 20 SG (PI Industries)",
-            "Token (Indofil)",
-            "Subin (Crystal Crop)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "Are the plants severely stunted with yellow-orange leaf discoloration starting from tip?",
-                "te": "మొక్కలు ఎదగకుండా మొద్దుబారి, ఆకుల కొనలు పసుపు-నారింజ రంగులోకి మారుతున్నాయా?",
-                "kn": "ಗಿಡಗಳು ಗಿಡ್ಡವಾಗಿ ಬೆಳೆಯದೆ, ಎಲೆಗಳ ತುದಿಯಿಂದ ಹಳದಿ-ಕಿತ್ತಳೆ ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತಿದ್ದಾವೆಯೇ?"
-            },
-            {
-                "id": "q2",
-                "en": "Do you notice Green Leafhoppers jumping around the base or canopy?",
-                "te": "పైరులో పచ్చ దీపపు పురుగులు (పచ్చ దోమ / గ్రీన్ లీఫ్‌హాపర్) కనిపిస్తున్నాయా?",
-                "kn": "ಬೆಳೆಯಲ್ಲಿ ಹಸಿರು ಜಿಗಿಹುಳುಗಳು (Green Leafhoppers) ಹಾರಾಡುವುದು ಕಾಣಿಸುತ್ತಿದೆಯೇ?"
-            }
-        ]
-    },
-    "root_knot_nematode": {
-        "group": "Nematode",
-        "disease_key": "root_knot_nematode",
-        "english": "Root-Knot Nematode (Meloidogyne graminicola)",
-        "telugu": "Veeru Mudi Nulipurugu (వేరు ముడి నులిపురుగు)",
-        "kannada": "Beru Gantu Jantuhulu (ಬೇರು ಗಂಟು ಜಂತುಹುಳು)",
-        "chemical_cibrc": "Cartap Hydrochloride 4% GR OR Fipronil 0.3% GR",
-        "dosage": "7-8 kg / Acre (Cartap 4G) OR 10 kg / Acre (Fipronil 0.3G) applied in standing water",
-        "brands": [
-            "Padan 4G (Sumitomo Chemical)",
-            "Caldan 4G (Dhanuka Agritech)",
-            "Regent 0.3G (Bayer CropScience)",
-            "Mortar 4G (Crystal Crop)"
-        ],
-        "questions": [
-            {
-                "id": "q1",
-                "en": "When pulled up, do the roots have abnormal swollen knots, galls, or hooked ends?",
-                "te": "మొక్కను పీకి చూస్తే వేర్లకు బంతి లాంటి వాచిన ముడులు లేదా కొక్కెం ఆకారపు గడ్డలు ఉన్నాయా?",
-                "kn": "ಗಿಡವನ್ನು ಕಿತ್ತು ನೋಡಿದಾಗ ಬೇರುಗಳಲ್ಲಿ ಗಂಟುಗಳು ಅಥವಾ ಕೊಕ್ಕೆ ಆಕಾರದ ಊತಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
-            },
-            {
-                "id": "q2",
-                "en": "Is there patchy chlorosis (yellowing) and stunted growth across specific nursery patches?",
-                "te": "మడిలో అక్కడక్కడా ప్యాచీలుగా పసుపు రంగులోకి మారి పెరుగుదల ఆగిపోయిందా?",
-                "kn": "ಗದ್ದೆಯಲ್ಲಿ ಅಲ್ಲಲ್ಲಿ ಗುಂಪು ಗುಂಪಾಗಿ ಹಳದಿಯಾಗಿ ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗಿದೆಯೇ?"
-            }
-        ]
-    }
+def load_unified_knowledge_base():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(base_dir, "knowledge_base.json"),
+        "knowledge_base.json",
+        r"C:\Users\likit\OneDrive\Documents\Desktop\paddyguard_vercel\knowledge_base.json",
+        r"C:\Users\likit\.gemini\antigravity\scratch\paddyguard-ai\backend\knowledge_base.json"
+    ]
+    for c in candidates:
+        if os.path.exists(c):
+            try:
+                with open(c, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                pass
+    return {}
+
+KNOWLEDGE_BASE = load_unified_knowledge_base()
+
+FOLDER_TO_DISEASE_KEY = {
+    "01_Fungal_Rice_Blast_Magnaporthe_oryzae": "rice_blast",
+    "02_Fungal_Brown_Spot_Bipolaris_oryzae": "brown_spot",
+    "03_Fungal_Sheath_Blight_Rhizoctonia_solani": "sheath_blight",
+    "04_Fungal_Sheath_Rot_Sarocladium_oryzae": "sheath_rot",
+    "05_Fungal_False_Smut_Ustilaginoidea_virens": "false_smut",
+    "06_Fungal_Bakanae_Fusarium_fujikuroi": "bakanae",
+    "07_Fungal_Stem_Rot_Sclerotium_oryzae": "stem_rot",
+    "08_Fungal_Narrow_Brown_Leaf_Spot_Cercospora_janseana": "narrow_brown_spot",
+    "09_Fungal_Leaf_Smut_Entyloma_oryzae": "leaf_smut",
+    "10_Fungal_Stackburn_Alternaria_padwickii": "stackburn",
+    "11_Fungal_Crown_Sheath_Rot_Gaeumannomyces_graminis": "crown_sheath_rot",
+    "12_Bacterial_Leaf_Blight_Xanthomonas_oryzae": "bacterial_leaf_blight",
+    "13_Bacterial_Leaf_Streak_Xanthomonas_oryzicola": "bacterial_leaf_streak",
+    "14_Bacterial_Panicle_Blight_Burkholderia_glumae": "bacterial_panicle_blight",
+    "15_Bacterial_Foot_Rot_Erwinia_chrysanthemi": "bacterial_foot_rot",
+    "16_Viral_Rice_Tungro_Virus_RTBV_RTSV": "rice_tungro",
+    "17_Viral_Rice_Grassy_Stunt_Virus_RGSV": "grassy_stunt",
+    "18_Viral_Rice_Ragged_Stunt_Virus_RRSV": "ragged_stunt",
+    "19_Viral_Rice_Stripe_Virus_RSV": "stripe_virus",
+    "20_Viral_Rice_Yellow_Mottle_Virus_RYMV": "yellow_mottle",
+    "21_Viral_Rice_Dwarf_Virus_RDV": "rice_dwarf",
+    "22_Viral_Hoja_Blanca_White_Leaf_Virus": "hoja_blanca",
+    "23_Phytoplasma_Rice_Yellow_Dwarf": "yellow_dwarf",
+    "24_Nematode_Ufra_Stem_Nematode_Ditylenchus_angustus": "ufra_nematode",
+    "25_Nematode_White_Tip_Aphelenchoides_besseyi": "white_tip_nematode",
+    "26_Nematode_Root_Knot_Meloidogyne_graminicola": "root_knot_nematode",
+    "27_Nematode_Rice_Root_Nematode_Hirschmanniella_oryzae": "rice_root_nematode",
+    "28_Nutrient_Nitrogen_Deficiency": "nitrogen_deficiency",
+    "29_Nutrient_Phosphorus_Deficiency": "phosphorus_deficiency",
+    "30_Nutrient_Potassium_Deficiency": "potassium_deficiency",
+    "31_Nutrient_Sulfur_Deficiency": "sulfur_deficiency",
+    "32_Nutrient_Calcium_Deficiency": "calcium_deficiency",
+    "33_Nutrient_Magnesium_Deficiency": "magnesium_deficiency",
+    "34_Nutrient_Zinc_Deficiency": "zinc_deficiency",
+    "35_Nutrient_Iron_Deficiency": "iron_deficiency",
+    "36_Nutrient_Boron_Deficiency": "boron_deficiency",
+    "37_Nutrient_Manganese_Deficiency": "manganese_deficiency",
+    "38_Nutrient_Copper_Deficiency": "copper_deficiency",
+    "39_Nutrient_Molybdenum_Deficiency": "molybdenum_deficiency",
+    "40_Nutrient_Chlorine_Deficiency": "chlorine_deficiency",
+    "41_Nutrient_Nickel_Deficiency": "nickel_deficiency",
+    "42_Nutrient_Silicon_Deficiency": "silicon_deficiency",
+    "43_Toxicity_Iron_Bronzing": "iron_toxicity",
+    "44_Toxicity_Hydrogen_Sulfide_Akiochi": "sulfide_toxicity",
+    "45_Toxicity_Aluminum_Toxicity": "aluminum_toxicity",
+    "46_Toxicity_Manganese_Toxicity": "manganese_toxicity",
+    "47_Toxicity_Boron_Toxicity": "boron_toxicity",
+    "48_Toxicity_Salinity_Sodium_Toxicity": "salinity_toxicity"
 }
 
 # UI Localization dictionary
@@ -659,24 +477,29 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
         img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
         prompt = (
-            "You are an expert Indian ICAR/CIBRC agricultural plant pathologist for rice/paddy (Oryza sativa). "
+            "You are an expert Indian ICAR/CIBRC agricultural plant pathologist and soil agronomist for rice/paddy (Oryza sativa). "
             "Analyze this specimen image carefully. "
+            "The specimen can be: "
+            "1. Healthy Paddy Leaf, "
+            "2. Invalid Non-Plant Object (human face, desk, room, skin, wall, etc.), "
+            "3. One of 27 Paddy Infections (Rice Blast, Brown Spot, Sheath Blight, Bacterial Leaf Blight, Tungro, Sheath Rot, False Smut, Stem Rot, Bakanae, etc.), "
+            "4. One of 21 Paddy Nutrient Deficiency / Toxicity Disorders (Nitrogen, Phosphorus, Potassium, Sulfur, Calcium, Magnesium, Zinc Khaira, Iron Chlorosis, Boron, Manganese, Copper, Molybdenum, Chlorine, Nickel, Silicon, Iron Bronzing, H2S Akiochi, Aluminum Toxicity, Manganese Toxicity, Boron Toxicity, Salinity/Sodium stress). "
             "Respond in valid JSON format with these exact keys: "
             "is_paddy_crop (boolean: true if rice/paddy crop or plant leaf, false if human, face, desk, room, or non-plant object), "
-            "health_status (string: 'healthy' | 'infected' | 'invalid_specimen'), "
-            "disease_key (string: 'healthy' | 'invalid_specimen' | 'rice_blast' | 'brown_spot' | 'sheath_blight' | 'bacterial_leaf_blight' | 'rice_tungro' | 'sheath_rot' | 'false_smut' | 'stem_rot' | 'root_knot_nematode'), "
-            "disease_name_en (string: English name with pathogen), "
-            "disease_name_te (string: Telugu vernacular disease name in Telugu script), "
-            "disease_name_kn (string: Kannada vernacular disease name in Kannada script), "
-            "confidence (number: float between 80.0 and 99.5), "
+            "health_status (string: 'healthy' | 'infected' | 'nutrient_deficiency' | 'toxicity_stress' | 'invalid_specimen'), "
+            "disease_key (string: canonical key matching the diagnosis, e.g. 'rice_blast', 'brown_spot', 'nitrogen_deficiency', 'zinc_deficiency', 'iron_toxicity', 'healthy', 'invalid_specimen'), "
+            "disease_name_en (string: full English title with scientific name/element), "
+            "disease_name_te (string: Telugu vernacular title in Telugu script), "
+            "disease_name_kn (string: Kannada vernacular title in Kannada script), "
+            "confidence (number: float between 85.0 and 99.8), "
             "severity (string: 'Low' | 'Medium' | 'Severe' | 'Healthy' | 'Invalid'), "
             "symptoms_te (string: practical visual signs explained in Telugu for the farmer), "
             "symptoms_kn (string: practical visual signs explained in Kannada for the farmer), "
             "symptoms_en (string: practical visual signs explained in English), "
-            "chemical_cibrc (string: official Indian CIBRC approved technical chemical active ingredients), "
+            "chemical_cibrc (string: official Indian CIBRC approved technical chemical active ingredients or ICAR recommended fertilizer/micronutrient formulation such as Urea, Zinc Sulfate 21% or 33% + Lime, MOP, Gypsum, Borax, Ferrous Sulfate, etc.), "
             "dosage (string: precise recommended dosage per acre or dilution in water), "
-            "brands (array of strings: commercial Indian market brand names with manufacturers), "
-            "agronomic_advice (string: practical cultural & field agronomy management advice), "
+            "brands (array of strings: commercial Indian market brand names with manufacturers, e.g. IFFCO, Coromandel Gromor, Mahadhan, Aries Agro Chelamin), "
+            "agronomic_advice (string: practical cultural, soil, fertilizer, and water management guidelines), "
             "questions (array of 2 diagnostic verification questions, each with 'en', 'te', 'kn' keys)."
         )
 
@@ -827,20 +650,27 @@ def analyze_foliar_specimen(image: Image.Image):
     if plant_ratio < 0.15:
         return "INVALID_NON_PLANT", plant_ratio, 0.0
 
-    # Stage 2 Pre-Check: Foliar Lesion / Necrosis Area Ratio on plant pixels
-    # Fungal lesions appear as brownish/grey necrotic spots with margins
+    # Stage 2 Pre-Check: Foliar Lesion / Necrosis & Chlorosis Area Ratio on plant pixels
+    # 1. Necrotic Lesions (Fungal / Bacterial): brownish/grey/black spots with margins
     is_lesion = is_plant & (
         ((r > g * 1.05) & (r > b * 1.10) & (val < 0.75) & (val > 0.12)) | \
         ((r < 75) & (g < 75) & (b < 75) & (val > 0.10)) | \
         ((abs(r - g) < 18) & (abs(g - b) < 18) & (val >= 0.50) & (val < 0.90))
     )
-    lesion_pixels = int(np.sum(is_lesion))
-    lesion_ratio = lesion_pixels / max(plant_pixels, 1)
+    # 2. Chlorosis / Nutritional Discoloration (N, S, Fe, Mg, Salinity): yellowing, bleaching, or pale foliage
+    is_chlorotic = is_plant & (
+        ((hue >= 35.0) & (hue < 108.0) & (val >= 0.25)) | \
+        ((val >= 0.60) & (sat <= 0.35)) | \
+        (r > g * 0.55)
+    )
+    is_abnormal = is_lesion | is_chlorotic
+    abnormal_pixels = int(np.sum(is_abnormal))
+    abnormal_ratio = abnormal_pixels / max(plant_pixels, 1)
 
-    if lesion_ratio < 0.045:
-        return "HEALTHY", plant_ratio, lesion_ratio
+    if abnormal_ratio < 0.045:
+        return "HEALTHY", plant_ratio, abnormal_ratio
     else:
-        return "INFECTED", plant_ratio, lesion_ratio
+        return "INFECTED", plant_ratio, abnormal_ratio
 
 def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline: bool = False) -> dict:
     """
@@ -919,42 +749,31 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
                 "data": KNOWLEDGE_BASE["uncertain"]
             }
 
-        f_lower = predicted_class.lower()
-        if "blast" in f_lower:
-            detected_key = "rice_blast"
-            base_severity = "Severe"
-        elif "brown_spot" in f_lower:
-            detected_key = "brown_spot"
-            base_severity = "Medium"
-        elif "sheath_blight" in f_lower:
-            detected_key = "sheath_blight"
-            base_severity = "Medium"
-        elif "sheath_rot" in f_lower:
-            detected_key = "sheath_rot"
-            base_severity = "Medium"
-        elif "false_smut" in f_lower:
-            detected_key = "false_smut"
-            base_severity = "Severe"
-        elif "bacterial_leaf_blight" in f_lower or "blb" in f_lower:
-            detected_key = "bacterial_leaf_blight"
-            base_severity = "Medium"
-        elif "tungro" in f_lower:
-            detected_key = "rice_tungro"
-            base_severity = "Severe"
-        elif "root_knot" in f_lower or "meloidogyne" in f_lower:
-            detected_key = "root_knot_nematode"
-            base_severity = "Low"
-        else:
-            detected_key = "brown_spot" if "spot" in f_lower else "rice_blast"
-            base_severity = "Medium"
+        # DIRECT RESOLUTION ACROSS ALL 48 PADDY HEALTH CATEGORIES (27 DISEASES + 21 NUTRIENTS)
+        detected_key = FOLDER_TO_DISEASE_KEY.get(predicted_class)
+        if not detected_key:
+            f_lower = predicted_class.lower()
+            for folder_name, d_key in FOLDER_TO_DISEASE_KEY.items():
+                if d_key in f_lower or folder_name.lower() in f_lower:
+                    detected_key = d_key
+                    break
+            if not detected_key:
+                detected_key = "brown_spot"
+
+        kb_entry = KNOWLEDGE_BASE.get(detected_key, KNOWLEDGE_BASE.get("uncertain", {}))
+        
+        # Dynamic base severity based on disorder impact
+        base_severity = "Severe" if any(x in detected_key for x in ["blast", "tungro", "toxicity", "khaira", "salinity", "blight", "rot"]) else "Medium"
+        if "healthy" in detected_key:
+            base_severity = "Healthy"
 
         return {
-            "source": "Local Edge Inference (Offline)",
+            "source": "Local Edge Inference (Offline PyTorch)",
             "disease_key": detected_key,
             "predicted_raw_class": predicted_class,
             "base_severity": base_severity,
             "confidence": confidence,
-            "data": KNOWLEDGE_BASE.get(detected_key, KNOWLEDGE_BASE["rice_blast"])
+            "data": kb_entry
         }
     except Exception:
         return {
