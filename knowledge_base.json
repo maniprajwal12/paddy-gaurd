@@ -1231,5 +1231,118 @@
       }
     ],
     "agronomic_advice": "Never let saline fields dry out completely as capillary action brings toxic salts to the surface root zone. Maintain continuous shallow flooding with fresh water."
+  },
+  "leaf_scald": {
+    "folder": "49_Fungal_Leaf_Scald_Microdochium_oryzae",
+    "group": "Fungal",
+    "english": "Leaf Scald (Microdochium oryzae)",
+    "telugu": "ఆకు కాలిపోయే తెగులు / లీఫ్ స్కాల్డ్ (Aaku Kaalipoye Tegulu)",
+    "kannada": "ಎಲೆ ಕಮರುವ ರೋಗ / ಲೀಫ್ ಸ್ಕಾಲ್ಡ್ (Ele Kamaruva Roga)",
+    "scientific_name": "Microdochium oryzae (Monographella albescens)",
+    "chemical_cibrc": "Carbendazim 50% WP OR Azoxystrobin 23% SC OR Propiconazole 25% EC. Avoid excess Nitrogen top dressing during wet cloudy spells.",
+    "dosage": "Carbendazim: 200 g/acre OR Propiconazole: 200 ml/acre in 200 L water",
+    "brands": [
+      "Bavistin (Carbendazim)",
+      "Amistar (Azoxystrobin)",
+      "Tilt 25 EC (Propiconazole)"
+    ],
+    "questions": [
+      {
+        "en": "Do you see large zonate (alternating light tan and dark brown wavy bands) lesions starting from leaf tips or edges?",
+        "te": "ఆకుల చివరల నుండి లేత మరియు ముదురు గోధుమ రంగు అలల వంటి వలయాలు కనిపిస్తున్నాయా?",
+        "kn": "ಎಲೆಯ ತುದಿಯಿಂದ ತಿಳಿ ಮತ್ತು ಕಡು ಕಂದು ಬಣ್ಣದ ಅಲೆಅಲೆಯಾದ ಪಟ್ಟೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Has there been continuous high humidity, rain, or heavy Nitrogen application?",
+        "te": "ఇటీవల వర్షాలు, అధిక తేమ ఉండి లేదా నత్రజని (యూరియా) ఎక్కువగా వేశారా?",
+        "kn": "ಇತ್ತೀಚೆಗೆ ನಿರಂತರ ಮಳೆ, ಹೆಚ್ಚಿನ ತೇವಾಂಶ ಅಥವಾ ಅಧಿಕ ಯೂರಿಯಾ ಬಳಕೆ ಮಾಡಿದ್ದೀರಾ?"
+      }
+    ],
+    "agronomic_advice": "Apply balanced Nitrogen in split doses and maintain good field spacing. Treat seeds with Carbendazim @ 2 g/kg seed before sowing."
+  },
+  "dead_heart": {
+    "folder": "50_Pest_Dead_Heart_Stem_Borer",
+    "group": "Pest Damage",
+    "english": "Dead Heart / Yellow Stem Borer Damage (Scirpophaga incertulas)",
+    "telugu": "కాండం తొలుచు పురుగు / చనిపోయిన మొవ్వ (Kaandam Toluchu Purugu / Dead Heart)",
+    "kannada": "ಕಾಂಡ ಕೊರೆಯುವ ಹುಳು / ಸುಳಿ ಒಣಗುವುದು (Kaanda Koreyuva Hulu / Dead Heart)",
+    "scientific_name": "Scirpophaga incertulas (Yellow Stem Borer)",
+    "chemical_cibrc": "Chlorantraniliprole 0.4% GR (broadcasting) OR Chlorantraniliprole 18.5% SC OR Cartap Hydrochloride 4% G / 50% SP (CIBRC approved). Use pheromone traps @ 4-5/acre for monitoring.",
+    "dosage": "Chlorantraniliprole 18.5% SC: 60 ml/acre in 200 L water OR Cartap Hydrochloride 4% G: 8 kg/acre",
+    "brands": [
+      "Coragen (FMC)",
+      "Ferterra (FMC)",
+      "Caldan 4G / 50SP (Dhanuka)",
+      "Padan 4G"
+    ],
+    "questions": [
+      {
+        "en": "Does the central dried shoot (dead heart) pull out easily from the plant base with a rotten smell or bore hole?",
+        "te": "మొక్క మధ్యలోని ఎండిపోయిన మొవ్వను లాగితే సులభంగా ఊడివచ్చి రంధ్రం కనిపిస్తోందా?",
+        "kn": "ಗಿಡದ ಮಧ್ಯದ ಒಣಗಿದ ಸುಳಿಯನ್ನು ಎಳೆದರೆ ಸುಲಭವಾಗಿ ಕಿತ್ತು ಬರುತ್ತದೆಯೇ ಮತ್ತು ಕಾಂಡದಲ್ಲಿ ರಂಧ್ರವಿದೆಯೇ?"
+      },
+      {
+        "en": "Are white-to-yellow moths or egg masses seen on leaf tips at dusk?",
+        "te": "సాయంత్రం వేళల్లో పసుపు/తెలుపు రెక్కల పురుగులు లేదా ఆకుల చివర గుడ్ల సముదాయం కనిపిస్తున్నాయా?",
+        "kn": "ಸಂಜೆ ವೇಳೆ ಹೊಲದಲ್ಲಿ ಹಳದಿ/ಬಿಳಿ ಪತಂಗಗಳು ಅಥವಾ ಎಲೆಯ ತುದಿಯಲ್ಲಿ ಮೊಟ್ಟೆಗಳ ಗುಂಪು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Install pheromone traps (@ 4-5/acre) and avoid close transplanting. Clip seedling tips before transplanting to remove egg masses. Do not confuse with fungal wilt or nutrient deficiency."
+  },
+  "downy_mildew": {
+    "folder": "51_Fungal_Downy_Mildew_Sclerophthora_macrospora",
+    "group": "Fungal",
+    "english": "Downy Mildew / Crazy Top (Sclerophthora macrospora)",
+    "telugu": "బూజు తెగులు / డౌనీ మిల్డ్యూ (Downy Mildew)",
+    "kannada": "ಬೂಜು ರೋಗ / ಡೌನಿ ಮಿಲ್ಡ್ಯೂ (Downy Mildew Roga)",
+    "scientific_name": "Sclerophthora macrospora",
+    "chemical_cibrc": "Metalaxyl-M 4% + Mancozeb 64% WP OR Copper Oxychloride 50% WP. Ensure proper field drainage because pathogen spreads rapidly in submerged nursery beds.",
+    "dosage": "Metalaxyl + Mancozeb: 400-500 g/acre in 200 L water; Copper Oxychloride: 500 g/acre",
+    "brands": [
+      "Ridomil Gold (Syngenta)",
+      "Blitox 50 WP (Rallis India)",
+      "Krilaxyl"
+    ],
+    "questions": [
+      {
+        "en": "Are young leaves showing yellowish-white speckles, twisted/malformed growth, or white downy fungal fuzz underneath?",
+        "te": "లేత ఆకులపై పసుపు-తెలుపు మచ్చలు, వంకరటింకర ఎదుగుదల లేదా అడుగున తెల్లటి బూజు కనిపిస్తోందా?",
+        "kn": "ಎಳೆಯ ಎಲೆಗಳ ಮೇಲೆ ಹಳದಿ-ಬಿಳಿ ಚುಕ್ಕೆಗಳು, ಸುರುಳಿಯಾದ ಬೆಳವಣಿಗೆ ಅಥವಾ ಎಲೆಯ ಕೆಳಗೆ ಬಿಳಿ ಬೂಜು ಇದೆಯೇ?"
+      },
+      {
+        "en": "Were the seedlings submerged by flood or heavy rain recently?",
+        "te": "ఇటీవల నారుమడి లేదా పొలం వరద నీటిలో మునిగిపోయిందా?",
+        "kn": "ಇತ್ತೀಚೆಗೆ ಸಸಿಗಳು ಅಥವಾ ಗದ್ದೆ ಮಳೆ/ಪ್ರವಾಹದ ನೀರಿನಲ್ಲಿ ಮುಳುಗಿದ್ದವೇ?"
+      }
+    ],
+    "agronomic_advice": "Drain excess water from nurseries and low-lying fields immediately. Avoid raising nurseries in waterlogged areas."
+  },
+  "rice_hispa": {
+    "folder": "52_Pest_Rice_Hispa_Dicladispa_armigera",
+    "group": "Pest Damage",
+    "english": "Rice Hispa Leaf Scraping (Dicladispa armigera)",
+    "telugu": "వరి తాటాకు తెగులు / హిస్పా పురుగు (Vari Taataaku Tegulu / Hispa)",
+    "kannada": "ಭತ್ತದ ಹಿಸ್ಪಾ / ಎಲೆ ಕೆರೆಯುವ ಹುಳು (Hispa Keeta Baadhe)",
+    "scientific_name": "Dicladispa armigera",
+    "chemical_cibrc": "Quinalphos 25% EC OR Chlorpyrifos 20% EC OR Lambda-Cyhalothrin 5% EC (CIBRC approved). Apply only when economic threshold (1 adult/hill or 1 damaged leaf/hill) is crossed.",
+    "dosage": "Quinalphos 25% EC: 400 ml/acre OR Lambda-Cyhalothrin 5% EC: 200 ml/acre in 200 L water",
+    "brands": [
+      "Ekalux (Syngenta)",
+      "Karate (Syngenta)",
+      "Dursban"
+    ],
+    "questions": [
+      {
+        "en": "Are leaves showing parallel translucent white scraped streaks running along the veins (not solid yellowing)?",
+        "te": "ఆకుల ఈనెలకు సమాంతరంగా గీసినట్లు తెల్లటి పారదర్శక గీతలు కనిపిస్తున్నాయా?",
+        "kn": "ಎಲೆಗಳ ನರಗಳಿಗೆ ಸಮಾನಾಂತರವಾಗಿ ಗೀಚಿದಂತಹ ಬಿಳಿ ಪಾರದರ್ಶಕ ಗೆರೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      },
+      {
+        "en": "Can you spot small shiny blue-black spiny beetles feeding on the leaves?",
+        "te": "ఆకులపై చిన్న నీలం-నలుపు ముళ్ల పురుగులు కనిపిస్తున్నాయా?",
+        "kn": "ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ ಹೊಳೆಯುವ ನೀಲಿ-ಕಪ್ಪು ಮುಳ್ಳಿನ ಜೀರುಂಡೆಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ?"
+      }
+    ],
+    "agronomic_advice": "Avoid excess Nitrogen fertilizer which attracts Hispa adults. Clipping heavily damaged leaf tips in nursery reduces pest load before transplanting."
   }
 }

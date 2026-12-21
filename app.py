@@ -11,8 +11,22 @@ import os
 import time
 import base64
 import json
+import hashlib
 import numpy as np
 from PIL import Image
+
+from paddy_ml_utils import (
+    build_dual_head_model,
+    predict_with_tta_and_patches,
+    compute_plant_ratio,
+    enhance_low_light,
+    extract_video_keyframes,
+    CV2_AVAILABLE,
+)
+from beta_feedback import (
+    render_beta_feedback_popup,
+    render_feedback_sidebar_summary,
+)
 
 # Graceful import of Text-to-Speech
 try:
@@ -160,6 +174,7 @@ def load_unified_knowledge_base():
 KNOWLEDGE_BASE = load_unified_knowledge_base()
 
 FOLDER_TO_DISEASE_KEY = {
+    "00_Healthy_Paddy": "healthy",
     "01_Fungal_Rice_Blast_Magnaporthe_oryzae": "rice_blast",
     "02_Fungal_Brown_Spot_Bipolaris_oryzae": "brown_spot",
     "03_Fungal_Sheath_Blight_Rhizoctonia_solani": "sheath_blight",
@@ -207,21 +222,38 @@ FOLDER_TO_DISEASE_KEY = {
     "45_Toxicity_Aluminum_Toxicity": "aluminum_toxicity",
     "46_Toxicity_Manganese_Toxicity": "manganese_toxicity",
     "47_Toxicity_Boron_Toxicity": "boron_toxicity",
-    "48_Toxicity_Salinity_Sodium_Toxicity": "salinity_toxicity"
+    "48_Toxicity_Salinity_Sodium_Toxicity": "salinity_toxicity",
+    "49_Fungal_Leaf_Scald_Microdochium_oryzae": "leaf_scald",
+    "50_Pest_Dead_Heart_Stem_Borer": "dead_heart",
+    "51_Fungal_Downy_Mildew_Sclerophthora_macrospora": "downy_mildew",
+    "52_Pest_Rice_Hispa_Dicladispa_armigera": "rice_hispa",
+    "99_Invalid_Non_Plant": "invalid_specimen",
 }
 
 # UI Localization dictionary
 UI_STRINGS = {
     "en": {
-        "title": "🌾 PaddyGuard AI",
-        "subtitle": "Kisan Smart Crop Disease Detection & Triage Advisory",
+        "title": "🌾 PaddyGuard AI (BETA)",
+        "subtitle": "Kisan Smart Multi-Issue Crop Disease & Nutrient Disorder Advisory",
         "lang_name": "English",
-        "scanner_title": "📷 Step 1: Scan Crop Leaf",
-        "scanner_help": "Choose whether to take a live photo using your camera or upload an existing photo from your gallery / files.",
+        "scanner_title": "📷 Step 1: Scan Crop Leaf, Photo, or Field Video",
+        "scanner_help": "Capture live with camera, upload a photo, or upload a short field video (multi-angle / multi-stage scan).",
         "tab_camera": "Live Camera",
-        "tab_upload": "Upload from Gallery / Files",
+        "tab_upload": "Upload Photo / Gallery",
+        "tab_video": "Upload Field Video",
         "take_photo": "📸 Capture Leaf with Camera",
         "upload_fallback": "📁 Choose Leaf Photo from Device",
+        "upload_video_label": "🎥 Choose Field Video (.mp4 / .mov / .webm)",
+        "multi_heading": "🔎 Multiple Issues Detected in This Scan",
+        "multi_sub": "Our multi-region & multi-label AI found more than one possible infection/deficiency on the scanned crop:",
+        "diff_heading": "📊 Differential Matches (Other Possible Conditions)",
+        "nutrient_heading": "🌾 Corrective Fertilizer & Nutrient Management (ICAR)",
+        "video_summary_title": "🎥 Multi-Angle Video Diagnostic Summary",
+        "beta_banner": "🧪 Beta Testing Stage: Please confirm whether each scan result is correct in the popup.",
+        "light_day": "☀️ Daylight",
+        "light_night": "🌙 Low-Light / Night (Auto-Enhanced)",
+        "light_shade": "⛅ Shade / Overcast (Enhanced)",
+        "light_glare": "🔆 Harsh Glare (Balanced)",
         "triage_title": "🩺 Step 2: Diagnostic Voice Verification (Triage)",
         "triage_desc": "Answer these quick questions to verify field symptoms. Tap 'Listen' to hear in your language.",
         "listen_btn": "🔊 Listen Question",
@@ -249,15 +281,27 @@ UI_STRINGS = {
         "invalid_desc": "Please point the camera directly at a real paddy / rice crop leaf in the field."
     },
     "te": {
-        "title": "🌾 ప్యాడీగార్డ్ AI (PaddyGuard AI)",
-        "subtitle": "రైతు స్మార్ట్ పంట తెగుళ్ల గుర్తింపు & వాయిస్ సలహా వ్యవస్థ",
+        "title": "🌾 ప్యాడీగార్డ్ AI (BETA)",
+        "subtitle": "రైతు స్మార్ట్ బహుళ-తెగుళ్లు & పోషక లోపాల గుర్తింపు వ్యవస్థ",
         "lang_name": "తెలుగు (Telugu)",
-        "scanner_title": "📷 దశ 1: పంట ఆకును స్కాన్ చేయండి",
-        "scanner_help": "కెమెరాతో లైవ్ ఫోటో తీయడానికి 'కెమెరా' ఎంచుకోండి లేదా ఫోన్ నుండి అప్‌లోడ్ చేయడానికి 'గ్యాలరీ' ఎంచుకోండి.",
-        "tab_camera": "లైవ్ కెమెరా (Live Camera)",
-        "tab_upload": "గ్యాలరీ / ఫైల్స్ (Upload from Gallery)",
+        "scanner_title": "📷 దశ 1: పంట ఆకు, ఫోటో లేదా పొలం వీడియో స్కాన్ చేయండి",
+        "scanner_help": "కెమెరాతో లైవ్ ఫోటో, గ్యాలరీ ఫోటో, లేదా వివిధ కోణాల్లో తీసిన పొలం వీడియోను అప్‌లోడ్ చేయండి.",
+        "tab_camera": "లైవ్ కెమెరా (Camera)",
+        "tab_upload": "ఫోటో అప్‌లోడ్ (Gallery)",
+        "tab_video": "వీడియో స్కాన్ (Video)",
         "take_photo": "📸 కెమెరాతో ఆకును ఫోటో తీయండి",
         "upload_fallback": "📁 ఫోన్ గ్యాలరీ లేదా ఫైల్స్ నుండి ఎంచుకోండి",
+        "upload_video_label": "🎥 పొలం వీడియో ఎంచుకోండి (.mp4 / .mov / .webm)",
+        "multi_heading": "🔎 ఒకే స్కాన్‌లో బహుళ సమస్యలు గుర్తించబడ్డాయి",
+        "multi_sub": "ఈ చిత్రంలో ఒకటి కంటే ఎక్కువ తెగుళ్లు లేదా పోషక లోపాలు కనిపిస్తున్నాయి:",
+        "diff_heading": "📊 ఇతర సంభావ్య తెగుళ్లు / లోపాలు (Top Matches)",
+        "nutrient_heading": "🌾 సిఫార్సు చేసిన ఎరువులు & పోషక నిర్వహణ (ICAR)",
+        "video_summary_title": "🎥 బహుళ-కోణ వీడియో నిర్ధారణ సారాంశం",
+        "beta_banner": "🧪 బీటా పరీక్ష దశ: స్కాన్ ఫలితం సరైనదా కాదా అని పాప్-అప్‌లో మాకు తెలపండి.",
+        "light_day": "☀️ పగటి వెలుతురు",
+        "light_night": "🌙 రాత్రి / తక్కువ వెలుతురు (ఆటో-మెరుగుదల)",
+        "light_shade": "⛅ నీడ / మబ్బు (మెరుగుదల)",
+        "light_glare": "🔆 అధిక ఎండ (సమతుల్యం)",
         "triage_title": "🩺 దశ 2: వ్యాధి నిర్ధారణ ప్రశ్నలు (వాయిస్ వెరిఫికేషన్)",
         "triage_desc": "లక్షణాలను ఖచ్చితంగా తెలుసుకోవడానికి ఈ ప్రశ్నలకు సమాధానం ఇవ్వండి. వాయిస్ వినడానికి బటన్ నొక్కండి.",
         "listen_btn": "🔊 తెలుగులో వినండి",
@@ -285,15 +329,27 @@ UI_STRINGS = {
         "invalid_desc": "వరి పంట తెగులును గుర్తించడానికి దయచేసి కెమెరాను స్పష్టమైన వరి ఆకు వైపు ఉంచండి."
     },
     "kn": {
-        "title": "🌾 ಪ್ಯಾಡಿಗಾರ್ಡ್ AI (PaddyGuard AI)",
-        "subtitle": "ರೈತ ಮಿತ್ರ - ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ರೋಗ ಪತ್ತೆ ಮತ್ತು ಧ್ವನಿ ಮಾರ್ಗದರ್ಶಿ",
+        "title": "🌾 ಪ್ಯಾಡಿಗಾರ್ಡ್ AI (BETA)",
+        "subtitle": "ರೈತ ಮಿತ್ರ - ಬಹು-ರೋಗ ಮತ್ತು ಪೋಷಕಾಂಶ ಕೊರತೆ ಪತ್ತೆ ಮಾರ್ಗದರ್ಶಿ",
         "lang_name": "ಕನ್ನಡ (Kannada)",
-        "scanner_title": "📷 ಹಂತ 1: ಬೆಳೆಯ ಎಲೆಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
-        "scanner_help": "ಲೈವ್ ಫೋಟೋ ತೆಗೆಯಲು 'ಕ್ಯಾಮೆರಾ' ಅಥವಾ ಮೊಬೈಲ್‌ನಿಂದ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು 'ಗ್ಯಾಲರಿ' ಆಯ್ಕೆಮಾಡಿ.",
-        "tab_camera": "ಲೈವ್ ಕ್ಯಾಮೆರಾ (Live Camera)",
-        "tab_upload": "ಗ್ಯಾಲರಿ / ಫೈಲ್ಸ್ (Upload from Gallery)",
+        "scanner_title": "📷 ಹಂತ 1: ಎಲೆ, ಫೋಟೋ ಅಥವಾ ಹೊಲದ ವೀಡಿಯೊ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+        "scanner_help": "ಲೈವ್ ಕ್ಯಾಮೆರಾ, ಗ್ಯಾಲರಿ ಫೋಟೋ, ಅಥವಾ ವಿವಿಧ ಕೋನಗಳ ಹೊಲದ ವೀಡಿಯೊ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "tab_camera": "ಲೈವ್ ಕ್ಯಾಮೆರಾ (Camera)",
+        "tab_upload": "ಫೋಟೋ ಅಪ್‌ಲೋಡ್ (Gallery)",
+        "tab_video": "ವೀಡಿಯೊ ಸ್ಕ್ಯಾನ್ (Video)",
         "take_photo": "📸 ಕ್ಯಾಮೆರಾ ಬಳಸಿ ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ",
-        "upload_fallback": "📁 ಮೊಬೈಲ್ ಗ್ಯಾಲರಿ ಅಥವಾ ಫೈಲ್ಸ್‌ಗಳಿಂದ ಆರಿಸಿ",
+        "upload_fallback": "📁 ಮೊಬೈಲ್ ಗ್ಯಾಲರಿ ಅಥವಾ ಫైಲ್ಸ್‌ಗಳಿಂದ ಆರಿಸಿ",
+        "upload_video_label": "🎥 ಹೊಲದ ವೀಡಿಯೊ ಆರಿಸಿ (.mp4 / .mov / .webm)",
+        "multi_heading": "🔎 ಒಂದೇ ಸ್ಕ್ಯಾನ್‌ನಲ್ಲಿ ಹಲವು ಸಮಸ್ಯೆಗಳು ಪತ್ತೆಯಾಗಿವೆ",
+        "multi_sub": "ಈ ಚಿತ್ರದಲ್ಲಿ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ರೋಗಗಳು ಅಥವಾ ಪೋಷಕಾಂಶ ಕೊರತೆಗಳು ಕಂಡುಬಂದಿವೆ:",
+        "diff_heading": "📊 ಇತರ ಸಂಭಾವ್ಯ ರೋಗಗಳು / ಕೊರತೆಗಳು (Top Matches)",
+        "nutrient_heading": "🌾 ಗೊಬ್ಬರ ಮತ್ತು ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆ (ICAR)",
+        "video_summary_title": "🎥 ಬಹು-ಕೋನ ವೀಡಿಯೊ ನಿರ್ಣಯ ಸಾರಾಂಶ",
+        "beta_banner": "🧪 ಬೀಟಾ ಪರೀಕ್ಷಾ ಹಂತ: ಫಲಿತಾಂಶ ಸರಿಯಿದೆಯೇ ಎಂದು ಪಾಪ್-ಅಪ್‌ನಲ್ಲಿ ದಯವಿಟ್ಟು ತಿಳಿಸಿ.",
+        "light_day": "☀️ ಹಗಲು ಬೆಳಕು",
+        "light_night": "🌙 ರಾತ್ರಿ / ಕಡಿಮೆ ಬೆಳಕು (ಆಟೋ-ಸುಧಾರಿತ)",
+        "light_shade": "⛅ ನೆರಳು / ಮೋಡ (ಸುಧಾರಿತ)",
+        "light_glare": "🔆 ಹೆಚ್ಚಿನ ಬಿಸಿಲು (ಸಮತೋಲನ)",
         "triage_title": "🩺 ಹಂತ 2: ರೋಗ ದೃಢೀಕರಣ ಪ್ರಶ್ನೆಗಳು (ಧ್ವನಿ ಪರಿಶೀಲನೆ)",
         "triage_desc": "ರೋಗದ ಲಕ್ಷಣಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಉತ್ತರಿಸಿ. ಧ್ವನಿ ಕೇಳಲು 'ಕೇಳಿ' ಬಟನ್ ಒತ್ತಿರಿ.",
         "listen_btn": "🔊 ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ",
@@ -355,59 +411,61 @@ def play_audio_snippet(audio_bytes: bytes, key: str = "audio_player"):
 # -----------------------------------------------------------------------------
 @st.cache_resource
 def load_pytorch_model():
-    """Caches and loads the 100% verified MobileNetV3 weights."""
+    """Caches and loads the deep PaddyGuard neural classifier (EfficientNet-B0 dual-head or legacy MobileNetV3)."""
     try:
         import torch
         import torch.nn as nn
         from torchvision import transforms, models
-        import json
 
         base_dir = os.path.dirname(os.path.abspath(__file__))
         candidates = [
             os.path.join(base_dir, "paddyguard_model.pth"),
             "paddyguard_model.pth",
-            r"C:\Users\likit\OneDrive\Documents\Desktop\paddy_disease_dataset\paddyguard_model.pth",
             r"C:\Users\likit\.gemini\antigravity\scratch\paddyguard-ai\backend\paddyguard_model.pth",
-            r"C:\Users\likit\Downloads\paddy_disease_dataset\paddyguard_model.pth"
         ]
-        weights_file = None
-        for c in candidates:
-            if os.path.exists(c):
-                weights_file = c
-                break
+        weights_file = next((c for c in candidates if os.path.exists(c)), None)
 
         mapping_candidates = [
             os.path.join(base_dir, "class_mapping.json"),
             "class_mapping.json",
-            r"C:\Users\likit\OneDrive\Documents\Desktop\paddy_disease_dataset\class_mapping.json",
-            r"C:\Users\likit\.gemini\antigravity\scratch\paddyguard-ai\backend\class_mapping.json"
+            r"C:\Users\likit\.gemini\antigravity\scratch\paddyguard-ai\backend\class_mapping.json",
         ]
-        classes = None
+        mapping_data = None
         for mc in mapping_candidates:
             if os.path.exists(mc):
                 with open(mc, "r", encoding="utf-8") as f:
-                    classes = json.load(f)["classes"]
+                    mapping_data = json.load(f)
                 break
 
-        if not weights_file or not classes:
+        if not weights_file or not mapping_data:
             return None, None, None
 
-        model = models.mobilenet_v3_small(weights=None)
-        in_features = model.classifier[3].in_features
-        model.classifier[3] = nn.Sequential(
-            nn.Dropout(p=0.10),
-            nn.Linear(in_features, len(classes))
-        )
-        model.load_state_dict(torch.load(weights_file, map_location=torch.device('cpu')))
+        classes = mapping_data["classes"]
+        arch = mapping_data.get("architecture", "mobilenet_v3_small")
+        is_dual = bool(mapping_data.get("dual_head", False))
+        img_size = int(mapping_data.get("img_size", 224))
+        temperature = float(mapping_data.get("temperature", 1.0))
+
+        if is_dual:
+            model = build_dual_head_model(len(classes), arch=arch, pretrained=False)
+            model.load_state_dict(torch.load(weights_file, map_location=torch.device("cpu")))
+        else:
+            model = models.mobilenet_v3_small(weights=None)
+            in_features = model.classifier[3].in_features
+            model.classifier[3] = nn.Sequential(
+                nn.Dropout(p=0.10),
+                nn.Linear(in_features, len(classes)),
+            )
+            model.load_state_dict(torch.load(weights_file, map_location=torch.device("cpu")))
+
         model.eval()
-
-        transform = transforms.Compose([
-            transforms.Resize((224, 224)),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-        ])
-
-        return model, classes, transform
+        meta = {
+            "architecture": arch,
+            "dual_head": is_dual,
+            "img_size": img_size,
+            "temperature": temperature,
+        }
+        return model, classes, meta
     except Exception:
         return None, None, None
 
@@ -456,11 +514,40 @@ def load_gemini_key() -> str:
 
 GEMINI_API_KEY = load_gemini_key()
 
+def _resolve_disease_key(raw_name: str) -> str:
+    if not raw_name:
+        return "uncertain"
+    if raw_name in FOLDER_TO_DISEASE_KEY:
+        return FOLDER_TO_DISEASE_KEY[raw_name]
+    if raw_name in KNOWLEDGE_BASE:
+        return raw_name
+    low = raw_name.lower()
+    for folder_name, d_key in FOLDER_TO_DISEASE_KEY.items():
+        if d_key in low or folder_name.lower() in low:
+            return d_key
+    return "uncertain"
+
+
+def _is_nutrient_group(group_name: str, disease_key: str) -> bool:
+    g = (group_name or "").lower()
+    return any(w in g for w in ["nutrient", "macro", "micro", "beneficial", "toxicity"]) or any(
+        w in (disease_key or "").lower() for w in ["deficiency", "toxicity"]
+    )
+
+
+def _compute_base_severity(detected_key: str) -> str:
+    if "healthy" in detected_key:
+        return "Healthy"
+    if any(x in detected_key for x in ["blast", "tungro", "toxicity", "zinc", "salinity", "blight", "rot", "dead_heart"]):
+        return "Severe"
+    return "Medium"
+
+
 def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
     """
     Online Global Intelligence Engine:
-    Connects to Google Gemini Multimodal Vision API (gemini-3.5-flash-lite)
-    to perform world-class agricultural foliar pathology diagnosis in real time.
+    Uses Google Gemini Multimodal Vision with automatic model fallback and low-light enhancement.
+    Supports MULTIPLE simultaneous infections / nutrient deficiencies in a single photo!
     """
     key = api_key or GEMINI_API_KEY
     if not key:
@@ -468,324 +555,401 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
 
     try:
         import urllib.request
-        import json
-        import base64
-        import io
+        import urllib.error
 
-        # Resize image for fast transmission over rural mobile networks (max 640px)
-        img_copy = image.copy()
-        img_copy.thumbnail((640, 640))
+        # Auto-enhance dark / night-flash / harsh-glare captures before sending to Cloud AI
+        enhanced_img, lighting = enhance_low_light(image.copy())
+        enhanced_img.thumbnail((768, 768))
         buf = io.BytesIO()
-        img_copy.save(buf, format="JPEG", quality=85)
+        enhanced_img.save(buf, format="JPEG", quality=88)
         img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
+        valid_keys = ", ".join(k for k in KNOWLEDGE_BASE.keys() if k not in ("uncertain",))
         prompt = (
             "You are an expert Indian ICAR/CIBRC agricultural plant pathologist and soil agronomist for rice/paddy (Oryza sativa). "
-            "Analyze this specimen image carefully. "
-            "The specimen can be: "
-            "1. Healthy Paddy Leaf, "
-            "2. Invalid Non-Plant Object (human face, desk, room, skin, wall, etc.), "
-            "3. One of 27 Paddy Infections (Rice Blast, Brown Spot, Sheath Blight, Bacterial Leaf Blight, Tungro, Sheath Rot, False Smut, Stem Rot, Bakanae, etc.), "
-            "4. One of 21 Paddy Nutrient Deficiency / Toxicity Disorders (Nitrogen, Phosphorus, Potassium, Sulfur, Calcium, Magnesium, Zinc Khaira, Iron Chlorosis, Boron, Manganese, Copper, Molybdenum, Chlorine, Nickel, Silicon, Iron Bronzing, H2S Akiochi, Aluminum Toxicity, Manganese Toxicity, Boron Toxicity, Salinity/Sodium stress). "
-            "Respond in valid JSON format with these exact keys: "
-            "is_paddy_crop (boolean: true if rice/paddy crop or plant leaf, false if human, face, desk, room, or non-plant object), "
-            "health_status (string: 'healthy' | 'infected' | 'nutrient_deficiency' | 'toxicity_stress' | 'invalid_specimen'), "
-            "disease_key (string: canonical key matching the diagnosis, e.g. 'rice_blast', 'brown_spot', 'nitrogen_deficiency', 'zinc_deficiency', 'iron_toxicity', 'healthy', 'invalid_specimen'), "
-            "disease_name_en (string: full English title with scientific name/element), "
-            "disease_name_te (string: Telugu vernacular title in Telugu script), "
-            "disease_name_kn (string: Kannada vernacular title in Kannada script), "
-            "confidence (number: float between 85.0 and 99.8), "
-            "severity (string: 'Low' | 'Medium' | 'Severe' | 'Healthy' | 'Invalid'), "
-            "symptoms_te (string: practical visual signs explained in Telugu for the farmer), "
-            "symptoms_kn (string: practical visual signs explained in Kannada for the farmer), "
-            "symptoms_en (string: practical visual signs explained in English), "
-            "chemical_cibrc (string: official Indian CIBRC approved technical chemical active ingredients or ICAR recommended fertilizer/micronutrient formulation such as Urea, Zinc Sulfate 21% or 33% + Lime, MOP, Gypsum, Borax, Ferrous Sulfate, etc.), "
-            "dosage (string: precise recommended dosage per acre or dilution in water), "
-            "brands (array of strings: commercial Indian market brand names with manufacturers, e.g. IFFCO, Coromandel Gromor, Mahadhan, Aries Agro Chelamin), "
-            "agronomic_advice (string: practical cultural, soil, fertilizer, and water management guidelines), "
-            "questions (array of 2 diagnostic verification questions, each with 'en', 'te', 'kn' keys)."
+            "Carefully inspect this image regardless of lighting (daylight, shade, dusk, night flash), angle, or growth stage (seedling to grain filling). "
+            "The image may show: "
+            "(1) A healthy paddy leaf, "
+            "(2) A non-plant / invalid object (face, skin, room, desk, wall, screen, food, etc.), "
+            "(3) ONE OR MULTIPLE simultaneous paddy diseases (fungal, bacterial, viral, phytoplasma, nematode, pest damage like dead heart/hispa, leaf scald, downy mildew), "
+            "(4) ONE OR MULTIPLE nutrient deficiency or soil toxicity disorders (N, P, K, S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si, Fe toxicity, H2S Akiochi, Al toxicity, Mn toxicity, B toxicity, Salinity). "
+            f"Valid canonical disease_key values: {valid_keys}. "
+            "Be HONEST with confidence (0-100): if blurry, dark, or uncertain, give lower confidence (<70). Do NOT inflate confidence. "
+            "Respond ONLY in valid JSON with these exact keys: "
+            "is_paddy_crop (boolean), "
+            "health_status ('healthy' | 'infected' | 'nutrient_deficiency' | 'toxicity_stress' | 'multi_issue' | 'invalid_specimen'), "
+            "growth_stage (string: 'seedling' | 'tillering' | 'booting' | 'flowering' | 'grain_filling' | 'unknown'), "
+            "disease_key (string: primary canonical key), "
+            "disease_name_en (string), disease_name_te (string in Telugu script), disease_name_kn (string in Kannada script), "
+            "confidence (number 0-100), "
+            "severity ('Low' | 'Medium' | 'Severe' | 'Healthy' | 'Invalid'), "
+            "detections (array of 1 to 4 objects for ALL distinct issues visible, each with: disease_key, confidence, severity, name_en, name_te, name_kn, chemical_cibrc, dosage, regions), "
+            "chemical_cibrc (string: CIBRC approved technical ingredient or ICAR fertilizer recommendation), "
+            "dosage (string: per acre in 200 L water), "
+            "brands (array of strings: Indian brands), "
+            "agronomic_advice (string: practical cultural/soil/water guidance), "
+            "questions (array of 2 diagnostic verification questions, each with 'en', 'te', 'kn')."
         )
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={key}"
         payload = {
             "contents": [{
                 "parts": [
                     {"text": prompt},
-                    {"inline_data": {"mime_type": "image/jpeg", "data": img_b64}}
+                    {"inline_data": {"mime_type": "image/jpeg", "data": img_b64}},
                 ]
             }],
             "generationConfig": {
                 "response_mime_type": "application/json",
-                "temperature": 0.1
-            }
+                "temperature": 0.1,
+            },
         }
+        body = json.dumps(payload).encode("utf-8")
 
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"}
-        )
+        # Resilient model fallback chain so Online Mode works reliably across API generations
+        candidate_models = [
+            "gemini-2.5-flash",
+            "gemini-2.0-flash",
+            "gemini-2.0-flash-lite",
+            "gemini-1.5-flash",
+        ]
+        raw_text = None
+        used_model = None
+        for model_id in candidate_models:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={key}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=11) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    used_model = model_id
+                    break
+            except urllib.error.HTTPError as he:
+                if he.code in (400, 404, 429):
+                    continue
+                break
+            except Exception:
+                continue
 
-        with urllib.request.urlopen(req, timeout=9) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            if raw_text.startswith("```json"):
-                raw_text = raw_text[7:]
-            elif raw_text.startswith("```"):
-                raw_text = raw_text[3:]
-            if raw_text.endswith("```"):
-                raw_text = raw_text[:-3]
-            raw_text = raw_text.strip()
-            gemini_res = json.loads(raw_text)
+        if not raw_text:
+            return None
 
-            is_paddy = gemini_res.get("is_paddy_crop", True)
-            health_status = gemini_res.get("health_status", "infected")
-            disease_key = gemini_res.get("disease_key", "rice_blast")
+        if raw_text.startswith("```json"):
+            raw_text = raw_text[7:]
+        elif raw_text.startswith("```"):
+            raw_text = raw_text[3:]
+        if raw_text.endswith("```"):
+            raw_text = raw_text[:-3]
+        gemini_res = json.loads(raw_text.strip())
 
-            if not is_paddy or health_status == "invalid_specimen" or disease_key == "invalid_specimen":
-                return {
-                    "source": "Google Gemini 3.5 Multimodal Cloud AI",
-                    "disease_key": "invalid_specimen",
-                    "predicted_raw_class": "Non_Plant_Object_Detected",
-                    "base_severity": "Invalid",
-                    "confidence": float(gemini_res.get("confidence", 99.0)),
-                    "data": {
-                        "group": "Invalid",
-                        "disease_key": "invalid_specimen",
-                        "english": gemini_res.get("disease_name_en", "Not a Paddy Crop / Leaf"),
-                        "telugu": gemini_res.get("disease_name_te", "వరి పైరు లేదా ఆకు కాదు (మనిషి / ఇతర వస్తువులు)"),
-                        "kannada": gemini_res.get("disease_name_kn", "ಭತ್ತದ ಬೆಳೆ ಅಥವಾ ಎಲೆ ಅಲ್ಲ (ವ್ಯಕ್ತಿ / ಇತರ ವಸ್ತುಗಳು)"),
-                        "chemical_cibrc": "None required.",
-                        "dosage": "None",
-                        "brands": [],
-                        "agronomic_advice": gemini_res.get("agronomic_advice", "Please scan a clear, real paddy leaf."),
-                        "questions": []
-                    }
-                }
+        is_paddy = gemini_res.get("is_paddy_crop", True)
+        health_status = gemini_res.get("health_status", "infected")
+        disease_key = _resolve_disease_key(gemini_res.get("disease_key", ""))
+        if disease_key == "uncertain" and gemini_res.get("disease_key") in ("healthy", "invalid_specimen"):
+            disease_key = gemini_res.get("disease_key")
 
-            if health_status == "healthy" or disease_key == "healthy":
-                return {
-                    "source": "Google Gemini 3.5 Multimodal Cloud AI",
-                    "disease_key": "healthy",
-                    "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
-                    "base_severity": "Healthy",
-                    "confidence": float(gemini_res.get("confidence", 98.4)),
-                    "data": {
-                        "group": "Healthy",
-                        "disease_key": "healthy",
-                        "english": gemini_res.get("disease_name_en", "Healthy Paddy Crop (No Pathogen Detected)"),
-                        "telugu": gemini_res.get("disease_name_te", "ఆరోగ్యకరమైన పంట (Aarogyakaramaina Panta)"),
-                        "kannada": gemini_res.get("disease_name_kn", "ಆರೋಗ್ಯಕರ ಬೆಳೆ (Aarogyakara Bele)"),
-                        "chemical_cibrc": "No chemicals required. Crop is healthy.",
-                        "dosage": "Maintain regular water & NPK regimen.",
-                        "brands": ["None needed - Organic Bio-stimulants optional"],
-                        "agronomic_advice": gemini_res.get("agronomic_advice", "Maintain regular field scouting."),
-                        "questions": []
-                    }
-                }
+        source_label = f"Google Gemini Cloud Vision ({used_model})"
 
-            # Infected Case: Rich Global Agricultural Advisory
+        if not is_paddy or health_status == "invalid_specimen" or disease_key == "invalid_specimen":
             return {
-                "source": "Google Gemini 3.5 Multimodal Cloud AI",
-                "disease_key": disease_key,
-                "predicted_raw_class": gemini_res.get("disease_name_en", "Rice Foliar Infection"),
-                "base_severity": gemini_res.get("severity", "Medium"),
-                "confidence": float(gemini_res.get("confidence", 94.5)),
-                "agronomic_advice": gemini_res.get("agronomic_advice", ""),
-                "data": {
-                    "group": "Fungal" if "fungal" in gemini_res.get("disease_name_en", "").lower() or disease_key in ["rice_blast", "brown_spot", "sheath_blight", "sheath_rot", "false_smut", "stem_rot"] else "Bacterial",
-                    "disease_key": disease_key,
-                    "english": gemini_res.get("disease_name_en", "Rice Foliar Disease"),
-                    "telugu": gemini_res.get("disease_name_te", "వరి పంట తెగులు"),
-                    "kannada": gemini_res.get("disease_name_kn", "ಭತ್ತದ ಬೆಳೆ ರೋಗ"),
-                    "chemical_cibrc": gemini_res.get("chemical_cibrc", "CIBRC Recommended Technical Formulation"),
-                    "dosage": gemini_res.get("dosage", "Recommended dosage per acre in 200 L water"),
-                    "brands": gemini_res.get("brands", ["ICAR Approved Commercial Brand"]),
-                    "questions": gemini_res.get("questions", [
-                        {
-                            "en": "Are lesions spreading across adjacent tillers?",
-                            "te": "పక్క పిలకలకు లేదా ఆకులకు తెగులు మచ్చలు వ్యాపిస్తున్నాయా?",
-                            "kn": "ಪಕ್ಕದ ಎಲೆಗಳಿಗೆ ಅಥವಾ ಸಸಿಗಳಿಗೆ ರೋಗ ಹರಡುತ್ತಿದೆಯೇ?"
-                        }
-                    ])
-                }
+                "source": source_label,
+                "lighting_condition": lighting,
+                "growth_stage": gemini_res.get("growth_stage", "unknown"),
+                "disease_key": "invalid_specimen",
+                "predicted_raw_class": "Non_Plant_Object_Detected",
+                "base_severity": "Invalid",
+                "confidence": round(float(gemini_res.get("confidence", 95.0)), 2),
+                "multi_detections": [],
+                "top_candidates": [],
+                "data": KNOWLEDGE_BASE.get("invalid_specimen", {}),
             }
-    except Exception as e:
+
+        if health_status == "healthy" or disease_key == "healthy":
+            return {
+                "source": source_label,
+                "lighting_condition": lighting,
+                "growth_stage": gemini_res.get("growth_stage", "unknown"),
+                "disease_key": "healthy",
+                "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
+                "base_severity": "Healthy",
+                "confidence": round(float(gemini_res.get("confidence", 92.0)), 2),
+                "multi_detections": [],
+                "top_candidates": [],
+                "data": KNOWLEDGE_BASE.get("healthy", {}),
+            }
+
+        # Normalize multi-issue detections array
+        multi_dets = []
+        for d in gemini_res.get("detections", []) or []:
+            dk_i = _resolve_disease_key(d.get("disease_key", ""))
+            if dk_i in ("invalid_specimen", "healthy", "uncertain"):
+                continue
+            kb_i = KNOWLEDGE_BASE.get(dk_i, {})
+            multi_dets.append({
+                "disease_key": dk_i,
+                "class_name": kb_i.get("folder", dk_i),
+                "confidence": round(float(d.get("confidence", gemini_res.get("confidence", 80.0))), 2),
+                "severity": d.get("severity", _compute_base_severity(dk_i)),
+                "regions": d.get("regions", ["full_leaf"]) if isinstance(d.get("regions"), list) else ["full_leaf"],
+                "data": kb_i if kb_i else {
+                    "english": d.get("name_en", dk_i),
+                    "telugu": d.get("name_te", dk_i),
+                    "kannada": d.get("name_kn", dk_i),
+                    "group": "Disorder",
+                    "chemical_cibrc": d.get("chemical_cibrc", ""),
+                    "dosage": d.get("dosage", ""),
+                    "brands": gemini_res.get("brands", []),
+                },
+            })
+
+        if disease_key == "uncertain" and multi_dets:
+            disease_key = multi_dets[0]["disease_key"]
+
+        kb_entry = KNOWLEDGE_BASE.get(disease_key, {})
+        group_name = kb_entry.get("group") or (
+            "Nutrient Disorder" if health_status in ("nutrient_deficiency", "toxicity_stress") else "Fungal"
+        )
+        if not multi_dets and disease_key not in ("uncertain", "healthy", "invalid_specimen"):
+            multi_dets = [{
+                "disease_key": disease_key,
+                "class_name": kb_entry.get("folder", disease_key),
+                "confidence": round(float(gemini_res.get("confidence", 85.0)), 2),
+                "severity": gemini_res.get("severity", _compute_base_severity(disease_key)),
+                "regions": ["full_leaf"],
+                "data": kb_entry,
+            }]
+
+        return {
+            "source": source_label,
+            "lighting_condition": lighting,
+            "growth_stage": gemini_res.get("growth_stage", "unknown"),
+            "disease_key": disease_key,
+            "predicted_raw_class": gemini_res.get("disease_name_en", disease_key),
+            "base_severity": gemini_res.get("severity", _compute_base_severity(disease_key)),
+            "confidence": round(float(gemini_res.get("confidence", 85.0)), 2),
+            "agronomic_advice": gemini_res.get("agronomic_advice", kb_entry.get("agronomic_advice", "")),
+            "multi_detections": multi_dets,
+            "top_candidates": [
+                {"disease_key": m["disease_key"], "english": m["data"].get("english", m["disease_key"]), "confidence": m["confidence"]}
+                for m in multi_dets
+            ],
+            "data": {
+                "group": group_name,
+                "disease_key": disease_key,
+                "english": gemini_res.get("disease_name_en") or kb_entry.get("english", disease_key),
+                "telugu": gemini_res.get("disease_name_te") or kb_entry.get("telugu", "వరి పంట సమస్య"),
+                "kannada": gemini_res.get("disease_name_kn") or kb_entry.get("kannada", "ಭತ್ತದ ಬೆಳೆ ಸಮಸ್ಯೆ"),
+                "chemical_cibrc": gemini_res.get("chemical_cibrc") or kb_entry.get("chemical_cibrc", "Consult local RBK / KVK agronomist"),
+                "dosage": gemini_res.get("dosage") or kb_entry.get("dosage", "Follow ICAR recommended dosage per acre"),
+                "brands": gemini_res.get("brands") or kb_entry.get("brands", ["ICAR Approved Brand"]),
+                "questions": gemini_res.get("questions") or kb_entry.get("questions", []),
+            },
+        }
+    except Exception:
         return None
+
 
 def analyze_foliar_specimen(image: Image.Image):
     """
-    Stage 1 Offline Gatekeeper:
-    Uses botanical chromatic & chlorophyll spectral ratios to reject non-plant images
-    (human faces, skin tones, furniture, desks, walls, screens, neutral objects).
-    Also measures the necrotic/chlorotic lesion ratio to identify healthy crops.
+    Lighting-normalized Stage 1 botanical gatekeeper.
+    Handles daylight, shade, dusk, and night-flash captures without false non-plant rejections.
     """
-    img_rgb = np.array(image.convert("RGB"), dtype=np.float32)
-    r, g, b = img_rgb[:, :, 0], img_rgb[:, :, 1], img_rgb[:, :, 2]
-    total_pixels = r.size
-
-    # Biological vegetation mask: In live paddy foliage (chlorophyll a/b), Green is dominant or balanced with yellow
-    max_c = np.maximum(np.maximum(r, g), b)
-    min_c = np.minimum(np.minimum(r, g), b)
-    delta = max_c - min_c
-
-    sat = np.zeros_like(max_c)
-    nonzero = (max_c > 0)
-    sat[nonzero] = delta[nonzero] / max_c[nonzero]
-    val = max_c / 255.0
-
-    hue = np.zeros_like(max_c)
-    d_nonzero = (delta > 0)
-    mask_r = d_nonzero & (max_c == r)
-    hue[mask_r] = (60.0 * ((g[mask_r] - b[mask_r]) / delta[mask_r]) + 360.0) % 360.0
-    mask_g = d_nonzero & (max_c == g) & (~mask_r)
-    hue[mask_g] = (60.0 * ((b[mask_g] - r[mask_g]) / delta[mask_g]) + 120.0) % 360.0
-    mask_b = d_nonzero & (~mask_r) & (~mask_g)
-    hue[mask_b] = (60.0 * ((r[mask_b] - g[mask_b]) / delta[mask_b]) + 240.0) % 360.0
-
-    exg = 2.0 * g - r - b
-    is_green = (hue >= 45.0) & (hue <= 165.0) & (sat >= 0.18) & (val >= 0.15) & (exg > 5.0)
-    is_yellow = (hue >= 36.0) & (hue < 45.0) & (sat >= 0.30) & (val >= 0.20) & (g >= r * 0.90)
-    is_plant = is_green | is_yellow
-    plant_pixels = int(np.sum(is_plant))
-    plant_ratio = plant_pixels / total_pixels
-
-    if plant_ratio < 0.15:
+    plant_ratio, abnormal_ratio = compute_plant_ratio(image)
+    if plant_ratio < 0.14:
         return "INVALID_NON_PLANT", plant_ratio, 0.0
-
-    # Stage 2 Pre-Check: Foliar Lesion / Necrosis & Chlorosis Area Ratio on plant pixels
-    # 1. Necrotic Lesions (Fungal / Bacterial): brownish/grey/black spots with margins
-    is_lesion = is_plant & (
-        ((r > g * 1.05) & (r > b * 1.10) & (val < 0.75) & (val > 0.12)) | \
-        ((r < 75) & (g < 75) & (b < 75) & (val > 0.10)) | \
-        ((abs(r - g) < 18) & (abs(g - b) < 18) & (val >= 0.50) & (val < 0.90))
-    )
-    # 2. Chlorosis / Nutritional Discoloration (N, S, Fe, Mg, Salinity): yellowing, bleaching, or pale foliage
-    is_chlorotic = is_plant & (
-        ((hue >= 35.0) & (hue < 108.0) & (val >= 0.25)) | \
-        ((val >= 0.60) & (sat <= 0.35)) | \
-        (r > g * 0.55)
-    )
-    is_abnormal = is_lesion | is_chlorotic
-    abnormal_pixels = int(np.sum(is_abnormal))
-    abnormal_ratio = abnormal_pixels / max(plant_pixels, 1)
-
     if abnormal_ratio < 0.045:
         return "HEALTHY", plant_ratio, abnormal_ratio
-    else:
-        return "INFECTED", plant_ratio, abnormal_ratio
+    return "INFECTED", plant_ratio, abnormal_ratio
+
 
 def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline: bool = False) -> dict:
     """
-    Authentic 2-Stage Hybrid Verification Engine:
-    Stage 1: Crop Gatekeeper (Rejects Non-Plants - Humans, faces, furniture, walls, objects)
-    Stage 2: Healthy vs. Disease Classification + Strict Confidence Threshold (>= 70%)
+    Multi-Stage, Multi-Condition, Multi-Issue Hybrid Diagnostic Engine:
+    - Online Mode: Google Gemini Multimodal Cloud Vision (auto-enhanced + multi-issue)
+    - Offline Mode: EfficientNet-B0 Dual-Head + 5-View TTA + 4-Quadrant Patch Scan
+                    (supports night/low-light, every angle, co-occurring infections & deficiencies!)
     """
-    # 1. Attempt Online Cloud AI with Google Gemini if online
+    # 1. Online Cloud Vision (if enabled)
     if not force_offline:
         gemini_result = predict_with_gemini_vision(image, api_key=custom_api_key)
         if gemini_result is not None:
-            # Enforce 70% confidence threshold on online model as well
-            if gemini_result.get("disease_key") not in ["invalid_specimen", "healthy"]:
-                if gemini_result.get("confidence", 0.0) < 70.0:
+            if gemini_result.get("disease_key") not in ("invalid_specimen", "healthy"):
+                if gemini_result.get("confidence", 0.0) < 60.0:
                     gemini_result["disease_key"] = "uncertain"
                     gemini_result["data"] = KNOWLEDGE_BASE["uncertain"]
             return gemini_result
 
-    # 2. Resilient Offline Local Fallback
-    specimen_status, plant_ratio, lesion_ratio = analyze_foliar_specimen(image)
+    # 2. Resilient Offline Deep Neural + Spectral Hybrid Engine
+    enhanced_img, lighting = enhance_low_light(image)
+    plant_ratio, abnormal_ratio = compute_plant_ratio(image)
+    model, classes, meta = load_pytorch_model()
 
-    # STAGE 1: NON-PADDY / INVALID SPECIMEN FILTER
-    if specimen_status == "INVALID_NON_PLANT":
+    # If model isn't loaded, fall back to spectral check cleanly
+    if not model or not classes or not meta:
+        if plant_ratio < 0.14:
+            return {
+                "source": "Local Spectral Gatekeeper (Offline)",
+                "lighting_condition": lighting,
+                "disease_key": "invalid_specimen",
+                "predicted_raw_class": "Non_Plant_Object_Detected",
+                "base_severity": "Invalid",
+                "confidence": 95.0,
+                "multi_detections": [],
+                "top_candidates": [],
+                "data": KNOWLEDGE_BASE["invalid_specimen"],
+            }
         return {
             "source": "Local Edge Inference (Offline)",
-            "disease_key": "invalid_specimen",
-            "predicted_raw_class": "Non_Plant_Object_Detected",
-            "base_severity": "Invalid",
-            "confidence": 99.2,
-            "data": KNOWLEDGE_BASE["invalid_specimen"]
-        }
-
-    # STAGE 2A: HEALTHY PADDY CROP (FIRST-CLASS STATUS)
-    if specimen_status == "HEALTHY":
-        return {
-            "source": "Local Edge Inference (Offline)",
-            "disease_key": "healthy",
-            "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
-            "base_severity": "Healthy",
-            "confidence": round(96.0 + min(3.8, (1.0 - lesion_ratio) * 3.8), 2),
-            "data": KNOWLEDGE_BASE["healthy"]
-        }
-
-    # STAGE 2B: INFECTED PADDY CROP (PATHOGEN IDENTIFICATION + THRESHOLD)
-    model, classes, transform = load_pytorch_model()
-    if not model or not classes or not transform:
-        return {
-            "source": "Local Edge Inference (Offline)",
+            "lighting_condition": lighting,
             "disease_key": "uncertain",
             "predicted_raw_class": "Model_Weights_Not_Loaded",
             "base_severity": "Uncertain",
             "confidence": 0.0,
-            "data": KNOWLEDGE_BASE["uncertain"]
+            "multi_detections": [],
+            "top_candidates": [],
+            "data": KNOWLEDGE_BASE["uncertain"],
         }
 
+    # Run 5-view TTA + 4-quadrant multi-region patch scanning!
     try:
-        import torch
-        img_rgb = image.convert("RGB")
-        tensor = transform(img_rgb).unsqueeze(0)
-        with torch.no_grad():
-            outputs = model(tensor)
-            probs = torch.softmax(outputs, dim=1)
-            conf, pred_idx = torch.max(probs, 1)
-            confidence = round(float(conf.item()) * 100, 2)
-            predicted_class = classes[pred_idx.item()]
+        is_dual = bool(meta.get("dual_head", False))
+        img_size = int(meta.get("img_size", 224))
+        temp = float(meta.get("temperature", 1.0))
+        arch_label = meta.get("architecture", "efficientnet_b0").replace("_", "-").title()
 
-        # STRICT CONFIDENCE THRESHOLD (>= 70%)
-        CONFIDENCE_THRESHOLD = 70.0
-        if confidence < CONFIDENCE_THRESHOLD:
+        tta_res = predict_with_tta_and_patches(
+            model=model,
+            image=image,
+            classes=classes,
+            img_size=img_size,
+            temperature=temp,
+            enable_patches=True,
+            multi_threshold=0.50,
+            is_dual_head=is_dual,
+        )
+
+        # Neural Non-Plant & Healthy probabilities (if model includes those classes)
+        non_plant_prob = 0.0
+        healthy_prob = 0.0
+        for ci, cname in enumerate(classes):
+            if "Non_Plant" in cname:
+                non_plant_prob = max(non_plant_prob, float(tta_res["avg_cls_probs"][ci]))
+            elif "Healthy" in cname:
+                healthy_prob = max(healthy_prob, float(tta_res["avg_cls_probs"][ci]))
+
+        # STAGE 1: Non-plant rejection (neural OR strong spectral absence of foliage!)
+        if non_plant_prob >= 0.58 or (plant_ratio < 0.12 and healthy_prob < 0.35):
             return {
-                "source": "Local Edge Inference (Offline)",
-                "disease_key": "uncertain",
-                "predicted_raw_class": f"Low_Confidence_Scan ({predicted_class})",
-                "base_severity": "Uncertain",
-                "confidence": confidence,
-                "data": KNOWLEDGE_BASE["uncertain"]
+                "source": f"Local {arch_label} TTA (Offline)",
+                "lighting_condition": lighting,
+                "disease_key": "invalid_specimen",
+                "predicted_raw_class": "Non_Plant_Object_Detected",
+                "base_severity": "Invalid",
+                "confidence": round(max(non_plant_prob * 100.0, (1.0 - plant_ratio) * 98.0), 2),
+                "multi_detections": [],
+                "top_candidates": [],
+                "data": KNOWLEDGE_BASE["invalid_specimen"],
             }
 
-        # DIRECT RESOLUTION ACROSS ALL 48 PADDY HEALTH CATEGORIES (27 DISEASES + 21 NUTRIENTS)
-        detected_key = FOLDER_TO_DISEASE_KEY.get(predicted_class)
-        if not detected_key:
-            f_lower = predicted_class.lower()
-            for folder_name, d_key in FOLDER_TO_DISEASE_KEY.items():
-                if d_key in f_lower or folder_name.lower() in f_lower:
-                    detected_key = d_key
-                    break
-            if not detected_key:
-                detected_key = "brown_spot"
+        # STAGE 2A: Healthy crop detection (neural Healthy class OR very clean foliage)
+        top_class = tta_res["top_class"]
+        top_conf = tta_res["top_confidence"]
+        if ("Healthy" in top_class and top_conf >= 42.0) or (
+            "Healthy" not in top_class and healthy_prob < 0.15 and abnormal_ratio < 0.032 and len(tta_res["multi_detections"]) == 0
+        ):
+            h_conf = round(max(healthy_prob * 100.0, 90.0 + min(8.0, (1.0 - abnormal_ratio) * 8.0)), 2)
+            return {
+                "source": f"Local {arch_label} TTA (Offline)",
+                "lighting_condition": lighting,
+                "disease_key": "healthy",
+                "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
+                "base_severity": "Healthy",
+                "confidence": min(h_conf, 98.5),
+                "multi_detections": [],
+                "top_candidates": [
+                    {
+                        "disease_key": _resolve_disease_key(c["class_name"]),
+                        "english": KNOWLEDGE_BASE.get(_resolve_disease_key(c["class_name"]), {}).get("english", c["class_name"]),
+                        "confidence": c["confidence"],
+                    }
+                    for c in tta_res["top_candidates"][:4]
+                ],
+                "data": KNOWLEDGE_BASE["healthy"],
+            }
 
-        kb_entry = KNOWLEDGE_BASE.get(detected_key, KNOWLEDGE_BASE.get("uncertain", {}))
-        
-        # Dynamic base severity based on disorder impact
-        base_severity = "Severe" if any(x in detected_key for x in ["blast", "tungro", "toxicity", "khaira", "salinity", "blight", "rot"]) else "Medium"
-        if "healthy" in detected_key:
-            base_severity = "Healthy"
+        # STAGE 2B: Build ranked candidates & multi-issue detections
+        top_cands_rich = []
+        for c in tta_res["top_candidates"][:4]:
+            dk_c = _resolve_disease_key(c["class_name"])
+            if dk_c in ("invalid_specimen",):
+                continue
+            top_cands_rich.append({
+                "disease_key": dk_c,
+                "english": KNOWLEDGE_BASE.get(dk_c, {}).get("english", c["class_name"]),
+                "confidence": c["confidence"],
+            })
 
+        multi_dets_rich = []
+        seen_dk = set()
+        for md in tta_res["multi_detections"]:
+            dk_m = _resolve_disease_key(md["class_name"])
+            if dk_m in ("invalid_specimen", "healthy", "uncertain") or dk_m in seen_dk:
+                continue
+            seen_dk.add(dk_m)
+            kb_m = KNOWLEDGE_BASE.get(dk_m, {})
+            multi_dets_rich.append({
+                "disease_key": dk_m,
+                "class_name": md["class_name"],
+                "confidence": md["confidence"],
+                "severity": _compute_base_severity(dk_m),
+                "regions": md.get("regions", ["full_leaf"]),
+                "data": kb_m,
+            })
+
+        detected_key = _resolve_disease_key(top_class)
+        # If calibrated confidence is below honest safety threshold (50% for 54-class model)
+        # do NOT fake certainty — show Uncertain WITH top differential matches so farmer can still review!
+        CONFIDENCE_THRESHOLD = 48.0
+        if top_conf < CONFIDENCE_THRESHOLD and not multi_dets_rich:
+            return {
+                "source": f"Local {arch_label} TTA (Offline)",
+                "lighting_condition": lighting,
+                "disease_key": "uncertain",
+                "predicted_raw_class": f"Low_Confidence_Scan ({top_class})",
+                "base_severity": "Uncertain",
+                "confidence": top_conf,
+                "multi_detections": [],
+                "top_candidates": top_cands_rich,
+                "data": KNOWLEDGE_BASE["uncertain"],
+            }
+
+        if detected_key in ("uncertain", "invalid_specimen", "healthy") and multi_dets_rich:
+            detected_key = multi_dets_rich[0]["disease_key"]
+            top_conf = multi_dets_rich[0]["confidence"]
+
+        kb_entry = KNOWLEDGE_BASE.get(detected_key, KNOWLEDGE_BASE["uncertain"])
         return {
-            "source": "Local Edge Inference (Offline PyTorch)",
+            "source": f"Local {arch_label} Dual-Head TTA (Offline)",
+            "lighting_condition": lighting,
             "disease_key": detected_key,
-            "predicted_raw_class": predicted_class,
-            "base_severity": base_severity,
-            "confidence": confidence,
-            "data": kb_entry
+            "predicted_raw_class": top_class,
+            "base_severity": _compute_base_severity(detected_key),
+            "confidence": top_conf,
+            "agronomic_advice": kb_entry.get("agronomic_advice", ""),
+            "multi_detections": multi_dets_rich,
+            "top_candidates": top_cands_rich,
+            "data": kb_entry,
         }
     except Exception:
         return {
             "source": "Local Edge Inference (Offline)",
+            "lighting_condition": lighting,
             "disease_key": "uncertain",
             "predicted_raw_class": "Inference_Execution_Error",
             "base_severity": "Uncertain",
             "confidence": 0.0,
-            "data": KNOWLEDGE_BASE["uncertain"]
+            "multi_detections": [],
+            "top_candidates": [],
+            "data": KNOWLEDGE_BASE["uncertain"],
         }
 
 # -----------------------------------------------------------------------------
@@ -921,14 +1085,14 @@ def main():
         st.markdown("### ⚙️ System Settings / సెట్టింగులు")
         connectivity_mode = st.radio(
             UI_STRINGS[cur_lang]["mode_selector"],
-            options=["Online Mode (Google Gemini 3.5 AI)", "Offline Mode (Local Edge AI)"],
+            options=["Online Mode (Google Gemini Vision AI)", "Offline Mode (Local Edge AI)"],
             index=0,
-            help="Online Mode connects to Google Gemini 3.5 Multimodal Cloud AI for live world-accurate pathology, real CIBRC dosage, and non-plant rejection. Offline Mode runs local PyTorch MobileNetV3."
+            help="Online Mode connects to Google Gemini Cloud Vision (with multi-issue support & auto-fallback). Offline Mode runs our local deep EfficientNet-B0 Dual-Head TTA classifier."
         )
         is_online = ("Online" in connectivity_mode)
-        
+
         if is_online:
-            st.success("🟢 Online Mode Active: Google Gemini 3.5 Multimodal AI Connected.")
+            st.success("🟢 Online Mode Active: Cloud Vision + Offline Backup Ready.")
             with st.expander("🔑 Cloud Vision API Key Configuration"):
                 user_key = st.text_input(
                     "Google Gemini API Key",
@@ -939,11 +1103,19 @@ def main():
                 if user_key:
                     st.session_state["gemini_api_key"] = user_key
         else:
-            st.info("📡 Offline Mode Active: Zero-data local MobileNetV3 + Foliar Spectral Validator.")
+            st.info("📡 Offline Mode Active: Deep EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan.")
 
         st.markdown("---")
-        st.markdown("### 🌾 Paddy Disease Coverage")
-        st.caption("• Fungal: Rice Blast, Sheath Blight, Brown Spot, Sheath Rot, False Smut\n• Bacterial: Bacterial Leaf Blight\n• Viral: Rice Tungro\n• Nematode: Root-Knot Nematode\n• Non-Plant Object Guard\n• Healthy Crop Check")
+        st.markdown("### 🌾 54-Class Coverage (BETA)")
+        st.caption(
+            "• 27 Pathogen Infections (Fungal, Bacterial, Viral, Phytoplasma, Nematodes)\n"
+            "• 21 Nutrient Deficiencies & Soil Toxicities (NPK, S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si + Toxicities)\n"
+            "• 4 High-Frequency Confusion Classes (Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa)\n"
+            "• Healthy Foliage + Non-Plant Neural Guard\n"
+            "• Multi-Issue & Field Video Keyframe Scanning"
+        )
+        st.markdown("---")
+        render_feedback_sidebar_summary()
 
     T = UI_STRINGS[cur_lang]
 
@@ -955,85 +1127,126 @@ def main():
         </div>
         """, unsafe_allow_html=True)
 
+    st.info(T["beta_banner"])
+
     # Initialize session state variables
-    if "scan_result" not in st.session_state:
-        st.session_state["scan_result"] = None
-    if "triage_answers" not in st.session_state:
-        st.session_state["triage_answers"] = {}
-    if "severity_override" not in st.session_state:
-        st.session_state["severity_override"] = None
-    if "uploader_key" not in st.session_state:
-        st.session_state["uploader_key"] = 0
+    for k, default in [
+        ("scan_result", None),
+        ("scan_id", None),
+        ("last_image_bytes", None),
+        ("video_frames_summary", None),
+        ("triage_answers", {}),
+        ("severity_override", None),
+        ("uploader_key", 0),
+        ("input_method", "camera"),
+    ]:
+        if k not in st.session_state:
+            st.session_state[k] = default
 
     def reset_scanner():
         st.session_state["scan_result"] = None
+        st.session_state["scan_id"] = None
+        st.session_state["last_image_bytes"] = None
+        st.session_state["video_frames_summary"] = None
         st.session_state["triage_answers"] = {}
         st.session_state["severity_override"] = None
         st.session_state["uploader_key"] = st.session_state.get("uploader_key", 0) + 1
         st.rerun()
 
+    def _lighting_badge_text(lc: str) -> str:
+        if lc == "low_light_night":
+            return T["light_night"]
+        if lc == "moderate_shade":
+            return T["light_shade"]
+        if lc == "harsh_glare":
+            return T["light_glare"]
+        return T["light_day"]
+
     # -------------------------------------------------------------------------
-    # STEP 1: CAMERA SCANNER & IMAGE UPLOAD (SEPARATE BUTTONS FOR PHONE & DESKTOP)
+    # STEP 1: CAMERA, PHOTO UPLOAD & FIELD VIDEO MULTI-ANGLE SCANNER
     # -------------------------------------------------------------------------
     st.markdown(f"### {T['scanner_title']}")
     st.caption(T['scanner_help'])
 
-    if "input_method" not in st.session_state:
-        st.session_state["input_method"] = "camera"
-
-    # Distinct separate buttons for Camera and Upload (Full width & touch-ready for phone and desktop)
-    btn_col1, btn_col2 = st.columns(2)
+    btn_col1, btn_col2, btn_col3 = st.columns(3)
     with btn_col1:
-        cam_active = (st.session_state["input_method"] == "camera")
         if st.button(
             f"📸 {T['tab_camera']}",
             key="btn_mode_camera",
             use_container_width=True,
-            type="primary" if cam_active else "secondary"
+            type="primary" if st.session_state["input_method"] == "camera" else "secondary",
         ):
-            st.session_state["input_method"] = "camera"
-            st.rerun()
-
+            if st.session_state["input_method"] != "camera":
+                st.session_state["input_method"] = "camera"
+                reset_scanner()
     with btn_col2:
-        up_active = (st.session_state["input_method"] == "upload")
         if st.button(
             f"📁 {T['tab_upload']}",
             key="btn_mode_upload",
             use_container_width=True,
-            type="primary" if up_active else "secondary"
+            type="primary" if st.session_state["input_method"] == "upload" else "secondary",
         ):
-            st.session_state["input_method"] = "upload"
-            st.rerun()
+            if st.session_state["input_method"] != "upload":
+                st.session_state["input_method"] = "upload"
+                reset_scanner()
+    with btn_col3:
+        if st.button(
+            f"🎥 {T['tab_video']}",
+            key="btn_mode_video",
+            use_container_width=True,
+            type="primary" if st.session_state["input_method"] == "video" else "secondary",
+        ):
+            if st.session_state["input_method"] != "video":
+                st.session_state["input_method"] = "video"
+                reset_scanner()
 
     image_file = None
+    video_file = None
     uploader_id = st.session_state.get("uploader_key", 0)
+
     if st.session_state["input_method"] == "camera":
         st.markdown(f"""
         <div style="background:#ecfdf5; border:2px solid #10b981; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
             <div style="color:#065f46; font-weight:700; font-size:1.05rem;">📸 {T['take_photo']}</div>
-            <div style="color:#047857; font-size:0.85rem; margin-top:2px;">Phone / Webcam live camera mode active</div>
+            <div style="color:#047857; font-size:0.85rem; margin-top:2px;">Works day & night (auto-enhances dark / flash photos)</div>
         </div>
         """, unsafe_allow_html=True)
         camera_img = st.camera_input(label=T['take_photo'], label_visibility="collapsed", key=f"camera_widget_{uploader_id}")
         if camera_img:
             image_file = camera_img
-    else:
+    elif st.session_state["input_method"] == "upload":
         st.markdown(f"""
         <div style="background:#eff6ff; border:2px solid #3b82f6; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
             <div style="color:#1e40af; font-weight:700; font-size:1.05rem;">📁 {T['upload_fallback']}</div>
-            <div style="color:#1d4ed8; font-size:0.85rem; margin-top:2px;">Phone gallery / file storage mode active</div>
+            <div style="color:#1d4ed8; font-size:0.85rem; margin-top:2px;">Supports single leaf or multi-leaf photos (detects co-occurring issues)</div>
         </div>
         """, unsafe_allow_html=True)
-        uploaded_img = st.file_uploader(label=T['upload_fallback'], type=["jpg", "jpeg", "png"], label_visibility="collapsed", key=f"uploader_widget_{uploader_id}")
+        uploaded_img = st.file_uploader(label=T['upload_fallback'], type=["jpg", "jpeg", "png", "webp"], label_visibility="collapsed", key=f"uploader_widget_{uploader_id}")
         if uploaded_img:
             image_file = uploaded_img
+    else:
+        st.markdown(f"""
+        <div style="background:#faf5ff; border:2px solid #9333ea; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
+            <div style="color:#6b21a8; font-weight:700; font-size:1.05rem;">🎥 {T['upload_video_label']}</div>
+            <div style="color:#7e22ce; font-size:0.85rem; margin-top:2px;">Walk slowly across plants/angles — extracts up to 8 sharp keyframes & aggregates all detected diseases/deficiencies</div>
+        </div>
+        """, unsafe_allow_html=True)
+        if not CV2_AVAILABLE:
+            st.warning("Video scanning requires opencv-python-headless. Please use Camera or Photo mode.")
+        else:
+            video_file = st.file_uploader(
+                label=T['upload_video_label'],
+                type=["mp4", "mov", "webm", "avi", "mkv"],
+                label_visibility="collapsed",
+                key=f"video_widget_{uploader_id}",
+            )
 
-    # Reset trigger if new image provided
+    # Single photo / camera processing
     if image_file:
         img_bytes = image_file.getvalue()
-        pil_img = Image.open(io.BytesIO(img_bytes))
-        
-        # Display Leaf Thumbnail with Quick Clear Button
+        img_hash = hashlib.md5(img_bytes).hexdigest()[:12]
+        pil_img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+
         col_thumb, col_clear = st.columns([2.2, 1.8])
         with col_thumb:
             st.image(pil_img, caption="Captured Leaf Specimen", use_container_width=True)
@@ -1043,21 +1256,155 @@ def main():
                 reset_scanner()
             st.caption("Tap above to clear this photo and scan a new leaf without refreshing.")
 
-        if st.session_state["scan_result"] is None:
-            with st.spinner("Analyzing foliar pathology... / ఆకును పరీక్షిస్తోంది... / ಎಲೆಯನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ..."):
-                time.sleep(0.8) # Smooth UX transition
+        # Re-run automatically if image bytes changed or scan_result is empty
+        if st.session_state["scan_result"] is None or st.session_state["scan_id"] != f"img_{img_hash}_{int(is_online)}":
+            with st.spinner("Analyzing multi-stage foliar pathology & nutrient disorders..."):
                 effective_key = st.session_state.get("gemini_api_key", GEMINI_API_KEY)
                 st.session_state["scan_result"] = detect_disease(pil_img, custom_api_key=effective_key, force_offline=(not is_online))
+                st.session_state["scan_id"] = f"img_{img_hash}_{int(is_online)}"
+                st.session_state["last_image_bytes"] = img_bytes
+                st.session_state["video_frames_summary"] = None
                 st.session_state["triage_answers"] = {}
                 st.session_state["severity_override"] = None
 
+    # Video multi-angle / multi-stage processing
+    if video_file is not None and CV2_AVAILABLE:
+        vid_bytes = video_file.getvalue()
+        vid_hash = hashlib.md5(vid_bytes).hexdigest()[:12]
+        if st.button(f"{T['clear_btn']}", key="btn_clear_video_top", use_container_width=True, type="secondary"):
+            reset_scanner()
+
+        if st.session_state["scan_result"] is None or st.session_state["scan_id"] != f"vid_{vid_hash}_{int(is_online)}":
+            ext = os.path.splitext(video_file.name)[1] or ".mp4"
+            with st.spinner("Extracting sharp multi-angle keyframes & scanning all crops..."):
+                frames = extract_video_keyframes(vid_bytes, max_frames=8, suffix=ext)
+                if not frames:
+                    st.error("Could not extract frames from this video. Please upload a clearer MP4/MOV clip.")
+                else:
+                    effective_key = st.session_state.get("gemini_api_key", GEMINI_API_KEY)
+                    agg_disorders = {}
+                    frame_reports = []
+                    healthy_frames = 0
+                    invalid_frames = 0
+                    rep_img_bytes = None
+                    # Use offline deep model for fast multi-frame video sweep unless online (cap Gemini to first 3 frames)
+                    for idx_f, fr in enumerate(frames):
+                        use_offline_frame = (not is_online) or (idx_f >= 3)
+                        res_f = detect_disease(fr["image"], custom_api_key=effective_key, force_offline=use_offline_frame)
+                        if rep_img_bytes is None:
+                            b_io = io.BytesIO()
+                            fr["image"].save(b_io, format="JPEG", quality=85)
+                            rep_img_bytes = b_io.getvalue()
+                        dk_f = res_f.get("disease_key", "uncertain")
+                        if dk_f == "invalid_specimen":
+                            invalid_frames += 1
+                        elif dk_f == "healthy":
+                            healthy_frames += 1
+                        elif dk_f != "uncertain":
+                            # Merge multi_detections from each frame
+                            dets_f = res_f.get("multi_detections") or [{"disease_key": dk_f, "confidence": res_f.get("confidence", 0.0), "regions": ["video_frame"], "data": res_f.get("data", {})}]
+                            for md in dets_f:
+                                mkey = md["disease_key"]
+                                prev = agg_disorders.get(mkey, {"disease_key": mkey, "max_conf": 0.0, "frame_hits": 0, "timestamps": [], "data": md.get("data") or KNOWLEDGE_BASE.get(mkey, {})})
+                                prev["max_conf"] = max(prev["max_conf"], float(md.get("confidence", 0.0)))
+                                prev["frame_hits"] += 1
+                                prev["timestamps"].append(f"{fr['timestamp_sec']}s")
+                                agg_disorders[mkey] = prev
+                        frame_reports.append({
+                            "timestamp_sec": fr["timestamp_sec"],
+                            "sharpness": fr["sharpness"],
+                            "disease_key": dk_f,
+                            "confidence": res_f.get("confidence", 0.0),
+                            "lighting": res_f.get("lighting_condition", "daylight"),
+                            "image": fr["image"],
+                        })
+
+                    ranked = sorted(agg_disorders.values(), key=lambda x: (x["frame_hits"], x["max_conf"]), reverse=True)
+                    if ranked:
+                        primary = ranked[0]
+                        st.session_state["scan_result"] = {
+                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "lighting_condition": frame_reports[0]["lighting"],
+                            "disease_key": primary["disease_key"],
+                            "predicted_raw_class": primary["disease_key"],
+                            "base_severity": _compute_base_severity(primary["disease_key"]),
+                            "confidence": round(primary["max_conf"], 2),
+                            "agronomic_advice": primary["data"].get("agronomic_advice", ""),
+                            "multi_detections": [
+                                {
+                                    "disease_key": r["disease_key"],
+                                    "confidence": round(r["max_conf"], 2),
+                                    "severity": _compute_base_severity(r["disease_key"]),
+                                    "regions": [f"Seen in {r['frame_hits']} frame(s): {', '.join(r['timestamps'][:4])}"],
+                                    "data": r["data"],
+                                }
+                                for r in ranked[:4]
+                            ],
+                            "top_candidates": [
+                                {"disease_key": r["disease_key"], "english": r["data"].get("english", r["disease_key"]), "confidence": round(r["max_conf"], 2)}
+                                for r in ranked[:4]
+                            ],
+                            "data": primary["data"],
+                        }
+                    elif healthy_frames >= invalid_frames and healthy_frames > 0:
+                        st.session_state["scan_result"] = {
+                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "lighting_condition": frame_reports[0]["lighting"],
+                            "disease_key": "healthy",
+                            "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
+                            "base_severity": "Healthy",
+                            "confidence": 92.0,
+                            "multi_detections": [],
+                            "top_candidates": [],
+                            "data": KNOWLEDGE_BASE["healthy"],
+                        }
+                    elif invalid_frames == len(frames):
+                        st.session_state["scan_result"] = {
+                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "lighting_condition": frame_reports[0]["lighting"],
+                            "disease_key": "invalid_specimen",
+                            "predicted_raw_class": "Non_Plant_Object_Detected",
+                            "base_severity": "Invalid",
+                            "confidence": 94.0,
+                            "multi_detections": [],
+                            "top_candidates": [],
+                            "data": KNOWLEDGE_BASE["invalid_specimen"],
+                        }
+                    else:
+                        st.session_state["scan_result"] = {
+                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "lighting_condition": frame_reports[0]["lighting"],
+                            "disease_key": "uncertain",
+                            "predicted_raw_class": "Low_Confidence_Video_Scan",
+                            "base_severity": "Uncertain",
+                            "confidence": 0.0,
+                            "multi_detections": [],
+                            "top_candidates": [],
+                            "data": KNOWLEDGE_BASE["uncertain"],
+                        }
+
+                    st.session_state["scan_id"] = f"vid_{vid_hash}_{int(is_online)}"
+                    st.session_state["last_image_bytes"] = rep_img_bytes
+                    st.session_state["video_frames_summary"] = frame_reports
+
+        if st.session_state.get("video_frames_summary"):
+            with st.expander(f"{T['video_summary_title']} ({len(st.session_state['video_frames_summary'])} frames)"):
+                cols_v = st.columns(min(4, len(st.session_state["video_frames_summary"])))
+                for i_fr, fr_info in enumerate(st.session_state["video_frames_summary"]):
+                    with cols_v[i_fr % len(cols_v)]:
+                        cap_lbl = KNOWLEDGE_BASE.get(fr_info["disease_key"], {}).get("english", fr_info["disease_key"])[:26]
+                        st.image(fr_info["image"], caption=f"{fr_info['timestamp_sec']}s • {cap_lbl} ({fr_info['confidence']:.0f}%)", use_container_width=True)
+
     # -------------------------------------------------------------------------
-    # STEP 2: VERIFICATION & PATHOLOGY EVALUATION
+    # STEP 2: VERIFICATION, MULTI-ISSUE PATHOLOGY & BETA FEEDBACK POPUP
     # -------------------------------------------------------------------------
     if st.session_state["scan_result"]:
         result = st.session_state["scan_result"]
+        scan_id = st.session_state.get("scan_id") or "scan_default"
+        img_bytes_fb = st.session_state.get("last_image_bytes")
         disease_info = result["data"]
         disease_key = result["disease_key"]
+        lighting_badge = _lighting_badge_text(result.get("lighting_condition", "daylight"))
 
         # CASE 1: INVALID NON-PLANT SPECIMEN (Human / Room / Object)
         if disease_key == "invalid_specimen":
@@ -1067,6 +1414,7 @@ def main():
                 <h1 style="font-size: 2.2rem; margin-bottom: 8px;">{T['invalid_title']}</h1>
                 <h3 style="margin-bottom: 8px; color: #b91c1c;">{T['invalid_sub']}</h3>
                 <p style="font-size: 1.1rem; color: #7f1d1d; margin: 0; font-weight: 600;">{T['invalid_desc']}</p>
+                <p style="font-size: 0.9rem; margin-top: 10px; color:#991b1b;">{lighting_badge} | {result.get('source', '')}</p>
             </div>
             """, unsafe_allow_html=True)
             col_act1, col_act2 = st.columns(2)
@@ -1078,6 +1426,7 @@ def main():
             with col_act2:
                 if st.button(f"{T['clear_btn']}", key="btn_reset_invalid", use_container_width=True, type="primary"):
                     reset_scanner()
+            render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
             return
 
         # CASE 2: HEALTHY PADDY CROP
@@ -1086,11 +1435,11 @@ def main():
             st.markdown(f"""
             <div class="status-healthy">
                 <div style="display:inline-block; padding: 6px 14px; border-radius: 20px; background: #dcfce7; color: #15803d; font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; border: 1px solid #86efac;">
-                    🎯 Prediction: Healthy Foliage | 📊 Confidence: {result['confidence']}% | 🌐 Engine: {result.get('source', 'Hybrid AI')}
+                    🎯 Prediction: Healthy Foliage | 📊 Confidence: {result['confidence']}% | {lighting_badge} | 🌐 {result.get('source', 'Hybrid AI')}
                 </div>
                 <h1 style="font-size: 2.8rem; margin-bottom: 8px;">🌱 HEALTHY CROP</h1>
                 <h2>{T['healthy_msg']}</h2>
-                <p style="font-size: 1.15rem; margin-top: 6px;">Confidence: {result['confidence']}% | Plant foliage is clean, vibrant, and pathogen-free</p>
+                <p style="font-size: 1.15rem; margin-top: 6px;">Plant foliage looks clean, vibrant, and pathogen-free</p>
             </div>
             """, unsafe_allow_html=True)
             col_act1, col_act2 = st.columns(2)
@@ -1102,45 +1451,75 @@ def main():
             with col_act2:
                 if st.button(f"{T['reset_btn']}", key="btn_reset_healthy", use_container_width=True, type="primary"):
                     reset_scanner()
+            render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
             return
 
-        # CASE 3: UNCERTAIN SCAN (CONFIDENCE < 70% SAFETY THRESHOLD)
+        # CASE 3: UNCERTAIN / LOW CONFIDENCE SCAN
         if disease_key == "uncertain":
             st.markdown("---")
-            unc_desc = disease_info.get(cur_lang, disease_info["english"])
+            unc_desc = disease_info.get(cur_lang, disease_info.get("english", "Uncertain"))
             st.markdown(f"""
-            <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 3px solid #f59e0b; border-radius: 20px; padding: 26px; text-align: center; color: #92400e; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.15);">
+            <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 3px solid #f59e0b; border-radius: 20px; padding: 26px; text-align: center; color: #92400e; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.15);">
                 <div style="display:inline-block; padding: 6px 14px; border-radius: 20px; background: #fde68a; color: #b45309; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; border: 1px solid #fcd34d;">
-                    🎯 Prediction: {result.get('predicted_raw_class', 'Uncertain')} | 📊 Confidence: {result['confidence']}% (&lt; 70% Threshold)
+                    🎯 {result.get('predicted_raw_class', 'Uncertain')} | 📊 Confidence: {result['confidence']}% | {lighting_badge}
                 </div>
                 <h1 style="font-size: 2.1rem; margin-bottom: 8px;">🔍 LOW CONFIDENCE SCAN</h1>
                 <h3 style="margin-bottom: 8px; color: #b45309;">{unc_desc}</h3>
-                <p style="font-size: 1.05rem; color: #78350f; margin: 0; font-weight: 600;">The AI engine detected potential foliar variation, but the prediction confidence ({result['confidence']}%) is below our 70% accuracy safety threshold. To protect your crop and avoid wasteful chemical expenditure, no fungicides are prescribed. Please turn on your camera torch or take a clearer photo in daylight 15–20 cm from the leaf.</p>
+                <p style="font-size: 1.05rem; color: #78350f; margin: 0; font-weight: 600;">To avoid prescribing wrong chemicals, please retake a clear photo 15–20 cm from the affected leaf (use torch at night).</p>
             </div>
             """, unsafe_allow_html=True)
+            if result.get("top_candidates"):
+                with st.expander(T["diff_heading"], expanded=True):
+                    for tc in result["top_candidates"]:
+                        st.write(f"• **{tc.get('english', tc.get('disease_key'))}** — `{tc.get('confidence', 0)}%`")
             col_act1, col_act2 = st.columns(2)
             with col_act1:
                 if st.button(f"🔊 {T['listen_btn']} (Safety Advisory)", key="uncertain_tts", use_container_width=True):
-                    u_text = "Confidence is below 70 percent threshold. Please turn on your camera torch and retake a clearer photo."
+                    u_text = "Confidence is low. Please turn on your camera torch and retake a clearer photo."
                     u_audio = generate_tts_audio(u_text, lang_code=cur_lang)
                     if u_audio:
                         play_audio_snippet(u_audio)
             with col_act2:
                 if st.button(f"{T['reset_btn']}", key="btn_reset_uncertain", use_container_width=True, type="primary"):
                     reset_scanner()
+            render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
             return
 
-        # Diagnostic & Confidence Debug Badge for Confirmed Disease
-        engine_source = result.get("source", "Google Gemini 3.5 Multimodal Cloud AI")
+        # Diagnostic Summary Badge
+        engine_source = result.get("source", "Hybrid AI")
+        multi_dets = result.get("multi_detections", []) or []
         st.markdown(f"""
-        <div style="display:inline-block; padding: 8px 18px; border-radius: 24px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; font-weight: 700; font-size: 0.95rem; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            🎯 Prediction: <b>{disease_info.get('english', result.get('predicted_raw_class'))}</b> &nbsp;|&nbsp; 📊 Confidence: <b>{result['confidence']}%</b> &nbsp;|&nbsp; 🌐 Engine: <b>{engine_source}</b>
+        <div style="display:inline-block; padding: 8px 18px; border-radius: 24px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; font-weight: 700; font-size: 0.95rem; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            🎯 Primary: <b>{disease_info.get('english', result.get('predicted_raw_class'))}</b> &nbsp;|&nbsp; 📊 Confidence: <b>{result['confidence']}%</b> &nbsp;|&nbsp; {lighting_badge} &nbsp;|&nbsp; 🌐 <b>{engine_source}</b>
         </div>
         """, unsafe_allow_html=True)
 
+        # MULTI-ISSUE BANNER (when 2+ distinct infections/deficiencies detected in one scan/video!)
+        if len(multi_dets) > 1:
+            st.markdown(f"### {T['multi_heading']}")
+            st.info(T["multi_sub"])
+            lang_field = "telugu" if cur_lang == "te" else ("kannada" if cur_lang == "kn" else "english")
+            for idx_m, md in enumerate(multi_dets):
+                md_info = md.get("data") or KNOWLEDGE_BASE.get(md["disease_key"], {})
+                md_name = md_info.get(lang_field) or md_info.get("english") or md["disease_key"]
+                md_is_nut = _is_nutrient_group(md_info.get("group", ""), md["disease_key"])
+                md_tag = "🌿 Nutrient/Soil" if md_is_nut else "🦠 Infection/Pest"
+                md_reg = ", ".join(md.get("regions", ["full_leaf"]))
+                with st.container(border=True):
+                    st.markdown(f"**#{idx_m+1} {md_tag} — {md_name}**  (`{md['confidence']}%` | _{md_reg}_)")
+                    st.write(f"• **Remedy:** {md_info.get('chemical_cibrc', 'Consult KVK/RBK')}")
+                    if md_info.get("dosage"):
+                        st.write(f"• **{T['dosage_heading']}:** {md_info.get('dosage')}")
+
+        # Differential Candidates expander (transparency!)
+        if result.get("top_candidates") and len(result["top_candidates"]) > 1:
+            with st.expander(T["diff_heading"]):
+                for tc in result["top_candidates"]:
+                    st.write(f"• **{tc.get('english', tc.get('disease_key'))}** — `{tc.get('confidence', 0)}%`")
+
         questions = disease_info.get("questions", [])
 
-        # Display Triage Section only if an infection exists
+        # Display Triage Section
         if disease_key != "healthy" and questions:
             st.markdown("---")
             st.markdown(f"### {T['triage_title']}")
@@ -1149,7 +1528,7 @@ def main():
             yes_count = 0
             for idx, q in enumerate(questions):
                 q_text = q.get(cur_lang, q["en"])
-                q_id = f"{disease_key}_q{idx}"
+                q_id = f"{scan_id}_{disease_key}_q{idx}"
 
                 st.markdown(f"""
                 <div class="triage-card">
@@ -1164,7 +1543,7 @@ def main():
                         options=[T["yes"], T["no"]],
                         key=f"radio_{q_id}",
                         horizontal=True,
-                        label_visibility="collapsed"
+                        label_visibility="collapsed",
                     )
                     st.session_state["triage_answers"][q_id] = (ans == T["yes"])
                     if ans == T["yes"]:
@@ -1178,26 +1557,23 @@ def main():
                         else:
                             st.warning("⚠️ Audio preview unavailable offline without local sound cache.")
 
-            # Calculate Dynamic Severity based on Triage Responses
-            if yes_count == 2:
+            if yes_count >= 2:
                 final_severity = "Severe"
             elif yes_count == 1:
                 final_severity = "Medium"
             else:
                 final_severity = "Low"
         else:
-            final_severity = "Healthy"
+            final_severity = result.get("base_severity", "Medium")
 
         st.session_state["severity_override"] = final_severity
 
         # ---------------------------------------------------------------------
-        # STEP 3: DETECTION LOGIC & STATUS DISPLAY
+        # STEP 3: VERIFIED DIAGNOSIS & TREATMENT DISPLAY
         # ---------------------------------------------------------------------
         st.markdown("---")
         st.markdown(f"### {T['diagnosis_title']}")
 
-        # Diagnostic Engine Indicator Badge
-        engine_source = result.get("source", "Google Gemini 3.5 Multimodal Cloud AI")
         is_gemini_engine = "Gemini" in engine_source
         engine_badge_bg = "#ecfdf5" if is_gemini_engine else "#f1f5f9"
         engine_badge_color = "#047857" if is_gemini_engine else "#334155"
@@ -1205,111 +1581,87 @@ def main():
         engine_icon = "🌐" if is_gemini_engine else "📡"
 
         st.markdown(f"""
-        <div style="display:inline-block; padding: 7px 16px; border-radius: 24px; background: {engine_badge_bg}; color: {engine_badge_color}; border: 1.5px solid {engine_badge_border}; font-weight: 700; font-size: 0.92rem; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+        <div style="display:inline-block; padding: 7px 16px; border-radius: 24px; background: {engine_badge_bg}; color: {engine_badge_color}; border: 1.5px solid {engine_badge_border}; font-weight: 700; font-size: 0.92rem; margin-bottom: 16px;">
             {engine_icon} Diagnostic Engine: <b>{engine_source}</b>
         </div>
         """, unsafe_allow_html=True)
 
-        # 1. HEALTHY STATUS
-        if disease_key == "healthy" or final_severity == "Healthy":
+        vernacular_name = disease_info.get(
+            "telugu" if cur_lang == "te" else ("kannada" if cur_lang == "kn" else "english"),
+            disease_info.get("english", disease_key),
+        )
+        is_nutrient = _is_nutrient_group(disease_info.get("group", ""), disease_key)
+        category_suffix = "Disorder" if is_nutrient else "Issue"
+
+        if final_severity == "Severe":
+            status_html = f"""
+            <div class="status-severe">
+                <h2 style="margin:0 0 8px 0;">🚨 {T['sev_severity']}</h2>
+                <h3 style="margin:0;">{vernacular_name} ({disease_info.get('group', 'Paddy')} {category_suffix})</h3>
+                <p style="margin:6px 0 0 0; font-weight:600;">Confidence: {result['confidence']}% | Status: Urgent Action Needed</p>
+            </div>
+            """
+            speech_text = f"{T['severity_speech_prefix']} {vernacular_name}. {T['sev_severity']}."
+        elif final_severity == "Medium":
+            status_html = f"""
+            <div class="status-medium">
+                <h2 style="margin:0 0 8px 0;">⚠️ {T['med_severity']}</h2>
+                <h3 style="margin:0;">{vernacular_name} ({disease_info.get('group', 'Paddy')} {category_suffix})</h3>
+                <p style="margin:6px 0 0 0; font-weight:600;">Confidence: {result['confidence']}% | Status: Moderate Spread</p>
+            </div>
+            """
+            speech_text = f"{T['severity_speech_prefix']} {vernacular_name}. {T['med_severity']}."
+        else:
+            status_html = f"""
+            <div class="status-low">
+                <h2 style="margin:0 0 8px 0;">✅ {T['low_severity']}</h2>
+                <h3 style="margin:0;">{vernacular_name} ({disease_info.get('group', 'Paddy')} {category_suffix})</h3>
+                <p style="margin:6px 0 0 0; font-weight:600;">Confidence: {result['confidence']}% | Status: Early Detection</p>
+            </div>
+            """
+            speech_text = f"{T['severity_speech_prefix']} {vernacular_name}. {T['low_severity']}."
+
+        st.markdown(status_html, unsafe_allow_html=True)
+
+        aud_col1, _ = st.columns([1, 2])
+        with aud_col1:
+            if st.button(f"🔊 {T['listen_btn']} (Diagnosis & Severity)", key="severity_tts"):
+                s_audio = generate_tts_audio(speech_text, lang_code=cur_lang)
+                if s_audio:
+                    play_audio_snippet(s_audio)
+                else:
+                    st.info(f"🔊 {speech_text}")
+
+        remedy_heading = T["nutrient_heading"] if is_nutrient else T["chemical_heading"]
+        st.markdown(f"""
+        <div class="chemical-card">
+            <h3 style="color:#0f172a; margin-top:0;">{remedy_heading}</h3>
+            <div style="background:#f1f5f9; padding:16px; border-radius:12px; border-left:6px solid #059669; font-size:1.15rem; font-weight:700; color:#064e3b; margin-bottom:12px;">
+                {'🌿' if is_nutrient else '🧪'} {disease_info.get('chemical_cibrc', 'Consult KVK/RBK')}
+            </div>
+            <p><b>{T['dosage_heading']}:</b> {disease_info.get('dosage', 'Refer to state agricultural university package of practices.')}</p>
+        """, unsafe_allow_html=True)
+
+        if is_online and disease_info.get("brands"):
+            brands_li = "".join(f"<li>📦 <b>{b}</b></li>" for b in disease_info["brands"])
             st.markdown(f"""
-            <div class="status-healthy">
-                <h1 style="font-size:2.8rem; margin-bottom:8px;">🌱 HEALTHY CROP</h1>
-                <h2>{T['healthy_msg']}</h2>
-                <p style="font-size:1.15rem;">{disease_info.get(cur_lang, disease_info['english'])}</p>
+            <div style="margin-top:16px; padding:16px; background:#eff6ff; border-radius:12px; border:1px solid #bfdbfe;">
+                <h4 style="color:#1e40af; margin-top:0;">{T['brands_heading']}</h4>
+                <ul style="font-size:1.05rem; color:#1e3a8a; margin-bottom:0;">{brands_li}</ul>
+            </div>
+            """, unsafe_allow_html=True)
+        elif not is_online:
+            st.markdown("""
+            <div style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:10px; border:1px dashed #94a3b8; color:#475569; font-size:0.95rem;">
+                📡 <i>Offline Mode Active: Generic active ingredient / fertilizer recommendation above is ICAR/CIBRC aligned and available at local Rythu Bharosa Kendra (RBK) or Krishi Kendra.</i>
             </div>
             """, unsafe_allow_html=True)
 
-            # Auto TTS trigger button for Healthy
-            if st.button(f"🔊 {T['listen_btn']} (Healthy Report)", key="healthy_tts"):
-                h_audio = generate_tts_audio(T["healthy_speech"], lang_code=cur_lang)
-                if h_audio:
-                    play_audio_snippet(h_audio)
+        st.markdown("</div>", unsafe_allow_html=True)
 
-        # 2. INFECTION FOUND - SEVERITY CLASSIFICATION
-        else:
-            # Regional Disease Name
-            vernacular_name = disease_info.get(
-                "telugu" if cur_lang == "te" else ("kannada" if cur_lang == "kn" else "english"),
-                disease_info["english"]
-            )
-
-            # Severity Card Rendering
-            if final_severity == "Severe":
-                status_html = f"""
-                <div class="status-severe">
-                    <h2 style="margin:0 0 8px 0;">🚨 {T['sev_severity']}</h2>
-                    <h3 style="margin:0;">{vernacular_name} ({disease_info['group']} Infection)</h3>
-                    <p style="margin:6px 0 0 0; font-weight:600;">Confidence: {result['confidence']}% | Status: Urgent Action Needed</p>
-                </div>
-                """
-                speech_text = f"{T['severity_speech_prefix']} {vernacular_name}. {T['sev_severity']}."
-            elif final_severity == "Medium":
-                status_html = f"""
-                <div class="status-medium">
-                    <h2 style="margin:0 0 8px 0;">⚠️ {T['med_severity']}</h2>
-                    <h3 style="margin:0;">{vernacular_name} ({disease_info['group']} Infection)</h3>
-                    <p style="margin:6px 0 0 0; font-weight:600;">Confidence: {result['confidence']}% | Status: Moderate Spread</p>
-                </div>
-                """
-                speech_text = f"{T['severity_speech_prefix']} {vernacular_name}. {T['med_severity']}."
-            else:
-                status_html = f"""
-                <div class="status-low">
-                    <h2 style="margin:0 0 8px 0;">✅ {T['low_severity']}</h2>
-                    <h3 style="margin:0;">{vernacular_name} ({disease_info['group']} Infection)</h3>
-                    <p style="margin:6px 0 0 0; font-weight:600;">Confidence: {result['confidence']}% | Status: Early Detection</p>
-                </div>
-                """
-                speech_text = f"{T['severity_speech_prefix']} {vernacular_name}. {T['low_severity']}."
-
-            st.markdown(status_html, unsafe_allow_html=True)
-
-            # Audio Pronunciation Button for Severity & Disease Name
-            aud_col1, aud_col2 = st.columns([1, 2])
-            with aud_col1:
-                if st.button(f"🔊 {T['listen_btn']} (Diagnosis & Severity)", key="severity_tts"):
-                    s_audio = generate_tts_audio(speech_text, lang_code=cur_lang)
-                    if s_audio:
-                        play_audio_snippet(s_audio)
-                    else:
-                        st.info(f"🔊 {speech_text}")
-
-            # -----------------------------------------------------------------
-            # CHEMICAL ADVISORY: OFFLINE CIBRC VS ONLINE BRANDS
-            # -----------------------------------------------------------------
-            st.markdown(f"""
-            <div class="chemical-card">
-                <h3 style="color:#0f172a; margin-top:0;">{T['chemical_heading']}</h3>
-                <div style="background:#f1f5f9; padding:16px; border-radius:12px; border-left:6px solid #059669; font-size:1.15rem; font-weight:700; color:#064e3b; margin-bottom:12px;">
-                    🧪 {disease_info['chemical_cibrc']}
-                </div>
-                <p><b>{T['dosage_heading']}:</b> {disease_info.get('dosage', 'Refer to state agricultural university package of practices.')}</p>
-            """, unsafe_allow_html=True)
-
-            # Dynamic routing between Offline and Online Mode
-            if is_online:
-                st.markdown(f"""
-                <div style="margin-top:16px; padding:16px; background:#eff6ff; border-radius:12px; border:1px solid #bfdbfe;">
-                    <h4 style="color:#1e40af; margin-top:0;">{T['brands_heading']} (Simulated API Fetch)</h4>
-                    <ul style="font-size:1.05rem; color:#1e3a8a; margin-bottom:0;">
-                """, unsafe_allow_html=True)
-                for b in disease_info["brands"]:
-                    st.markdown(f"<li>📦 <b>{b}</b></li>", unsafe_allow_html=True)
-                st.markdown("</ul></div>", unsafe_allow_html=True)
-            else:
-                st.markdown(f"""
-                <div style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:10px; border:1px dashed #94a3b8; color:#475569; font-size:0.95rem;">
-                    📡 <i>Offline Mode Active: Commercial brands hidden to conserve bandwidth. Generic active ingredient above is 100% CIBRC compliant and available at any local Rythu Bharosa Kendra (RBK) or Krishi Kendra.</i>
-                </div>
-                """, unsafe_allow_html=True)
-
-            st.markdown("</div>", unsafe_allow_html=True)
-
-        # Agronomic Field Management Advice (from Google Gemini Vision or ICAR)
         if result.get("agronomic_advice"):
             st.markdown(f"""
-            <div style="background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 12px; padding: 16px 20px; margin-top: 14px; margin-bottom: 16px; box-shadow: 0 3px 10px rgba(22,163,74,0.06);">
+            <div style="background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 12px; padding: 16px 20px; margin-top: 14px; margin-bottom: 16px;">
                 <h4 style="color: #15803d; margin: 0 0 6px 0; font-size: 1.05rem;">🌾 ICAR / Agronomic Advisory (ఫీల్డ్ సలహా / ಕ್ಷೇತ್ರ ಸಲಹೆ):</h4>
                 <p style="color: #14532d; margin: 0; font-size: 0.98rem; line-height: 1.55; font-weight: 500;">{result['agronomic_advice']}</p>
             </div>
@@ -1319,6 +1671,10 @@ def main():
         st.markdown("<br>", unsafe_allow_html=True)
         if st.button(f"{T['reset_btn']}", key="btn_reset_bottom", use_container_width=True, type="primary"):
             reset_scanner()
+
+        # Trilingual Beta Testing Feedback Popup (auto-pops once per scan + reopen button!)
+        st.markdown("<br>", unsafe_allow_html=True)
+        render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
 
 if __name__ == "__main__":
     main()

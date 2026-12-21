@@ -6,3 +6,4 @@ __pycache__/
 gemini_key.txt
 *.key
 .streamlit/secrets.toml
+feedback_data/
