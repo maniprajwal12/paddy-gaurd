@@ -268,8 +268,18 @@ UI_STRINGS = {
         "med_severity": "🟠 MEDIUM SEVERITY (Spreading - Requires immediate intervention)",
         "sev_severity": "🔴 SEVERE (Critical Stage - Immediate chemical spray needed)",
         "mode_selector": "📡 Connectivity Mode",
-        "mode_offline": "Offline Mode (Generic CIBRC Active Ingredients)",
-        "mode_online": "Online Mode (Commercial Brands & Market Availability)",
+        "mode_auto": "🔄 Auto Mode (Online API + Offline Fallback)",
+        "mode_online": "🌐 Online Mode (Cloud API Only)",
+        "mode_offline": "📡 Offline Mode (Local Edge AI Only)",
+        "mode_auto_status": "🔄 Auto Mode Active: Tries Gemini Vision API first; automatically switches to Local Offline AI if the API fails.",
+        "mode_online_status": "🟢 Online Mode Active: Uses Google Gemini Cloud Vision API only (no silent offline fallback).",
+        "mode_offline_status": "📡 Offline Mode Active: Runs Local EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan (no API calls).",
+        "fallback_notice": "🔄 Online API unavailable ({reason}) — automatically switched to Local Offline AI.",
+        "online_err_title": "🌐 Online API Unavailable",
+        "online_err_sub": "Online Mode uses the Cloud Vision API only and did not switch to Offline AI.",
+        "switch_auto_btn": "🔄 Switch to Auto Mode & Retry",
+        "switch_offline_btn": "📡 Switch to Offline Mode & Retry",
+        "offline_footer_note": "Offline Mode Active: Generic active ingredient / fertilizer recommendation above is ICAR/CIBRC aligned and available at local Rythu Bharosa Kendra (RBK) or Krishi Kendra.",
         "chemical_heading": "🛡️ Approved Chemical Composition (Active Ingredient)",
         "dosage_heading": "⚖️ Recommended Dosage",
         "brands_heading": "🏷️ Commercial Brand Names (CIBRC Approved)",
@@ -316,8 +326,18 @@ UI_STRINGS = {
         "med_severity": "🟠 మధ్యమ తీవ్రత (వ్యాపిస్తోంది - వెంటనే పిచికారీ అవసరం)",
         "sev_severity": "🔴 తీవ్రమైన దశ (వెంటనే సిఫార్సు చేసిన మందు వాడాలి)",
         "mode_selector": "📡 ఇంటర్నెట్ మోడ్",
-        "mode_offline": "ఆఫ్‌లైన్ మోడ్ (ప్రభుత్వ CIBRC రసాయన మిశ్రమం)",
-        "mode_online": "ఆన్‌లైన్ మోడ్ (మార్కెట్ బ్రాండ్ల పేర్లు)",
+        "mode_auto": "🔄 ఆటో మోడ్ (ఆన్‌లైన్ API + ఆఫ్‌లైన్ బ్యాకప్)",
+        "mode_online": "🌐 ఆన్‌లైన్ మోడ్ (క్లౌడ్ API మాత్రమే)",
+        "mode_offline": "📡 ఆఫ్‌లైన్ మోడ్ (లోకల్ ఎడ్జ్ AI మాత్రమే)",
+        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ముందుగా Gemini Vision API ప్రయత్నిస్తుంది; API విఫలమైతే స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారుతుంది.",
+        "mode_online_status": "🟢 ఆన్‌లైన్ మోడ్ సక్రియం: కేవలం Google Gemini క్లౌడ్ API మాత్రమే వాడుతుంది (ఆఫ్‌లైన్‌కి స్వయంగా మారదు).",
+        "mode_offline_status": "📡 ఆఫ్‌లైన్ మోడ్ సక్రియం: లోకల్ EfficientNet-B0 AI మోడల్ మాత్రమే పనిచేస్తుంది (API కాల్స్ ఉండవు).",
+        "fallback_notice": "🔄 ఆన్‌లైన్ API అందుబాటులో లేదు ({reason}) — స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారింది.",
+        "online_err_title": "🌐 ఆన్‌లైన్ API అందుబాటులో లేదు",
+        "online_err_sub": "ఆన్‌లైన్ మోడ్ కేవలం క్లౌడ్ APIని మాత్రమే ఉపయోగిస్తుంది కాబట్టి ఆఫ్‌లైన్ AIకి మారలేదు.",
+        "switch_auto_btn": "🔄 ఆటో మోడ్‌కి మారి మళ్లీ స్కాన్ చేయండి",
+        "switch_offline_btn": "📡 ఆఫ్‌లైన్ మోడ్‌కి మారి మళ్లీ స్కాన్ చేయండి",
+        "offline_footer_note": "ఆఫ్‌లైన్ మోడ్ సక్రియం: పైన చూపిన రసాయన మిశ్రమం / ఎరువుల సలహా ICAR/CIBRC ఆమోదితమైనది మరియు మీ స్థానిక రైతు భరోసా కేంద్రం (RBK)లో అందుబాటులో ఉంటుంది.",
         "chemical_heading": "🛡️ CIBRC ఆమోదిత రసాయన మిశ్రమం (Technical Formulation)",
         "dosage_heading": "⚖️ పిచికారీ చేయవలసిన మోతాదు",
         "brands_heading": "🏷️ మార్కెట్లో దొరికే ప్రముఖ బ్రాండ్లు",
@@ -364,8 +384,18 @@ UI_STRINGS = {
         "med_severity": "🟠 ಮಧ್ಯಮ ತೀವ್ರತೆ (ಹರಡುತ್ತಿದೆ - ತುರ್ತು ಸಿಂಪಡಣೆ ಅಗತ್ಯ)",
         "sev_severity": "🔴 ತೀವ್ರ ಹಂತ (ಅಪಾಯಕಾರಿ ಹಂತ - ಕೂಡಲೇ ಶಿಫಾರಸು ಔಷಧ ಸಿಂಪಡಿಸಿ)",
         "mode_selector": "📡 ಸಂಪರ್ಕ ಮೋಡ್",
-        "mode_offline": "ಆಫ್‌ಲೈನ್ ಮೋಡ್ (CIBRC ಸರ್ಕಾರಿ ಶಿಫಾರಸು ರಾಸಾಯನಿಕ)",
-        "mode_online": "ಆನ್‌ಲೈನ್ ಮೋಡ್ (ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ದೊರೆಯುವ ಬ್ರಾಂಡ್‌ಗಳು)",
+        "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (ಆನ್‌ಲೈನ್ API + ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್)",
+        "mode_online": "🌐 ಆನ್‌ಲೈన్ ಮೋಡ್ (ಕ್ಲೌಡ್ API ಮಾತ್ರ)",
+        "mode_offline": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ (ಲೋಕಲ್ ಎಡ್ಜ್ AI ಮಾತ್ರ)",
+        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಮೊದಲು Gemini Vision API ಪ್ರಯತ್ನಿಸುತ್ತದೆ; API ವಿಫಲವಾದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗುತ್ತದೆ.",
+        "mode_online_status": "🟢 ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಕೇವಲ Google Gemini ಕ್ಲೌಡ್ API ಮಾತ್ರ ಬಳಸುತ್ತದೆ (ಆಫ್‌ಲೈನ್‌ಗೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುವುದಿಲ್ಲ).",
+        "mode_offline_status": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಲೋಕಲ್ EfficientNet-B0 AI ಮಾತ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ (API ಕರೆಗಳು ಇರುವುದಿಲ್ಲ).",
+        "fallback_notice": "🔄 ಆನ್‌ಲೈನ್ API ಲಭ್ಯವಿಲ್ಲ ({reason}) — ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿದೆ.",
+        "online_err_title": "🌐 ಆನ್‌ಲೈನ್ API ಲಭ್ಯವಿಲ್ಲ",
+        "online_err_sub": "ಆನ್‌ಲೈನ್ ಮೋಡ್ ಕೇವಲ ಕ್ಲೌಡ್ APIಯನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತದೆ; ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿಲ್ಲ.",
+        "switch_auto_btn": "🔄 ಆಟೋ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+        "switch_offline_btn": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+        "offline_footer_note": "ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಮೇಲೆ ನೀಡಿರುವ ರಾಸಾಯನಿಕ / ಗೊಬ್ಬರ ಸಲಹೆಯು ICAR/CIBRC ಅನುಮೋದಿತವಾಗಿದ್ದು ನಿಮ್ಮ ಸಮೀಪದ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ (RSK) ಲಭ್ಯವಿದೆ.",
         "chemical_heading": "🛡️ CIBRC ಅನುಮೋದಿತ ರಾಸಾಯನಿಕ ಸಂಯೋಜನೆ (Technical Formulation)",
         "dosage_heading": "⚖️ ಸಿಂಪಡಣೆಯ ಪ್ರಮಾಣ",
         "brands_heading": "🏷️ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಲಭ್ಯವಿರುವ ಪ್ರಮುಖ ಬ್ರಾಂಡ್‌ಗಳು",
@@ -546,15 +576,14 @@ def _compute_base_severity(detected_key: str) -> str:
     return "Medium"
 
 
-def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
+def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None):
     """
-    Online Global Intelligence Engine:
-    Uses Google Gemini Multimodal Vision with automatic model fallback and low-light enhancement.
-    Supports MULTIPLE simultaneous infections / nutrient deficiencies in a single photo!
+    Calls Google Gemini Multimodal Vision API with model fallback.
+    Returns (result_dict, error_reason_str). On success, error_reason_str is "".
     """
-    key = api_key or GEMINI_API_KEY
+    key = (api_key or GEMINI_API_KEY or "").strip()
     if not key:
-        return None
+        return None, "No Gemini API key configured"
 
     try:
         import urllib.request
@@ -608,7 +637,7 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
         }
         body = json.dumps(payload).encode("utf-8")
 
-        # Resilient model fallback chain so Online Mode works reliably across API generations
+        # Resilient model fallback chain so Online API works reliably across API generations
         candidate_models = [
             "gemini-2.5-flash",
             "gemini-2.0-flash",
@@ -617,6 +646,7 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
         ]
         raw_text = None
         used_model = None
+        last_error = "Online API did not return a response"
         for model_id in candidate_models:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={key}"
@@ -627,14 +657,32 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
                     used_model = model_id
                     break
             except urllib.error.HTTPError as he:
-                if he.code in (400, 404, 429):
+                if he.code in (401, 403):
+                    last_error = f"API key rejected or unauthorized (HTTP {he.code})"
+                    break
+                if he.code == 429:
+                    last_error = "API quota / rate limit exceeded (HTTP 429)"
                     continue
+                if he.code in (400, 404):
+                    last_error = f"API model/request error (HTTP {he.code})"
+                    continue
+                last_error = f"Online API HTTP error ({he.code})"
                 break
-            except Exception:
+            except urllib.error.URLError:
+                last_error = "Network unreachable or connection failed"
+                break
+            except TimeoutError:
+                last_error = "API request timed out"
+                break
+            except (KeyError, IndexError, ValueError, TypeError):
+                last_error = "Invalid JSON response from Gemini API"
                 continue
+            except Exception:
+                last_error = "Online API connection error"
+                break
 
         if not raw_text:
-            return None
+            return None, last_error
 
         if raw_text.startswith("```json"):
             raw_text = raw_text[7:]
@@ -655,6 +703,9 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
         if not is_paddy or health_status == "invalid_specimen" or disease_key == "invalid_specimen":
             return {
                 "source": source_label,
+                "used_mode": "online",
+                "fallback_triggered": False,
+                "fallback_reason": "",
                 "lighting_condition": lighting,
                 "growth_stage": gemini_res.get("growth_stage", "unknown"),
                 "disease_key": "invalid_specimen",
@@ -664,11 +715,14 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE.get("invalid_specimen", {}),
-            }
+            }, ""
 
         if health_status == "healthy" or disease_key == "healthy":
             return {
                 "source": source_label,
+                "used_mode": "online",
+                "fallback_triggered": False,
+                "fallback_reason": "",
                 "lighting_condition": lighting,
                 "growth_stage": gemini_res.get("growth_stage", "unknown"),
                 "disease_key": "healthy",
@@ -678,7 +732,7 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE.get("healthy", {}),
-            }
+            }, ""
 
         # Normalize multi-issue detections array
         multi_dets = []
@@ -723,6 +777,9 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
 
         return {
             "source": source_label,
+            "used_mode": "online",
+            "fallback_triggered": False,
+            "fallback_reason": "",
             "lighting_condition": lighting,
             "growth_stage": gemini_res.get("growth_stage", "unknown"),
             "disease_key": disease_key,
@@ -746,9 +803,17 @@ def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
                 "brands": gemini_res.get("brands") or kb_entry.get("brands", ["ICAR Approved Brand"]),
                 "questions": gemini_res.get("questions") or kb_entry.get("questions", []),
             },
-        }
+        }, ""
+    except ValueError:
+        return None, "Invalid response format from Gemini API"
     except Exception:
-        return None
+        return None, "Unexpected error while calling Online API"
+
+
+def predict_with_gemini_vision(image: Image.Image, api_key: str = None) -> dict:
+    """Backward-compatible wrapper returning the Gemini Vision result dict or None."""
+    result, _ = _predict_with_gemini_vision_detailed(image, api_key=api_key)
+    return result
 
 
 def analyze_foliar_specimen(image: Image.Image):
@@ -764,16 +829,33 @@ def analyze_foliar_specimen(image: Image.Image):
     return "INFECTED", plant_ratio, abnormal_ratio
 
 
-def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline: bool = False) -> dict:
+def detect_disease(
+    image: Image.Image,
+    custom_api_key: str = None,
+    force_offline: bool = False,
+    mode: str = None,
+) -> dict:
     """
-    Multi-Stage, Multi-Condition, Multi-Issue Hybrid Diagnostic Engine:
-    - Online Mode: Google Gemini Multimodal Cloud Vision (auto-enhanced + multi-issue)
-    - Offline Mode: EfficientNet-B0 Dual-Head + 5-View TTA + 4-Quadrant Patch Scan
-                    (supports night/low-light, every angle, co-occurring infections & deficiencies!)
+    Three-Mode Hybrid Diagnostic Engine:
+    - mode='auto'    : Tries Online Gemini Vision API first; if it fails, automatically
+                       switches to Local Offline AI and marks fallback_triggered=True.
+    - mode='online'  : Uses Online Gemini Vision API ONLY (never silently falls back;
+                       returns disease_key='online_api_error' with reason on failure).
+    - mode='offline' : Uses Local EfficientNet-B0 Dual-Head + 5-View TTA + Patch Scan
+                       exclusively (never calls the API).
     """
-    # 1. Online Cloud Vision (if enabled)
-    if not force_offline:
-        gemini_result = predict_with_gemini_vision(image, api_key=custom_api_key)
+    if mode is None:
+        mode = "offline" if force_offline else "auto"
+    mode = mode.lower().strip()
+    if mode not in ("auto", "online", "offline"):
+        mode = "auto"
+
+    fallback_triggered = False
+    fallback_reason = ""
+
+    # 1. Online Cloud Vision (for 'online' and 'auto' modes)
+    if mode in ("online", "auto"):
+        gemini_result, api_error = _predict_with_gemini_vision_detailed(image, api_key=custom_api_key)
         if gemini_result is not None:
             if gemini_result.get("disease_key") not in ("invalid_specimen", "healthy"):
                 if gemini_result.get("confidence", 0.0) < 60.0:
@@ -781,15 +863,45 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
                     gemini_result["data"] = KNOWLEDGE_BASE["uncertain"]
             return gemini_result
 
+        if mode == "online":
+            _, lighting = enhance_low_light(image)
+            return {
+                "source": "Online API Failed (No Offline Fallback)",
+                "used_mode": "online_error",
+                "fallback_triggered": False,
+                "fallback_reason": "",
+                "error_reason": api_error or "Unable to reach Online Cloud Vision API",
+                "lighting_condition": lighting,
+                "disease_key": "online_api_error",
+                "predicted_raw_class": "Online_API_Unavailable",
+                "base_severity": "Error",
+                "confidence": 0.0,
+                "multi_detections": [],
+                "top_candidates": [],
+                "data": {"english": "Online API Unavailable"},
+            }
+
+        # mode == 'auto' -> seamlessly switch to Offline Local AI!
+        fallback_triggered = True
+        fallback_reason = api_error or "API unavailable"
+
     # 2. Resilient Offline Deep Neural + Spectral Hybrid Engine
     enhanced_img, lighting = enhance_low_light(image)
     plant_ratio, abnormal_ratio = compute_plant_ratio(image)
     model, classes, meta = load_pytorch_model()
 
+    def _finalize_offline(res: dict) -> dict:
+        res["used_mode"] = "offline"
+        res["fallback_triggered"] = fallback_triggered
+        res["fallback_reason"] = fallback_reason
+        if fallback_triggered and "Auto-Switched" not in res.get("source", ""):
+            res["source"] = f"{res.get('source', 'Local Edge AI (Offline)')} • Auto-Switched from Online"
+        return res
+
     # If model isn't loaded, fall back to spectral check cleanly
     if not model or not classes or not meta:
         if plant_ratio < 0.14:
-            return {
+            return _finalize_offline({
                 "source": "Local Spectral Gatekeeper (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "invalid_specimen",
@@ -799,8 +911,8 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE["invalid_specimen"],
-            }
-        return {
+            })
+        return _finalize_offline({
             "source": "Local Edge Inference (Offline)",
             "lighting_condition": lighting,
             "disease_key": "uncertain",
@@ -810,7 +922,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
             "multi_detections": [],
             "top_candidates": [],
             "data": KNOWLEDGE_BASE["uncertain"],
-        }
+        })
 
     # Run 5-view TTA + 4-quadrant multi-region patch scanning!
     try:
@@ -844,7 +956,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
 
         # STAGE 1: Non-plant rejection (neural OR strong spectral absence of foliage!)
         if non_plant_prob >= 0.58 or (plant_ratio < 0.12 and healthy_prob < 0.35):
-            return {
+            return _finalize_offline({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "invalid_specimen",
@@ -854,7 +966,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE["invalid_specimen"],
-            }
+            })
 
         # STAGE 2A: Healthy crop detection (neural Healthy class OR very clean foliage)
         top_class = tta_res["top_class"]
@@ -863,7 +975,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
             "Healthy" not in top_class and healthy_prob < 0.15 and abnormal_ratio < 0.032 and len(tta_res["multi_detections"]) == 0
         ):
             h_conf = round(max(healthy_prob * 100.0, 90.0 + min(8.0, (1.0 - abnormal_ratio) * 8.0)), 2)
-            return {
+            return _finalize_offline({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "healthy",
@@ -880,7 +992,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
                     for c in tta_res["top_candidates"][:4]
                 ],
                 "data": KNOWLEDGE_BASE["healthy"],
-            }
+            })
 
         # STAGE 2B: Build ranked candidates & multi-issue detections
         top_cands_rich = []
@@ -916,7 +1028,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
         # do NOT fake certainty — show Uncertain WITH top differential matches so farmer can still review!
         CONFIDENCE_THRESHOLD = 48.0
         if top_conf < CONFIDENCE_THRESHOLD and not multi_dets_rich:
-            return {
+            return _finalize_offline({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "uncertain",
@@ -926,14 +1038,14 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
                 "multi_detections": [],
                 "top_candidates": top_cands_rich,
                 "data": KNOWLEDGE_BASE["uncertain"],
-            }
+            })
 
         if detected_key in ("uncertain", "invalid_specimen", "healthy") and multi_dets_rich:
             detected_key = multi_dets_rich[0]["disease_key"]
             top_conf = multi_dets_rich[0]["confidence"]
 
         kb_entry = KNOWLEDGE_BASE.get(detected_key, KNOWLEDGE_BASE["uncertain"])
-        return {
+        return _finalize_offline({
             "source": f"Local {arch_label} Dual-Head TTA (Offline)",
             "lighting_condition": lighting,
             "disease_key": detected_key,
@@ -944,9 +1056,9 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
             "multi_detections": multi_dets_rich,
             "top_candidates": top_cands_rich,
             "data": kb_entry,
-        }
+        })
     except Exception:
-        return {
+        return _finalize_offline({
             "source": "Local Edge Inference (Offline)",
             "lighting_condition": lighting,
             "disease_key": "uncertain",
@@ -956,7 +1068,7 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
             "multi_detections": [],
             "top_candidates": [],
             "data": KNOWLEDGE_BASE["uncertain"],
-        }
+        })
 
 # -----------------------------------------------------------------------------
 # CINEMATIC NON-AI OPENING ANIMATION (KODACHROME 5207 COLOR GRADE)
@@ -1086,19 +1198,43 @@ def main():
         else:
             cur_lang = "en"
 
-    # Offline / Online Connectivity Mode Selector (Prominent in Sidebar & Top)
+    T = UI_STRINGS[cur_lang]
+
+    # Safely apply any programmatic mode switch requested by retry buttons
+    if "pending_connectivity_mode" in st.session_state:
+        st.session_state["connectivity_mode_selector"] = st.session_state.pop("pending_connectivity_mode")
+    if "connectivity_mode_selector" not in st.session_state:
+        st.session_state["connectivity_mode_selector"] = "auto"
+
+    # Offline / Online / Auto Connectivity Mode Selector (Prominent in Sidebar)
     with st.sidebar:
         st.markdown("### ⚙️ System Settings / సెట్టింగులు")
-        connectivity_mode = st.radio(
-            UI_STRINGS[cur_lang]["mode_selector"],
-            options=["Online Mode (Google Gemini Vision AI)", "Offline Mode (Local Edge AI)"],
-            index=0,
-            help="Online Mode connects to Google Gemini Cloud Vision (with multi-issue support & auto-fallback). Offline Mode runs our local deep EfficientNet-B0 Dual-Head TTA classifier."
+        mode_labels = {
+            "auto": T["mode_auto"],
+            "online": T["mode_online"],
+            "offline": T["mode_offline"],
+        }
+        conn_mode = st.radio(
+            T["mode_selector"],
+            options=["auto", "online", "offline"],
+            format_func=lambda m: mode_labels[m],
+            key="connectivity_mode_selector",
+            help=(
+                "Auto: Tries Cloud API first and automatically switches to Local Offline AI if the API fails. "
+                "Online: Uses Google Gemini Cloud Vision API only (no silent offline fallback). "
+                "Offline: Uses Local EfficientNet-B0 Dual-Head TTA model only (no API calls)."
+            ),
         )
-        is_online = ("Online" in connectivity_mode)
+        use_online_api = conn_mode in ("auto", "online")
 
-        if is_online:
-            st.success("🟢 Online Mode Active: Cloud Vision + Offline Backup Ready.")
+        if conn_mode == "auto":
+            st.info(T["mode_auto_status"])
+        elif conn_mode == "online":
+            st.success(T["mode_online_status"])
+        else:
+            st.warning(T["mode_offline_status"])
+
+        if use_online_api:
             with st.expander("🔑 Cloud Vision API Key Configuration"):
                 user_key = st.text_input(
                     "Google Gemini API Key",
@@ -1108,8 +1244,6 @@ def main():
                 )
                 if user_key:
                     st.session_state["gemini_api_key"] = user_key
-        else:
-            st.info("📡 Offline Mode Active: Deep EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan.")
 
         st.markdown("---")
         st.markdown("### 🌾 54-Class Coverage (BETA)")
@@ -1122,8 +1256,6 @@ def main():
         )
         st.markdown("---")
         render_feedback_sidebar_summary(on_model_updated=load_pytorch_model.clear)
-
-    T = UI_STRINGS[cur_lang]
 
     with top_col1:
         st.markdown(f"""
@@ -1262,12 +1394,13 @@ def main():
                 reset_scanner()
             st.caption("Tap above to clear this photo and scan a new leaf without refreshing.")
 
-        # Re-run automatically if image bytes changed or scan_result is empty
-        if st.session_state["scan_result"] is None or st.session_state["scan_id"] != f"img_{img_hash}_{int(is_online)}":
+        # Re-run automatically if image bytes changed, mode changed, or scan_result is empty
+        target_scan_id = f"img_{img_hash}_{conn_mode}"
+        if st.session_state["scan_result"] is None or st.session_state["scan_id"] != target_scan_id:
             with st.spinner("Analyzing multi-stage foliar pathology & nutrient disorders..."):
                 effective_key = st.session_state.get("gemini_api_key", GEMINI_API_KEY)
-                st.session_state["scan_result"] = detect_disease(pil_img, custom_api_key=effective_key, force_offline=(not is_online))
-                st.session_state["scan_id"] = f"img_{img_hash}_{int(is_online)}"
+                st.session_state["scan_result"] = detect_disease(pil_img, custom_api_key=effective_key, mode=conn_mode)
+                st.session_state["scan_id"] = target_scan_id
                 st.session_state["last_image_bytes"] = img_bytes
                 st.session_state["video_frames_summary"] = None
                 st.session_state["triage_answers"] = {}
@@ -1280,10 +1413,12 @@ def main():
         if st.button(f"{T['clear_btn']}", key="btn_clear_video_top", use_container_width=True, type="secondary"):
             reset_scanner()
 
-        if st.session_state["scan_result"] is None or st.session_state["scan_id"] != f"vid_{vid_hash}_{int(is_online)}":
+        target_vid_id = f"vid_{vid_hash}_{conn_mode}"
+        if st.session_state["scan_result"] is None or st.session_state["scan_id"] != target_vid_id:
             ext = os.path.splitext(video_file.name)[1] or ".mp4"
             with st.spinner("Extracting sharp multi-angle keyframes & scanning all crops..."):
-                frames = extract_video_keyframes(vid_bytes, max_frames=8, suffix=ext)
+                vid_max_frames = 5 if conn_mode == "online" else 8
+                frames = extract_video_keyframes(vid_bytes, max_frames=vid_max_frames, suffix=ext)
                 if not frames:
                     st.error("Could not extract frames from this video. Please upload a clearer MP4/MOV clip.")
                 else:
@@ -1292,17 +1427,42 @@ def main():
                     frame_reports = []
                     healthy_frames = 0
                     invalid_frames = 0
+                    online_err_frames = 0
+                    last_api_error = ""
+                    vid_fallback_triggered = False
+                    vid_fallback_reason = ""
+                    vid_used_online = False
                     rep_img_bytes = None
-                    # Use offline deep model for fast multi-frame video sweep unless online (cap Gemini to first 3 frames)
+
                     for idx_f, fr in enumerate(frames):
-                        use_offline_frame = (not is_online) or (idx_f >= 3)
-                        res_f = detect_disease(fr["image"], custom_api_key=effective_key, force_offline=use_offline_frame)
+                        if conn_mode == "offline":
+                            frame_mode = "offline"
+                        elif conn_mode == "online":
+                            frame_mode = "online"
+                        else:
+                            # Auto mode: try Online API on first 3 keyframes; if API fails, switch remaining frames directly to Offline
+                            frame_mode = "auto" if (idx_f < 3 and not vid_fallback_triggered) else "offline"
+
+                        res_f = detect_disease(fr["image"], custom_api_key=effective_key, mode=frame_mode)
+                        if res_f.get("used_mode") == "online":
+                            vid_used_online = True
+                        if res_f.get("fallback_triggered") and not vid_fallback_triggered:
+                            vid_fallback_triggered = True
+                            vid_fallback_reason = res_f.get("fallback_reason", "")
                         if rep_img_bytes is None:
                             b_io = io.BytesIO()
                             fr["image"].save(b_io, format="JPEG", quality=85)
                             rep_img_bytes = b_io.getvalue()
                         dk_f = res_f.get("disease_key", "uncertain")
-                        if dk_f == "invalid_specimen":
+                        if dk_f == "online_api_error":
+                            online_err_frames += 1
+                            last_api_error = res_f.get("error_reason", last_api_error)
+                            if conn_mode == "online" and online_err_frames == 1 and len(frames) > 1:
+                                # Fast-fail in Online-only mode on unrecoverable key/network errors
+                                err_low = last_api_error.lower()
+                                if any(w in err_low for w in ("no gemini api key", "rejected", "unauthorized", "network unreachable", "timed out")):
+                                    break
+                        elif dk_f == "invalid_specimen":
                             invalid_frames += 1
                         elif dk_f == "healthy":
                             healthy_frames += 1
@@ -1325,11 +1485,35 @@ def main():
                             "image": fr["image"],
                         })
 
+                    vid_source = f"Video Multi-Frame Scanner ({len(frame_reports)} keyframes)"
+                    if vid_fallback_triggered:
+                        vid_source = f"{vid_source} • Auto-Switched to Offline"
+                    vid_used_mode = "online" if (vid_used_online and not vid_fallback_triggered) else ("hybrid" if vid_used_online else "offline")
+
                     ranked = sorted(agg_disorders.values(), key=lambda x: (x["frame_hits"], x["max_conf"]), reverse=True)
-                    if ranked:
+                    if conn_mode == "online" and not ranked and healthy_frames == 0 and invalid_frames == 0 and online_err_frames > 0:
+                        st.session_state["scan_result"] = {
+                            "source": "Online API Failed (No Offline Fallback)",
+                            "used_mode": "online_error",
+                            "fallback_triggered": False,
+                            "fallback_reason": "",
+                            "error_reason": last_api_error or "Unable to reach Online Cloud Vision API",
+                            "lighting_condition": frame_reports[0]["lighting"] if frame_reports else "daylight",
+                            "disease_key": "online_api_error",
+                            "predicted_raw_class": "Online_API_Unavailable",
+                            "base_severity": "Error",
+                            "confidence": 0.0,
+                            "multi_detections": [],
+                            "top_candidates": [],
+                            "data": {"english": "Online API Unavailable"},
+                        }
+                    elif ranked:
                         primary = ranked[0]
                         st.session_state["scan_result"] = {
-                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "source": vid_source,
+                            "used_mode": vid_used_mode,
+                            "fallback_triggered": vid_fallback_triggered,
+                            "fallback_reason": vid_fallback_reason,
                             "lighting_condition": frame_reports[0]["lighting"],
                             "disease_key": primary["disease_key"],
                             "predicted_raw_class": primary["disease_key"],
@@ -1354,7 +1538,10 @@ def main():
                         }
                     elif healthy_frames >= invalid_frames and healthy_frames > 0:
                         st.session_state["scan_result"] = {
-                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "source": vid_source,
+                            "used_mode": vid_used_mode,
+                            "fallback_triggered": vid_fallback_triggered,
+                            "fallback_reason": vid_fallback_reason,
                             "lighting_condition": frame_reports[0]["lighting"],
                             "disease_key": "healthy",
                             "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
@@ -1364,9 +1551,12 @@ def main():
                             "top_candidates": [],
                             "data": KNOWLEDGE_BASE["healthy"],
                         }
-                    elif invalid_frames == len(frames):
+                    elif invalid_frames == len(frame_reports):
                         st.session_state["scan_result"] = {
-                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "source": vid_source,
+                            "used_mode": vid_used_mode,
+                            "fallback_triggered": vid_fallback_triggered,
+                            "fallback_reason": vid_fallback_reason,
                             "lighting_condition": frame_reports[0]["lighting"],
                             "disease_key": "invalid_specimen",
                             "predicted_raw_class": "Non_Plant_Object_Detected",
@@ -1378,7 +1568,10 @@ def main():
                         }
                     else:
                         st.session_state["scan_result"] = {
-                            "source": f"Video Multi-Frame Scanner ({len(frames)} keyframes)",
+                            "source": vid_source,
+                            "used_mode": vid_used_mode,
+                            "fallback_triggered": vid_fallback_triggered,
+                            "fallback_reason": vid_fallback_reason,
                             "lighting_condition": frame_reports[0]["lighting"],
                             "disease_key": "uncertain",
                             "predicted_raw_class": "Low_Confidence_Video_Scan",
@@ -1389,7 +1582,7 @@ def main():
                             "data": KNOWLEDGE_BASE["uncertain"],
                         }
 
-                    st.session_state["scan_id"] = f"vid_{vid_hash}_{int(is_online)}"
+                    st.session_state["scan_id"] = target_vid_id
                     st.session_state["last_image_bytes"] = rep_img_bytes
                     st.session_state["video_frames_summary"] = frame_reports
 
@@ -1413,6 +1606,40 @@ def main():
         disease_key = result["disease_key"]
         lighting_badge = _lighting_badge_text(result.get("lighting_condition", "daylight"))
 
+        # If Auto Mode switched to Offline because the Online API failed, show a clear trilingual banner!
+        if result.get("fallback_triggered"):
+            fb_reason = result.get("fallback_reason") or "API unavailable"
+            st.warning(T["fallback_notice"].format(reason=fb_reason))
+
+        # CASE 0: ONLINE API ONLY MODE FAILED (No silent offline fallback)
+        if disease_key == "online_api_error":
+            err_reason = result.get("error_reason", "Unable to reach Online Cloud Vision API")
+            st.markdown("---")
+            st.markdown(f"""
+            <div style="background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border: 3px solid #e11d48; border-radius: 20px; padding: 26px; text-align: center; color: #881337; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(225, 29, 72, 0.12);">
+                <h1 style="font-size: 2.0rem; margin-bottom: 8px;">{T['online_err_title']}</h1>
+                <h3 style="margin-bottom: 10px; color: #be123c;">{T['online_err_sub']}</h3>
+                <p style="font-size: 1.0rem; color: #9f1239; margin: 0; font-weight: 600;">Reason: {err_reason}</p>
+            </div>
+            """, unsafe_allow_html=True)
+            sw_col1, sw_col2, sw_col3 = st.columns(3)
+            with sw_col1:
+                if st.button(T["switch_auto_btn"], key="btn_switch_auto_retry", use_container_width=True, type="primary"):
+                    st.session_state["pending_connectivity_mode"] = "auto"
+                    st.session_state["scan_result"] = None
+                    st.session_state["scan_id"] = None
+                    st.rerun()
+            with sw_col2:
+                if st.button(T["switch_offline_btn"], key="btn_switch_offline_retry", use_container_width=True):
+                    st.session_state["pending_connectivity_mode"] = "offline"
+                    st.session_state["scan_result"] = None
+                    st.session_state["scan_id"] = None
+                    st.rerun()
+            with sw_col3:
+                if st.button(f"{T['clear_btn']}", key="btn_reset_online_err", use_container_width=True):
+                    reset_scanner()
+            return
+
         # CASE 1: INVALID NON-PLANT SPECIMEN (Human / Room / Object)
         if disease_key == "invalid_specimen":
             st.markdown("---")
@@ -1435,7 +1662,7 @@ def main():
                     reset_scanner()
             render_beta_feedback_popup(
                 scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
-                api_key=fb_api_key, use_online_verifier=is_online,
+                api_key=fb_api_key, use_online_verifier=use_online_api,
                 on_model_updated=load_pytorch_model.clear,
             )
             return
@@ -1464,7 +1691,7 @@ def main():
                     reset_scanner()
             render_beta_feedback_popup(
                 scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
-                api_key=fb_api_key, use_online_verifier=is_online,
+                api_key=fb_api_key, use_online_verifier=use_online_api,
                 on_model_updated=load_pytorch_model.clear,
             )
             return
@@ -1499,7 +1726,7 @@ def main():
                     reset_scanner()
             render_beta_feedback_popup(
                 scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
-                api_key=fb_api_key, use_online_verifier=is_online,
+                api_key=fb_api_key, use_online_verifier=use_online_api,
                 on_model_updated=load_pytorch_model.clear,
             )
             return
@@ -1661,7 +1888,8 @@ def main():
             <p><b>{T['dosage_heading']}:</b> {disease_info.get('dosage', 'Refer to state agricultural university package of practices.')}</p>
         """, unsafe_allow_html=True)
 
-        if is_online and disease_info.get("brands"):
+        used_online_engine = result.get("used_mode") in ("online", "hybrid")
+        if used_online_engine and disease_info.get("brands"):
             brands_li = "".join(f"<li>📦 <b>{b}</b></li>" for b in disease_info["brands"])
             st.markdown(f"""
             <div style="margin-top:16px; padding:16px; background:#eff6ff; border-radius:12px; border:1px solid #bfdbfe;">
@@ -1669,10 +1897,10 @@ def main():
                 <ul style="font-size:1.05rem; color:#1e3a8a; margin-bottom:0;">{brands_li}</ul>
             </div>
             """, unsafe_allow_html=True)
-        elif not is_online:
-            st.markdown("""
+        elif not used_online_engine:
+            st.markdown(f"""
             <div style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:10px; border:1px dashed #94a3b8; color:#475569; font-size:0.95rem;">
-                📡 <i>Offline Mode Active: Generic active ingredient / fertilizer recommendation above is ICAR/CIBRC aligned and available at local Rythu Bharosa Kendra (RBK) or Krishi Kendra.</i>
+                📡 <i>{T['offline_footer_note']}</i>
             </div>
             """, unsafe_allow_html=True)
 
@@ -1695,7 +1923,7 @@ def main():
         st.markdown("<br>", unsafe_allow_html=True)
         render_beta_feedback_popup(
             scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
-            api_key=fb_api_key, use_online_verifier=is_online,
+            api_key=fb_api_key, use_online_verifier=use_online_api,
             on_model_updated=load_pytorch_model.clear,
         )
 

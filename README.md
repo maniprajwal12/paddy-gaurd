@@ -51,6 +51,10 @@ Trained with **EfficientNet-B0 (Dual-Head: calibrated single-label + multi-label
    - LAB-space CLAHE + adaptive gamma correction recovers dark/night/shade/harsh-glare captures before both botanical gating and neural classification.
 5. **🔄 Instant Clear & Reset:**
    - One-tap Clear button resets camera, photo, video, diagnosis, triage, and popup state without refreshing the page.
+6. **📡 Three Connectivity Modes (Auto / Online / Offline):**
+   - **Auto Mode (Recommended):** Tries Google Gemini Vision API first and automatically switches to Local Offline AI (`EfficientNet-B0 Dual-Head TTA`) if the API fails, with a clear fallback notice.
+   - **Online Mode (Cloud API Only):** Uses the Cloud Vision API exclusively without silent offline fallback; displays the exact error with 1-click **Switch to Auto** / **Switch to Offline** retry buttons.
+   - **Offline Mode (Local Edge AI Only):** Runs purely on the local model with zero API calls.
 
 ---
 
