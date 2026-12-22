@@ -977,13 +977,11 @@ def detect_disease(
                 "data": KNOWLEDGE_BASE["invalid_specimen"],
             })
 
-        # STAGE 2A: Healthy crop detection (neural Healthy class OR very clean foliage)
+        # STAGE 2A: Healthy crop detection (trust neural Healthy class — never override an infected detection!)
         top_class = tta_res["top_class"]
         top_conf = tta_res["top_confidence"]
-        if ("Healthy" in top_class and top_conf >= 42.0) or (
-            "Healthy" not in top_class and healthy_prob < 0.15 and abnormal_ratio < 0.032 and len(tta_res["multi_detections"]) == 0
-        ):
-            h_conf = round(max(healthy_prob * 100.0, 90.0 + min(8.0, (1.0 - abnormal_ratio) * 8.0)), 2)
+        if "Healthy" in top_class and top_conf >= 42.0:
+            h_conf = round(max(healthy_prob * 100.0, top_conf), 2)
             return _finalize_offline({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
@@ -1255,13 +1253,14 @@ def main():
                     st.session_state["gemini_api_key"] = user_key
 
         st.markdown("---")
-        st.markdown("### 🌾 54-Class Coverage (BETA)")
+        st.markdown("### 🌾 Model Coverage (BETA)")
         st.caption(
-            "• 27 Pathogen Infections (Fungal, Bacterial, Viral, Phytoplasma, Nematodes)\n"
-            "• 21 Nutrient Deficiencies & Soil Toxicities (NPK, S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si + Toxicities)\n"
-            "• 4 High-Frequency Confusion Classes (Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa)\n"
-            "• Healthy Foliage + Non-Plant Neural Guard\n"
-            "• Multi-Issue & Field Video Keyframe Scanning"
+            "• **Offline Local AI (16 verified real-field classes):** Healthy, Rice Blast, Brown Spot, Sheath Blight, "
+            "Narrow Brown Spot, Leaf Smut, BLB, Bacterial Leaf Streak, Bacterial Panicle Blight, Rice Tungro, "
+            "Potassium Deficiency, Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa + Non-Plant Guard\n"
+            "• **Online Gemini Vision & Beta Feedback (All 54 classes):** Rare viral/nematode diseases, "
+            "Nitrogen/Phosphorus/Micronutrient deficiencies & soil toxicities\n"
+            "• **Note:** Low-sample / non-leaf internet images were purged from Offline AI to prevent false detections."
         )
         st.markdown("---")
         render_feedback_sidebar_summary(on_model_updated=load_pytorch_model.clear)

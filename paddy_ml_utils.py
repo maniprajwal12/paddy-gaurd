@@ -220,16 +220,21 @@ def predict_with_tta_and_patches(
     cx0, cy0 = (w - cw) // 2, (h - ch) // 2
     center_crop = enhanced_rgb.crop((cx0, cy0, cx0 + cw, cy0 + ch))
 
+    # Second tighter zoom (focuses closely on lesion texture without black rotation corners)
+    zw, zh = int(w * 0.68), int(h * 0.68)
+    zx0, zy0 = (w - zw) // 2, (h - zh) // 2
+    tight_crop = enhanced_rgb.crop((zx0, zy0, zx0 + zw, zy0 + zh))
+
     tta_views = [
         raw_rgb,
         ImageOps.mirror(raw_rgb),
         enhanced_rgb,
         center_crop,
-        enhanced_rgb.rotate(12, resample=Image.Resampling.BILINEAR, expand=False),
+        ImageOps.mirror(tight_crop),
     ]
 
-    # View weights (favor enhanced + original + mirror + crop)
-    weights = np.array([0.24, 0.20, 0.26, 0.18, 0.12], dtype=np.float32)
+    # View weights (favor enhanced + original + mirror + crops)
+    weights = np.array([0.24, 0.20, 0.24, 0.18, 0.14], dtype=np.float32)
 
     batch = torch.stack([transform(v) for v in tta_views])
     with torch.no_grad():
@@ -261,7 +266,7 @@ def predict_with_tta_and_patches(
         for rname, box in coords:
             crop = enhanced_rgb.crop(box)
             pr, _ = compute_plant_ratio(crop)
-            if pr >= 0.18:  # Only analyze regions containing plant foliage
+            if pr >= 0.30:  # Only analyze regions with substantial plant foliage
                 patch_imgs.append(transform(crop))
                 valid_regions.append(rname)
 
@@ -281,13 +286,13 @@ def predict_with_tta_and_patches(
                 top_i = int(np.argmax(pc))
                 top_cls_name = classes[top_i]
                 top_p = float(pc[top_i])
-                if top_p >= 0.52 and "Non_Plant" not in top_cls_name and "Healthy" not in top_cls_name:
+                if top_p >= 0.65 and "Non_Plant" not in top_cls_name and "Healthy" not in top_cls_name:
                     prev = patch_hits.get(top_cls_name, {"prob": 0.0, "regions": []})
                     prev["prob"] = max(prev["prob"], top_p)
                     prev["regions"].append(rname)
                     patch_hits[top_cls_name] = prev
-                # Gently boost multi-label score with max patch signal if strong
-                avg_multi = np.maximum(avg_multi, pm * 0.85)
+                # Gently boost multi-label score only with strong patch evidence
+                avg_multi = np.maximum(avg_multi, pm * 0.78)
 
     # Sort single-label candidates
     order = np.argsort(avg_cls)[::-1]

@@ -163,25 +163,33 @@ def save_verified_image_and_train(
     img_hash = hashlib.md5(image_bytes).hexdigest()[:12]
     for dk in true_keys:
         folder, idx = _resolve_folder_for_key(dk, kb, classes)
-        if idx is None:
-            continue
-        if idx not in target_indices:
+        save_folder = folder or (kb.get(dk, {}) or {}).get("folder")
+        if save_folder:
+            cls_dir = os.path.join(fdir, "verified_corrections", save_folder)
+            try:
+                os.makedirs(cls_dir, exist_ok=True)
+                im_save = pil_img.copy()
+                if max(im_save.size) > 640:
+                    im_save.thumbnail((640, 640), Image.Resampling.LANCZOS)
+                out_fp = os.path.join(cls_dir, f"usercorr_{img_hash}.jpg")
+                if not os.path.exists(out_fp):
+                    im_save.save(out_fp, "JPEG", quality=92)
+                saved_paths.append(out_fp)
+            except Exception:
+                pass
+        if idx is not None and idx not in target_indices:
             target_indices.append(idx)
-        cls_dir = os.path.join(fdir, "verified_corrections", folder)
-        try:
-            os.makedirs(cls_dir, exist_ok=True)
-            im_save = pil_img.copy()
-            if max(im_save.size) > 640:
-                im_save.thumbnail((640, 640), Image.Resampling.LANCZOS)
-            out_fp = os.path.join(cls_dir, f"usercorr_{img_hash}.jpg")
-            if not os.path.exists(out_fp):
-                im_save.save(out_fp, "JPEG", quality=92)
-            saved_paths.append(out_fp)
-        except Exception:
-            pass
 
     if not target_indices:
-        return {"trained": False, "reason": "No matching model class indices found for the entered label."}
+        return {
+            "trained": False,
+            "saved_for_future_retrain": bool(saved_paths),
+            "saved_paths": saved_paths,
+            "reason": (
+                "Verified image saved for future full model retraining! "
+                "This rare disorder is currently handled by Online Gemini Mode until enough real field photos are collected for Offline Mode."
+            ),
+        }
 
     # Perform fast safe continual head adaptation with L2 anchor regularization
     try:
