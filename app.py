@@ -27,6 +27,7 @@ from beta_feedback import (
     render_beta_feedback_popup,
     render_feedback_sidebar_summary,
 )
+from continual_learning import apply_continual_adapter
 
 # Graceful import of Text-to-Speech
 try:
@@ -459,11 +460,13 @@ def load_pytorch_model():
             model.load_state_dict(torch.load(weights_file, map_location=torch.device("cpu")))
 
         model.eval()
+        adapter_info = apply_continual_adapter(model, len(classes), base_dir=base_dir)
         meta = {
             "architecture": arch,
             "dual_head": is_dual,
             "img_size": img_size,
             "temperature": temperature,
+            "adapter_info": adapter_info,
         }
         return model, classes, meta
     except Exception:
@@ -815,6 +818,9 @@ def detect_disease(image: Image.Image, custom_api_key: str = None, force_offline
         img_size = int(meta.get("img_size", 224))
         temp = float(meta.get("temperature", 1.0))
         arch_label = meta.get("architecture", "efficientnet_b0").replace("_", "-").title()
+        adap = meta.get("adapter_info") or {}
+        if adap.get("active"):
+            arch_label = f"{arch_label} +Adapted({adap.get('samples_trained', 0)})"
 
         tta_res = predict_with_tta_and_patches(
             model=model,
@@ -1115,7 +1121,7 @@ def main():
             "• Multi-Issue & Field Video Keyframe Scanning"
         )
         st.markdown("---")
-        render_feedback_sidebar_summary()
+        render_feedback_sidebar_summary(on_model_updated=load_pytorch_model.clear)
 
     T = UI_STRINGS[cur_lang]
 
@@ -1402,6 +1408,7 @@ def main():
         result = st.session_state["scan_result"]
         scan_id = st.session_state.get("scan_id") or "scan_default"
         img_bytes_fb = st.session_state.get("last_image_bytes")
+        fb_api_key = st.session_state.get("gemini_api_key", GEMINI_API_KEY)
         disease_info = result["data"]
         disease_key = result["disease_key"]
         lighting_badge = _lighting_badge_text(result.get("lighting_condition", "daylight"))
@@ -1426,7 +1433,11 @@ def main():
             with col_act2:
                 if st.button(f"{T['clear_btn']}", key="btn_reset_invalid", use_container_width=True, type="primary"):
                     reset_scanner()
-            render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
+            render_beta_feedback_popup(
+                scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
+                api_key=fb_api_key, use_online_verifier=is_online,
+                on_model_updated=load_pytorch_model.clear,
+            )
             return
 
         # CASE 2: HEALTHY PADDY CROP
@@ -1451,7 +1462,11 @@ def main():
             with col_act2:
                 if st.button(f"{T['reset_btn']}", key="btn_reset_healthy", use_container_width=True, type="primary"):
                     reset_scanner()
-            render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
+            render_beta_feedback_popup(
+                scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
+                api_key=fb_api_key, use_online_verifier=is_online,
+                on_model_updated=load_pytorch_model.clear,
+            )
             return
 
         # CASE 3: UNCERTAIN / LOW CONFIDENCE SCAN
@@ -1482,7 +1497,11 @@ def main():
             with col_act2:
                 if st.button(f"{T['reset_btn']}", key="btn_reset_uncertain", use_container_width=True, type="primary"):
                     reset_scanner()
-            render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
+            render_beta_feedback_popup(
+                scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
+                api_key=fb_api_key, use_online_verifier=is_online,
+                on_model_updated=load_pytorch_model.clear,
+            )
             return
 
         # Diagnostic Summary Badge
@@ -1674,7 +1693,11 @@ def main():
 
         # Trilingual Beta Testing Feedback Popup (auto-pops once per scan + reopen button!)
         st.markdown("<br>", unsafe_allow_html=True)
-        render_beta_feedback_popup(scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb)
+        render_beta_feedback_popup(
+            scan_id, result, KNOWLEDGE_BASE, cur_lang, img_bytes_fb,
+            api_key=fb_api_key, use_online_verifier=is_online,
+            on_model_updated=load_pytorch_model.clear,
+        )
 
 if __name__ == "__main__":
     main()

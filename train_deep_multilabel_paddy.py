@@ -208,6 +208,36 @@ def load_and_split_dataset(data_dir: str):
             except Exception:
                 continue
 
+    # Also automatically merge verified user Beta corrections into future full deep retrains!
+    corr_root = os.path.join(REPO_DIR, "feedback_data", "verified_corrections")
+    corr_added = 0
+    if os.path.isdir(corr_root):
+        for c in classes:
+            cp = os.path.join(corr_root, c)
+            if not os.path.isdir(cp):
+                continue
+            for fn in sorted(os.listdir(cp)):
+                if not fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                    continue
+                fp = os.path.join(cp, fn)
+                try:
+                    raw = open(fp, "rb").read()
+                    m = hashlib.md5(raw).hexdigest()
+                    if m in seen_md5:
+                        continue
+                    im = Image.open(io.BytesIO(raw)).convert("RGB")
+                    ph = hashlib.md5(im.resize((16, 16)).convert("L").tobytes()).hexdigest()
+                    if ph in seen_ph:
+                        continue
+                    seen_md5.add(m)
+                    seen_ph.add(ph)
+                    by_class[c].append({"path": fp, "label": class_to_idx[c], "class_name": c})
+                    corr_added += 1
+                except Exception:
+                    continue
+    if corr_added > 0:
+        print(f"  Merged +{corr_added} user-verified Beta correction image(s) from feedback_data/verified_corrections!", flush=True)
+
     rng = random.Random(SEED)
     train_items, val_items = [], []
     split_stats = {}

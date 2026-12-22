@@ -37,10 +37,11 @@ Trained with **EfficientNet-B0 (Dual-Head: calibrated single-label + multi-label
 
 ## 🚀 New Beta Features
 
-1. **🧪 Trilingual Beta Testing Feedback Popup (`beta_feedback.py`):**
+1. **🧪 Trilingual Beta Feedback Popup + Autocorrect + Safe Continual Learning (`beta_feedback.py`, `label_validator.py`, `continual_learning.py`):**
    - Pops up automatically in **Telugu (`తెలుగు`), Kannada (`ಕನ್ನಡ`), or English** after every scan.
-   - Explains the app is in **Beta testing stage** and asks whether the displayed result is **correct**, **100% wrong** (with multi-label true condition picker, growth stage, lighting/time, region, and notes), or **skip/not sure**.
-   - Logs reviews privately to `feedback_data/` (gitignored) and provides an **Export Beta Feedback (`.jsonl`)** download button in the sidebar.
+   - When a user selects **❌ No, 100% Sure It's Wrong**, a **text input bar** pops up asking for the true infection/deficiency name (supports typos, English, Telugu, Kannada, scientific names, aliases, and comma-separated multiple issues such as `"rice blst, n and k deficiency"`).
+   - **Auto-Correct & Strict Validation:** Typo inputs are auto-corrected and shown for confirmation; **unknown, fake, or wrong-crop names** (e.g., `"pizza"`, `"xyz123"`, `"tomato blight"`) are **strictly rejected** — never saved and never used to train the model.
+   - **Safe Non-Destructive Training:** Verified corrections save to `feedback_data/verified_corrections/` (auto-merged by `train_deep_multilabel_paddy.py`) and immediately update a lightweight continual head adapter (`feedback_data/continual_adapter.pth`) using a replay buffer + L2 anchor regularization toward the frozen base checkpoint (with a 1-click **Rollback to Base Verified Model** button in the sidebar).
 2. **🔎 Multi-Issue Scanning (Co-occurring Infections & Deficiencies):**
    - Dual-head **EfficientNet-B0** trained with **Manifold Mixup** + **dual-disorder pixel composites**.
    - Runtime **5-View Test-Time Augmentation (TTA)** + **4-quadrant multi-region patch scan** detects co-occurring conditions on a single scan.
