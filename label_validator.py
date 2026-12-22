@@ -550,11 +550,11 @@ def _gemini_verify_alias(raw_term: str, kb: dict, api_key: str) -> dict | None:
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"response_mime_type": "application/json", "temperature": 0.0},
         }).encode("utf-8")
-        for model_id in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite"):
+        for model_id in ("gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=5) as resp:
+                with urllib.request.urlopen(req, timeout=12) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     txt = data["candidates"][0]["content"]["parts"][0]["text"].strip()
                     txt = txt.replace("```json", "").replace("```", "").strip()

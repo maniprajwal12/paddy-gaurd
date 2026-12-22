@@ -637,12 +637,12 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
         }
         body = json.dumps(payload).encode("utf-8")
 
-        # Resilient model fallback chain so Online API works reliably across API generations
+        # Resilient model fallback chain using live Gemini Flash models (verified Dec 2026)
         candidate_models = [
-            "gemini-2.5-flash",
-            "gemini-2.0-flash",
-            "gemini-2.0-flash-lite",
-            "gemini-1.5-flash",
+            "gemini-3.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-flash-lite-latest",
+            "gemini-3.8-flash",
         ]
         raw_text = None
         used_model = None
@@ -651,7 +651,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={key}"
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=11) as resp:
+                with urllib.request.urlopen(req, timeout=20) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
                     used_model = model_id
@@ -663,8 +663,8 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
                 if he.code == 429:
                     last_error = "API quota / rate limit exceeded (HTTP 429)"
                     continue
-                if he.code in (400, 404):
-                    last_error = f"API model/request error (HTTP {he.code})"
+                if he.code in (400, 404, 500, 502, 503, 504):
+                    last_error = f"API model temporarily unavailable (HTTP {he.code})"
                     continue
                 last_error = f"Online API HTTP error ({he.code})"
                 break
@@ -700,6 +700,15 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
 
         source_label = f"Google Gemini Cloud Vision ({used_model})"
 
+        def _norm_conf(val, default=85.0) -> float:
+            try:
+                c = float(val)
+            except (TypeError, ValueError):
+                return float(default)
+            if 0.0 < c <= 1.0:
+                c *= 100.0
+            return round(max(0.0, min(100.0, c)), 2)
+
         if not is_paddy or health_status == "invalid_specimen" or disease_key == "invalid_specimen":
             return {
                 "source": source_label,
@@ -711,7 +720,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
                 "disease_key": "invalid_specimen",
                 "predicted_raw_class": "Non_Plant_Object_Detected",
                 "base_severity": "Invalid",
-                "confidence": round(float(gemini_res.get("confidence", 95.0)), 2),
+                "confidence": _norm_conf(gemini_res.get("confidence", 95.0), 95.0),
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE.get("invalid_specimen", {}),
@@ -728,7 +737,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
                 "disease_key": "healthy",
                 "predicted_raw_class": "Healthy_Paddy_Crop_Clean_Foliage",
                 "base_severity": "Healthy",
-                "confidence": round(float(gemini_res.get("confidence", 92.0)), 2),
+                "confidence": _norm_conf(gemini_res.get("confidence", 92.0), 92.0),
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE.get("healthy", {}),
@@ -744,7 +753,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
             multi_dets.append({
                 "disease_key": dk_i,
                 "class_name": kb_i.get("folder", dk_i),
-                "confidence": round(float(d.get("confidence", gemini_res.get("confidence", 80.0))), 2),
+                "confidence": _norm_conf(d.get("confidence", gemini_res.get("confidence", 80.0)), 80.0),
                 "severity": d.get("severity", _compute_base_severity(dk_i)),
                 "regions": d.get("regions", ["full_leaf"]) if isinstance(d.get("regions"), list) else ["full_leaf"],
                 "data": kb_i if kb_i else {
@@ -769,7 +778,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
             multi_dets = [{
                 "disease_key": disease_key,
                 "class_name": kb_entry.get("folder", disease_key),
-                "confidence": round(float(gemini_res.get("confidence", 85.0)), 2),
+                "confidence": _norm_conf(gemini_res.get("confidence", 85.0), 85.0),
                 "severity": gemini_res.get("severity", _compute_base_severity(disease_key)),
                 "regions": ["full_leaf"],
                 "data": kb_entry,
@@ -785,7 +794,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
             "disease_key": disease_key,
             "predicted_raw_class": gemini_res.get("disease_name_en", disease_key),
             "base_severity": gemini_res.get("severity", _compute_base_severity(disease_key)),
-            "confidence": round(float(gemini_res.get("confidence", 85.0)), 2),
+            "confidence": _norm_conf(gemini_res.get("confidence", 85.0), 85.0),
             "agronomic_advice": gemini_res.get("agronomic_advice", kb_entry.get("agronomic_advice", "")),
             "multi_detections": multi_dets,
             "top_candidates": [
