@@ -574,24 +574,131 @@ def _compute_base_severity(detected_key: str) -> str:
     return "Medium"
 
 
+def _clean_api_key(raw_key: str) -> str:
+    """Strips whitespace, newlines, quotes, or accidental GEMINI_API_KEY= prefix from pasted keys."""
+    k = (raw_key or "").strip()
+    if "GEMINI_API_KEY=" in k:
+        k = k.split("GEMINI_API_KEY=", 1)[1].strip()
+    k = k.strip('"').strip("'").replace("\r", "").replace("\n", "").strip()
+    return k
+
+
+def _extract_google_error(http_err) -> str:
+    """Extracts sanitized Google API error message without ever leaking the API key."""
+    try:
+        raw = http_err.read().decode("utf-8", errors="ignore")
+        parsed = json.loads(raw)
+        msg = str(parsed.get("error", {}).get("message", "")).strip()
+        if msg:
+            return msg[:220]
+    except Exception:
+        pass
+    return f"HTTP {getattr(http_err, 'code', 'error')}"
+
+
+def _discover_live_flash_models(key: str) -> list:
+    """Fallback discovery via ListModels if hardcoded model IDs return 404 for a specific key."""
+    try:
+        import urllib.request
+        import urllib.parse
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(key, safe='')}"
+        with urllib.request.urlopen(url, timeout=8) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        found = []
+        for m in data.get("models", []):
+            name = str(m.get("name", "")).replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            low = name.lower()
+            if "generateContent" in methods and "flash" in low and not any(x in low for x in ("tts", "image", "omni", "audio")):
+                found.append(name)
+        # Prefer flash-lite / newer versions first
+        found.sort(key=lambda n: ("lite" not in n, "latest" not in n, n))
+        return found[:4]
+    except Exception:
+        return []
+
+
+def test_gemini_api_key(api_key: str) -> tuple[bool, str]:
+    """Quick 1-click diagnostic test for the sidebar 'Test Gemini API Key' button."""
+    key = _clean_api_key(api_key)
+    if not key:
+        return False, "No Gemini API key entered. Paste your key from Google AI Studio or set GEMINI_API_KEY in Streamlit Secrets."
+    import urllib.request
+    import urllib.error
+    import urllib.parse
+    import socket
+
+    models_to_try = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.5-flash"]
+    body = json.dumps({"contents": [{"parts": [{"text": "Reply OK"}]}]}).encode("utf-8")
+    last_err = "Could not reach Gemini API"
+    saw_404 = False
+    for model_id in models_to_try:
+        t0 = time.time()
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={urllib.parse.quote(key, safe='')}"
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                if resp.status == 200:
+                    return True, f"Connected! Working model: `{model_id}` ({time.time() - t0:.1f}s)"
+        except urllib.error.HTTPError as he:
+            msg = _extract_google_error(he)
+            if he.code in (401, 403):
+                return False, f"Key rejected (HTTP {he.code}): {msg}"
+            if he.code == 400 and "api key" in msg.lower():
+                return False, f"Invalid API key (HTTP 400): {msg}"
+            if he.code == 404:
+                saw_404 = True
+            last_err = f"HTTP {he.code}: {msg}"
+            continue
+        except (TimeoutError, socket.timeout):
+            last_err = f"Timeout on {model_id}"
+            continue
+        except urllib.error.URLError as ue:
+            reason_s = str(getattr(ue, "reason", ue))
+            if "timed out" in reason_s.lower():
+                last_err = f"Timeout on {model_id}"
+                continue
+            return False, f"Network unreachable: {reason_s[:140]}"
+        except Exception as ex:
+            last_err = f"{type(ex).__name__}: {str(ex)[:120]}"
+            continue
+
+    if saw_404:
+        discovered = _discover_live_flash_models(key)
+        for model_id in discovered:
+            t0 = time.time()
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={urllib.parse.quote(key, safe='')}"
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    if resp.status == 200:
+                        return True, f"Connected! Working model: `{model_id}` ({time.time() - t0:.1f}s)"
+            except Exception:
+                continue
+    return False, last_err
+
+
 def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None):
     """
-    Calls Google Gemini Multimodal Vision API with model fallback.
+    Calls Google Gemini API with fast-first model fallback, ListModels recovery,
+    sanitized Google error reporting, and retry on timeouts/503s.
     Returns (result_dict, error_reason_str). On success, error_reason_str is "".
     """
-    key = (api_key or GEMINI_API_KEY or "").strip()
+    key = _clean_api_key(api_key if api_key else GEMINI_API_KEY)
     if not key:
         return None, "No Gemini API key configured"
 
     try:
         import urllib.request
         import urllib.error
+        import urllib.parse
+        import socket
 
-        # Auto-enhance dark / night-flash / harsh-glare captures before sending to Cloud AI
+        # Auto-enhance dark / night-flash / harsh-glare captures before sending to Gemini API
         enhanced_img, lighting = enhance_low_light(image.copy())
-        enhanced_img.thumbnail((768, 768))
+        enhanced_img.thumbnail((640, 640))
         buf = io.BytesIO()
-        enhanced_img.save(buf, format="JPEG", quality=88)
+        enhanced_img.save(buf, format="JPEG", quality=85)
         img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
         valid_keys = ", ".join(k for k in KNOWLEDGE_BASE.keys() if k not in ("uncertain",))
@@ -635,49 +742,82 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
         }
         body = json.dumps(payload).encode("utf-8")
 
-        # Resilient model fallback chain using live Gemini Flash models (verified Dec 2026)
+        # Fast & reliable Gemini Flash models FIRST (prevents hanging on slow preview/heavy models)
         candidate_models = [
-            "gemini-3.5-flash",
-            "gemini-3.5-flash-lite",
             "gemini-flash-lite-latest",
-            "gemini-3.8-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash",
+            "gemini-3.1-flash-lite",
         ]
+        encoded_key = urllib.parse.quote(key, safe="")
         raw_text = None
         used_model = None
-        last_error = "Online API did not return a response"
-        for model_id in candidate_models:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={key}"
-                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    used_model = model_id
-                    break
-            except urllib.error.HTTPError as he:
-                if he.code in (401, 403):
-                    last_error = f"API key rejected or unauthorized (HTTP {he.code})"
-                    break
-                if he.code == 429:
-                    last_error = "API quota / rate limit exceeded (HTTP 429)"
+        last_error = "Gemini API did not return a response"
+        saw_404 = False
+        tried = set()
+
+        def _try_models(model_list):
+            nonlocal raw_text, used_model, last_error, saw_404
+            for model_id in model_list:
+                if model_id in tried:
                     continue
-                if he.code in (400, 404, 500, 502, 503, 504):
-                    last_error = f"API model temporarily unavailable (HTTP {he.code})"
+                tried.add(model_id)
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={encoded_key}"
+                    req = urllib.request.Request(
+                        url,
+                        data=body,
+                        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                    )
+                    with urllib.request.urlopen(req, timeout=14) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                        raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                        used_model = model_id
+                        return True
+                except urllib.error.HTTPError as he:
+                    msg = _extract_google_error(he)
+                    if he.code in (401, 403):
+                        last_error = f"API key rejected (HTTP {he.code}): {msg}"
+                        return False  # Fatal auth error — stop retrying
+                    if he.code == 400 and "api key" in msg.lower():
+                        last_error = f"Invalid Gemini API key (HTTP 400): {msg}"
+                        return False  # Fatal invalid key — stop retrying
+                    if he.code == 429:
+                        last_error = f"API quota / rate limit exceeded (HTTP 429): {msg}"
+                        continue
+                    if he.code == 404:
+                        saw_404 = True
+                        last_error = f"Model not found (HTTP 404): {msg}"
+                        continue
+                    if he.code in (400, 500, 502, 503, 504):
+                        last_error = f"Temporary API error (HTTP {he.code}): {msg}"
+                        continue
+                    last_error = f"Gemini API HTTP {he.code}: {msg}"
                     continue
-                last_error = f"Online API HTTP error ({he.code})"
-                break
-            except urllib.error.URLError:
-                last_error = "Network unreachable or connection failed"
-                break
-            except TimeoutError:
-                last_error = "API request timed out"
-                break
-            except (KeyError, IndexError, ValueError, TypeError):
-                last_error = "Invalid JSON response from Gemini API"
-                continue
-            except Exception:
-                last_error = "Online API connection error"
-                break
+                except (TimeoutError, socket.timeout):
+                    last_error = f"Request timed out on {model_id}"
+                    continue  # CRITICAL: keep trying next fast fallback model!
+                except urllib.error.URLError as ue:
+                    reason_s = str(getattr(ue, "reason", ue))
+                    if "timed out" in reason_s.lower():
+                        last_error = f"Request timed out on {model_id}"
+                        continue  # CRITICAL: keep trying next fast fallback model!
+                    last_error = f"Network unreachable: {reason_s[:140]}"
+                    return False
+                except (KeyError, IndexError, ValueError, TypeError):
+                    last_error = f"Invalid JSON response from {model_id}"
+                    continue
+                except Exception as ex:
+                    last_error = f"Gemini API error ({type(ex).__name__})"
+                    continue
+            return None
+
+        outcome = _try_models(candidate_models)
+        # If hardcoded model IDs returned 404 for this specific key, auto-discover live Flash models!
+        if raw_text is None and outcome is not False and saw_404:
+            discovered = _discover_live_flash_models(key)
+            if discovered:
+                _try_models(discovered)
 
         if not raw_text:
             return None, last_error
@@ -689,6 +829,10 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
         if raw_text.endswith("```"):
             raw_text = raw_text[:-3]
         gemini_res = json.loads(raw_text.strip())
+        if isinstance(gemini_res, list) and gemini_res and isinstance(gemini_res[0], dict):
+            gemini_res = gemini_res[0]
+        if not isinstance(gemini_res, dict):
+            return None, "Gemini API returned unexpected JSON structure"
 
         is_paddy = gemini_res.get("is_paddy_crop", True)
         health_status = gemini_res.get("health_status", "infected")
@@ -1240,18 +1384,27 @@ def main():
             st.warning(T["mode_offline_status"])
 
         if use_online_api:
-            with st.expander("🔑 Gemini API Key Configuration"):
-                user_key = st.text_input(
+            with st.expander("🔑 Gemini API Key Configuration", expanded=(conn_mode == "online")):
+                user_key_raw = st.text_input(
                     "Google Gemini API Key",
                     value=st.session_state.get("gemini_api_key", GEMINI_API_KEY),
                     type="password",
-                    help="Active Google AI Studio Gemini API Key"
+                    key="gemini_api_key_input",
+                    help="Paste your Google AI Studio Gemini API key (or set GEMINI_API_KEY in Streamlit Secrets).",
                 )
-                if user_key:
-                    st.session_state["gemini_api_key"] = user_key
-                    st.caption("✅ Gemini API key configured (models: `gemini-3.5-flash` / `gemini-3.5-flash-lite`).")
+                cleaned_key = _clean_api_key(user_key_raw)
+                st.session_state["gemini_api_key"] = cleaned_key
+                if cleaned_key:
+                    st.caption("✅ Gemini API key loaded (tries `gemini-flash-lite-latest` → `gemini-3.5-flash-lite` → `gemini-3.5-flash`).")
                 else:
                     st.caption("⚠️ Enter your Google AI Studio Gemini API key above (or add `GEMINI_API_KEY` in Streamlit Secrets).")
+                if st.button("🔌 Test Gemini API Key", key="btn_test_gemini_key", use_container_width=True):
+                    with st.spinner("Testing Gemini API connection..."):
+                        ok_k, msg_k = test_gemini_api_key(cleaned_key)
+                    if ok_k:
+                        st.success(msg_k)
+                    else:
+                        st.error(msg_k)
 
         st.markdown("---")
         st.markdown("### 🌾 Model Coverage (BETA)")
@@ -1403,11 +1556,12 @@ def main():
                 reset_scanner()
             st.caption("Tap above to clear this photo and scan a new leaf without refreshing.")
 
-        # Re-run automatically if image bytes changed, mode changed, or scan_result is empty
-        target_scan_id = f"img_{img_hash}_{conn_mode}"
+        # Re-run automatically if image bytes, mode, OR API key changed, or scan_result is empty
+        effective_key = _clean_api_key(st.session_state.get("gemini_api_key", GEMINI_API_KEY))
+        key_sig = hashlib.md5(effective_key.encode("utf-8")).hexdigest()[:6] if (use_online_api and effective_key) else "nokey"
+        target_scan_id = f"img_{img_hash}_{conn_mode}_{key_sig}"
         if st.session_state["scan_result"] is None or st.session_state["scan_id"] != target_scan_id:
             with st.spinner("Analyzing multi-stage foliar pathology & nutrient disorders..."):
-                effective_key = st.session_state.get("gemini_api_key", GEMINI_API_KEY)
                 st.session_state["scan_result"] = detect_disease(pil_img, custom_api_key=effective_key, mode=conn_mode)
                 st.session_state["scan_id"] = target_scan_id
                 st.session_state["last_image_bytes"] = img_bytes
@@ -1422,7 +1576,9 @@ def main():
         if st.button(f"{T['clear_btn']}", key="btn_clear_video_top", use_container_width=True, type="secondary"):
             reset_scanner()
 
-        target_vid_id = f"vid_{vid_hash}_{conn_mode}"
+        effective_key_v = _clean_api_key(st.session_state.get("gemini_api_key", GEMINI_API_KEY))
+        key_sig_v = hashlib.md5(effective_key_v.encode("utf-8")).hexdigest()[:6] if (use_online_api and effective_key_v) else "nokey"
+        target_vid_id = f"vid_{vid_hash}_{conn_mode}_{key_sig_v}"
         if st.session_state["scan_result"] is None or st.session_state["scan_id"] != target_vid_id:
             ext = os.path.splitext(video_file.name)[1] or ".mp4"
             with st.spinner("Extracting sharp multi-angle keyframes & scanning all crops..."):
