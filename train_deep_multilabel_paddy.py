@@ -8,7 +8,7 @@ Major improvements fixing every root cause found in the Dec 2026 forensic audit:
      BEFORE stratified Train/Val splitting to eliminate augmented-copy leakage.
   3. Enforces MIN_CLASS_SAMPLES=30 so the Offline softmax only learns real, verified classes
      with genuine photo diversity (all 54 disorders remain in knowledge_base.json,
-     label_validator.py, and Online Gemini Cloud Vision Mode!).
+     label_validator.py, and Online Google Gemini API Mode!).
   4. Keeps up to MAX_TRAIN_PER_CLASS=650 unique images per class (uses 2x more real data).
   5. TRUE End-to-End Fine-Tuning:
        - Phase 1 (20 epochs cached dual-view features): aligns neck + dual heads first.

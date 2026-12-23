@@ -8,7 +8,7 @@
 [![Deploy with Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=maniprajwal12/paddy-gaurd&branch=main&mainModule=app.py)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**PaddyGuard AI (BETA)** is an offline-capable, multi-issue diagnostic advisory system for Indian paddy farmers combining a **clean, real-field 16-class local EfficientNet-B0 Dual-Head model** (zero paper charts, books, or augmented duplicate leakage) with **54-class Online Gemini Cloud Vision** (`gemini-3.5-flash` / `gemini-3.5-flash-lite`), **Auto / Online / Offline connectivity modes**, **field video keyframe scanning**, **day & night/low-light auto-enhancement**, **trilingual voice advisory (Telugu, Kannada, English)**, and a **Beta Testing Feedback Popup** with autocorrect and safe continual learning.
+**PaddyGuard AI (BETA)** is an offline-capable, multi-issue diagnostic advisory system for Indian paddy farmers combining a **clean, real-field 16-class local EfficientNet-B0 Dual-Head model** (zero paper charts, books, or augmented duplicate leakage) with the **54-class Google Gemini API** (`gemini-3.5-flash` / `gemini-3.5-flash-lite`), **Auto / Online / Offline connectivity modes**, **field video keyframe scanning**, **day & night/low-light auto-enhancement**, **trilingual voice advisory (Telugu, Kannada, English)**, and a **Beta Testing Feedback Popup** with autocorrect and safe continual learning.
 
 ---
 
@@ -60,8 +60,8 @@ Following a forensic dataset audit that purged paper figures/charts, non-plant w
 5. **🔄 Instant Clear & Reset:**
    - One-tap Clear button resets camera, photo, video, diagnosis, triage, and popup state without refreshing the page.
 6. **📡 Three Connectivity Modes (Auto / Online / Offline):**
-   - **Auto Mode (Recommended):** Tries Google Gemini Vision API first and automatically switches to Local Offline AI (`EfficientNet-B0 Dual-Head TTA`) if the API fails, with a clear fallback notice.
-   - **Online Mode (Cloud API Only):** Uses the Cloud Vision API exclusively without silent offline fallback; displays the exact error with 1-click **Switch to Auto** / **Switch to Offline** retry buttons.
+   - **Auto Mode (Recommended):** Tries the Google Gemini API first and automatically switches to Local Offline AI (`EfficientNet-B0 Dual-Head TTA`) if the API fails, with a clear fallback notice.
+   - **Online Mode (Gemini API Only):** Uses the Google Gemini API exclusively without silent offline fallback; displays the exact error with 1-click **Switch to Auto** / **Switch to Offline** retry buttons.
    - **Offline Mode (Local Edge AI Only):** Runs purely on the local model with zero API calls.
 
 ---

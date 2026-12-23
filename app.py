@@ -268,15 +268,15 @@ UI_STRINGS = {
         "med_severity": "🟠 MEDIUM SEVERITY (Spreading - Requires immediate intervention)",
         "sev_severity": "🔴 SEVERE (Critical Stage - Immediate chemical spray needed)",
         "mode_selector": "📡 Connectivity Mode",
-        "mode_auto": "🔄 Auto Mode (Online API + Offline Fallback)",
-        "mode_online": "🌐 Online Mode (Cloud API Only)",
+        "mode_auto": "🔄 Auto Mode (Gemini API + Offline Fallback)",
+        "mode_online": "🌐 Online Mode (Gemini API Only)",
         "mode_offline": "📡 Offline Mode (Local Edge AI Only)",
-        "mode_auto_status": "🔄 Auto Mode Active: Tries Gemini Vision API first; automatically switches to Local Offline AI if the API fails.",
-        "mode_online_status": "🟢 Online Mode Active: Uses Google Gemini Cloud Vision API only (no silent offline fallback).",
+        "mode_auto_status": "🔄 Auto Mode Active: Tries Google Gemini API first; automatically switches to Local Offline AI if the API fails.",
+        "mode_online_status": "🟢 Online Mode Active: Uses Google Gemini API only (no silent offline fallback).",
         "mode_offline_status": "📡 Offline Mode Active: Runs Local EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan (no API calls).",
-        "fallback_notice": "🔄 Online API unavailable ({reason}) — automatically switched to Local Offline AI.",
-        "online_err_title": "🌐 Online API Unavailable",
-        "online_err_sub": "Online Mode uses the Cloud Vision API only and did not switch to Offline AI.",
+        "fallback_notice": "🔄 Gemini API unavailable ({reason}) — automatically switched to Local Offline AI.",
+        "online_err_title": "🌐 Gemini API Unavailable",
+        "online_err_sub": "Online Mode uses the Google Gemini API only and did not switch to Offline AI.",
         "switch_auto_btn": "🔄 Switch to Auto Mode & Retry",
         "switch_offline_btn": "📡 Switch to Offline Mode & Retry",
         "offline_footer_note": "Offline Mode Active: Generic active ingredient / fertilizer recommendation above is ICAR/CIBRC aligned and available at local Rythu Bharosa Kendra (RBK) or Krishi Kendra.",
@@ -326,15 +326,15 @@ UI_STRINGS = {
         "med_severity": "🟠 మధ్యమ తీవ్రత (వ్యాపిస్తోంది - వెంటనే పిచికారీ అవసరం)",
         "sev_severity": "🔴 తీవ్రమైన దశ (వెంటనే సిఫార్సు చేసిన మందు వాడాలి)",
         "mode_selector": "📡 ఇంటర్నెట్ మోడ్",
-        "mode_auto": "🔄 ఆటో మోడ్ (ఆన్‌లైన్ API + ఆఫ్‌లైన్ బ్యాకప్)",
-        "mode_online": "🌐 ఆన్‌లైన్ మోడ్ (క్లౌడ్ API మాత్రమే)",
+        "mode_auto": "🔄 ఆటో మోడ్ (Gemini API + ఆఫ్‌లైన్ బ్యాకప్)",
+        "mode_online": "🌐 ఆన్‌లైన్ మోడ్ (Gemini API మాత్రమే)",
         "mode_offline": "📡 ఆఫ్‌లైన్ మోడ్ (లోకల్ ఎడ్జ్ AI మాత్రమే)",
-        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ముందుగా Gemini Vision API ప్రయత్నిస్తుంది; API విఫలమైతే స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారుతుంది.",
-        "mode_online_status": "🟢 ఆన్‌లైన్ మోడ్ సక్రియం: కేవలం Google Gemini క్లౌడ్ API మాత్రమే వాడుతుంది (ఆఫ్‌లైన్‌కి స్వయంగా మారదు).",
+        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ముందుగా Google Gemini API ప్రయత్నిస్తుంది; API విఫలమైతే స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారుతుంది.",
+        "mode_online_status": "🟢 ఆన్‌లైన్ మోడ్ సక్రియం: కేవలం Google Gemini API మాత్రమే వాడుతుంది (ఆఫ్‌లైన్‌కి స్వయంగా మారదు).",
         "mode_offline_status": "📡 ఆఫ్‌లైన్ మోడ్ సక్రియం: లోకల్ EfficientNet-B0 AI మోడల్ మాత్రమే పనిచేస్తుంది (API కాల్స్ ఉండవు).",
-        "fallback_notice": "🔄 ఆన్‌లైన్ API అందుబాటులో లేదు ({reason}) — స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారింది.",
-        "online_err_title": "🌐 ఆన్‌లైన్ API అందుబాటులో లేదు",
-        "online_err_sub": "ఆన్‌లైన్ మోడ్ కేవలం క్లౌడ్ APIని మాత్రమే ఉపయోగిస్తుంది కాబట్టి ఆఫ్‌లైన్ AIకి మారలేదు.",
+        "fallback_notice": "🔄 Gemini API అందుబాటులో లేదు ({reason}) — స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారింది.",
+        "online_err_title": "🌐 Gemini API అందుబాటులో లేదు",
+        "online_err_sub": "ఆన్‌లైన్ మోడ్ కేవలం Google Gemini APIని మాత్రమే ఉపయోగిస్తుంది కాబట్టి ఆఫ్‌లైన్ AIకి మారలేదు.",
         "switch_auto_btn": "🔄 ఆటో మోడ్‌కి మారి మళ్లీ స్కాన్ చేయండి",
         "switch_offline_btn": "📡 ఆఫ్‌లైన్ మోడ్‌కి మారి మళ్లీ స్కాన్ చేయండి",
         "offline_footer_note": "ఆఫ్‌లైన్ మోడ్ సక్రియం: పైన చూపిన రసాయన మిశ్రమం / ఎరువుల సలహా ICAR/CIBRC ఆమోదితమైనది మరియు మీ స్థానిక రైతు భరోసా కేంద్రం (RBK)లో అందుబాటులో ఉంటుంది.",
@@ -384,15 +384,15 @@ UI_STRINGS = {
         "med_severity": "🟠 ಮಧ್ಯಮ ತೀವ್ರತೆ (ಹರಡುತ್ತಿದೆ - ತುರ್ತು ಸಿಂಪಡಣೆ ಅಗತ್ಯ)",
         "sev_severity": "🔴 ತೀವ್ರ ಹಂತ (ಅಪಾಯಕಾರಿ ಹಂತ - ಕೂಡಲೇ ಶಿಫಾರಸು ಔಷಧ ಸಿಂಪಡಿಸಿ)",
         "mode_selector": "📡 ಸಂಪರ್ಕ ಮೋಡ್",
-        "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (ಆನ್‌ಲೈನ್ API + ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್)",
-        "mode_online": "🌐 ಆನ್‌ಲೈన్ ಮೋಡ್ (ಕ್ಲೌಡ್ API ಮಾತ್ರ)",
+        "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (Gemini API + ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್)",
+        "mode_online": "🌐 ಆನ್‌ಲೈನ್ ಮೋಡ್ (Gemini API ಮಾತ್ರ)",
         "mode_offline": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ (ಲೋಕಲ್ ಎಡ್ಜ್ AI ಮಾತ್ರ)",
-        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಮೊದಲು Gemini Vision API ಪ್ರಯತ್ನಿಸುತ್ತದೆ; API ವಿಫಲವಾದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗುತ್ತದೆ.",
-        "mode_online_status": "🟢 ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಕೇವಲ Google Gemini ಕ್ಲೌಡ್ API ಮಾತ್ರ ಬಳಸುತ್ತದೆ (ಆಫ್‌ಲೈನ್‌ಗೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುವುದಿಲ್ಲ).",
+        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಮೊದಲು Google Gemini API ಪ್ರಯತ್ನಿಸುತ್ತದೆ; API ವಿಫಲವಾದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗುತ್ತದೆ.",
+        "mode_online_status": "🟢 ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಕೇವಲ Google Gemini API ಮಾತ್ರ ಬಳಸುತ್ತದೆ (ಆಫ್‌ಲೈನ್‌ಗೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುವುದಿಲ್ಲ).",
         "mode_offline_status": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಲೋಕಲ್ EfficientNet-B0 AI ಮಾತ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ (API ಕರೆಗಳು ಇರುವುದಿಲ್ಲ).",
-        "fallback_notice": "🔄 ಆನ್‌ಲೈನ್ API ಲಭ್ಯವಿಲ್ಲ ({reason}) — ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿದೆ.",
-        "online_err_title": "🌐 ಆನ್‌ಲೈನ್ API ಲಭ್ಯವಿಲ್ಲ",
-        "online_err_sub": "ಆನ್‌ಲೈನ್ ಮೋಡ್ ಕೇವಲ ಕ್ಲೌಡ್ APIಯನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತದೆ; ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿಲ್ಲ.",
+        "fallback_notice": "🔄 Gemini API ಲಭ್ಯವಿಲ್ಲ ({reason}) — ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿದೆ.",
+        "online_err_title": "🌐 Gemini API ಲಭ್ಯವಿಲ್ಲ",
+        "online_err_sub": "ಆನ್‌ಲೈನ್ ಮೋಡ್ ಕೇವಲ Google Gemini APIಯನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತದೆ; ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿಲ್ಲ.",
         "switch_auto_btn": "🔄 ಆಟೋ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
         "switch_offline_btn": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
         "offline_footer_note": "ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಮೇಲೆ ನೀಡಿರುವ ರಾಸಾಯನಿಕ / ಗೊಬ್ಬರ ಸಲಹೆಯು ICAR/CIBRC ಅನುಮೋದಿತವಾಗಿದ್ದು ನಿಮ್ಮ ಸಮೀಪದ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ (RSK) ಲಭ್ಯವಿದೆ.",
@@ -503,9 +503,7 @@ def load_pytorch_model():
         return None, None, None
 
 # -----------------------------------------------------------------------------
-# GLOBAL CLOUD AI: GOOGLE GEMINI 3.5 MULTIMODAL VISION INTEGRATION
-# -----------------------------------------------------------------------------
-# GOOGLE GEMINI 3.5 MULTIMODAL CLOUD VISION (ONLINE WORLD INTELLIGENCE)
+# ONLINE INTELLIGENCE ENGINE: GOOGLE GEMINI API
 # -----------------------------------------------------------------------------
 def load_gemini_key() -> str:
     # 1. Streamlit Cloud Secrets (Primary for Streamlit Community Cloud)
@@ -698,7 +696,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
         if disease_key == "uncertain" and gemini_res.get("disease_key") in ("healthy", "invalid_specimen"):
             disease_key = gemini_res.get("disease_key")
 
-        source_label = f"Google Gemini Cloud Vision ({used_model})"
+        source_label = f"Google Gemini API ({used_model})"
 
         def _norm_conf(val, default=85.0) -> float:
             try:
@@ -862,7 +860,7 @@ def detect_disease(
     fallback_triggered = False
     fallback_reason = ""
 
-    # 1. Online Cloud Vision (for 'online' and 'auto' modes)
+    # 1. Google Gemini API (for 'online' and 'auto' modes)
     if mode in ("online", "auto"):
         gemini_result, api_error = _predict_with_gemini_vision_detailed(image, api_key=custom_api_key)
         if gemini_result is not None:
@@ -875,19 +873,19 @@ def detect_disease(
         if mode == "online":
             _, lighting = enhance_low_light(image)
             return {
-                "source": "Online API Failed (No Offline Fallback)",
+                "source": "Gemini API Failed (No Offline Fallback)",
                 "used_mode": "online_error",
                 "fallback_triggered": False,
                 "fallback_reason": "",
-                "error_reason": api_error or "Unable to reach Online Cloud Vision API",
+                "error_reason": api_error or "Unable to reach Google Gemini API",
                 "lighting_condition": lighting,
                 "disease_key": "online_api_error",
-                "predicted_raw_class": "Online_API_Unavailable",
+                "predicted_raw_class": "Gemini_API_Unavailable",
                 "base_severity": "Error",
                 "confidence": 0.0,
                 "multi_detections": [],
                 "top_candidates": [],
-                "data": {"english": "Online API Unavailable"},
+                "data": {"english": "Gemini API Unavailable"},
             }
 
         # mode == 'auto' -> seamlessly switch to Offline Local AI!
@@ -1227,8 +1225,8 @@ def main():
             format_func=lambda m: mode_labels[m],
             key="connectivity_mode_selector",
             help=(
-                "Auto: Tries Cloud API first and automatically switches to Local Offline AI if the API fails. "
-                "Online: Uses Google Gemini Cloud Vision API only (no silent offline fallback). "
+                "Auto: Tries Google Gemini API first and automatically switches to Local Offline AI if the API fails. "
+                "Online: Uses Google Gemini API only (no silent offline fallback). "
                 "Offline: Uses Local EfficientNet-B0 Dual-Head TTA model only (no API calls)."
             ),
         )
@@ -1242,7 +1240,7 @@ def main():
             st.warning(T["mode_offline_status"])
 
         if use_online_api:
-            with st.expander("🔑 Cloud Vision API Key Configuration"):
+            with st.expander("🔑 Gemini API Key Configuration"):
                 user_key = st.text_input(
                     "Google Gemini API Key",
                     value=st.session_state.get("gemini_api_key", GEMINI_API_KEY),
@@ -1251,6 +1249,9 @@ def main():
                 )
                 if user_key:
                     st.session_state["gemini_api_key"] = user_key
+                    st.caption("✅ Gemini API key configured (models: `gemini-3.5-flash` / `gemini-3.5-flash-lite`).")
+                else:
+                    st.caption("⚠️ Enter your Google AI Studio Gemini API key above (or add `GEMINI_API_KEY` in Streamlit Secrets).")
 
         st.markdown("---")
         st.markdown("### 🌾 Model Coverage (BETA)")
@@ -1258,7 +1259,7 @@ def main():
             "• **Offline Local AI (16 verified real-field classes):** Healthy, Rice Blast, Brown Spot, Sheath Blight, "
             "Narrow Brown Spot, Leaf Smut, BLB, Bacterial Leaf Streak, Bacterial Panicle Blight, Rice Tungro, "
             "Potassium Deficiency, Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa + Non-Plant Guard\n"
-            "• **Online Gemini Vision & Beta Feedback (All 54 classes):** Rare viral/nematode diseases, "
+            "• **Online Gemini API & Beta Feedback (All 54 classes):** Rare viral/nematode diseases, "
             "Nitrogen/Phosphorus/Micronutrient deficiencies & soil toxicities\n"
             "• **Note:** Low-sample / non-leaf internet images were purged from Offline AI to prevent false detections."
         )
@@ -1501,19 +1502,19 @@ def main():
                     ranked = sorted(agg_disorders.values(), key=lambda x: (x["frame_hits"], x["max_conf"]), reverse=True)
                     if conn_mode == "online" and not ranked and healthy_frames == 0 and invalid_frames == 0 and online_err_frames > 0:
                         st.session_state["scan_result"] = {
-                            "source": "Online API Failed (No Offline Fallback)",
+                            "source": "Gemini API Failed (No Offline Fallback)",
                             "used_mode": "online_error",
                             "fallback_triggered": False,
                             "fallback_reason": "",
-                            "error_reason": last_api_error or "Unable to reach Online Cloud Vision API",
+                            "error_reason": last_api_error or "Unable to reach Google Gemini API",
                             "lighting_condition": frame_reports[0]["lighting"] if frame_reports else "daylight",
                             "disease_key": "online_api_error",
-                            "predicted_raw_class": "Online_API_Unavailable",
+                            "predicted_raw_class": "Gemini_API_Unavailable",
                             "base_severity": "Error",
                             "confidence": 0.0,
                             "multi_detections": [],
                             "top_candidates": [],
-                            "data": {"english": "Online API Unavailable"},
+                            "data": {"english": "Gemini API Unavailable"},
                         }
                     elif ranked:
                         primary = ranked[0]
@@ -1619,9 +1620,9 @@ def main():
             fb_reason = result.get("fallback_reason") or "API unavailable"
             st.warning(T["fallback_notice"].format(reason=fb_reason))
 
-        # CASE 0: ONLINE API ONLY MODE FAILED (No silent offline fallback)
+        # CASE 0: ONLINE GEMINI API ONLY MODE FAILED (No silent offline fallback)
         if disease_key == "online_api_error":
-            err_reason = result.get("error_reason", "Unable to reach Online Cloud Vision API")
+            err_reason = result.get("error_reason", "Unable to reach Google Gemini API")
             st.markdown("---")
             st.markdown(f"""
             <div style="background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border: 3px solid #e11d48; border-radius: 20px; padding: 26px; text-align: center; color: #881337; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(225, 29, 72, 0.12);">
