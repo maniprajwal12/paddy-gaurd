@@ -46,111 +46,140 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom High-Contrast CSS tailored for field readability under bright sunlight
-st.markdown("""
-<style>
-    /* Global Font & Spacing */
-    .main {
-        background-color: #f8fafc;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    
-    /* Header Card */
-    .app-header {
-        background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%);
-        padding: 24px 20px;
-        border-radius: 18px;
-        color: white;
-        text-align: center;
-        box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.3);
-        margin-bottom: 24px;
-    }
-    .app-header h1 {
-        color: #ffffff !important;
-        font-size: 2.2rem;
-        font-weight: 800;
-        margin-bottom: 6px;
-    }
-    .app-header p {
-        color: #d1fae5 !important;
-        font-size: 1.1rem;
-        margin-bottom: 0px;
-    }
-
-    /* Severity Banner Cards */
-    .status-healthy {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: #ffffff;
-        padding: 28px;
-        border-radius: 20px;
-        text-align: center;
-        box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
-        border: 3px solid #34d399;
-        margin-bottom: 24px;
-    }
-    .status-low {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        color: #92400e;
-        padding: 24px;
-        border-radius: 20px;
-        border-left: 10px solid #f59e0b;
-        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.15);
-        margin-bottom: 24px;
-    }
-    .status-medium {
-        background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
-        color: #9a3412;
-        padding: 24px;
-        border-radius: 20px;
-        border-left: 10px solid #ea580c;
-        box-shadow: 0 8px 20px rgba(234, 88, 12, 0.15);
-        margin-bottom: 24px;
-    }
-    .status-severe {
-        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-        color: #991b1b;
-        padding: 24px;
-        border-radius: 20px;
-        border-left: 10px solid #dc2626;
-        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
-        margin-bottom: 24px;
-    }
-
-    /* Triage Question Box */
-    .triage-card {
-        background: #ffffff;
-        padding: 20px 22px;
-        border-radius: 16px;
-        border: 2px solid #e2e8f0;
-        margin-bottom: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-    }
-    .triage-card:hover {
-        border-color: #10b981;
-    }
-
-    /* Chemical Advisory Card */
-    .chemical-card {
-        background: #ffffff;
-        border-radius: 18px;
-        padding: 24px;
-        border: 2px solid #cbd5e1;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-        margin-top: 16px;
-    }
-
-    /* Big Touch Target Buttons */
-    .stButton>button {
-        width: 100%;
-        border-radius: 14px;
-        font-weight: 700;
-        font-size: 1.05rem;
-        padding: 12px 24px;
-        border: none;
-        transition: all 0.2s ease-in-out;
-    }
-</style>
-""", unsafe_allow_html=True)
+# Custom Editorial Agritech Design System (Kodak 5207 warm botanical palette, sunlight-legible)
+_CUSTOM_CSS = "\n".join([
+    "<style>",
+    '@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap");',
+    ":root {",
+    "--pg-bg: #f6f4ee;",
+    "--pg-surface: #fffdfa;",
+    "--pg-surface-alt: #f0ece2;",
+    "--pg-sidebar: #efebe1;",
+    "--pg-border: #e3dcd0;",
+    "--pg-border-strong: #cfc5b4;",
+    "--pg-ink: #1a2620;",
+    "--pg-muted: #526159;",
+    "--pg-forest: #0f3d2e;",
+    "--pg-forest-mid: #195c44;",
+    "--pg-forest-soft: #e6f2ec;",
+    "--pg-gold: #c58b32;",
+    "--pg-gold-bright: #e5b869;",
+    "--pg-gold-soft: #fbf3e2;",
+    "--pg-shadow-sm: 0 2px 10px rgba(15, 42, 31, 0.05);",
+    "--pg-shadow-md: 0 10px 30px rgba(15, 42, 31, 0.08);",
+    "--pg-shadow-lg: 0 18px 44px rgba(15, 42, 31, 0.14);",
+    "--pg-radius: 18px;",
+    "}",
+    "/* Canvas & Typography */",
+    ".stApp, .main {",
+    "background: radial-gradient(circle at 88% 6%, rgba(25, 92, 68, 0.065) 0%, transparent 38%), radial-gradient(circle at 8% 92%, rgba(229, 184, 105, 0.10) 0%, transparent 40%), var(--pg-bg) !important;",
+    'font-family: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Kannada", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;',
+    "color: var(--pg-ink);",
+    "}",
+    ".block-container { max-width: 1180px !important; padding-top: 1.4rem !important; padding-bottom: 3rem !important; }",
+    'section[data-testid="stSidebar"] {',
+    "background: linear-gradient(180deg, #efeae0 0%, #eae4d8 100%) !important;",
+    "border-right: 1px solid var(--pg-border) !important;",
+    "}",
+    'section[data-testid="stSidebar"] .stMarkdown h3 { color: var(--pg-forest) !important; font-weight: 800; letter-spacing: -0.01em; }',
+    "/* Keyframes */",
+    "@keyframes pgFadeUp { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: translateY(0); } }",
+    "@keyframes pgShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }",
+    "@keyframes pgPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.88); } }",
+    "@keyframes pgBarGrow { 0% { width: 0%; } }",
+    "/* Editorial Hero Card */",
+    ".pg-hero {",
+    "position: relative; overflow: hidden;",
+    "background: linear-gradient(135deg, #0b2f23 0%, #114433 52%, #1b6047 100%);",
+    "padding: 28px 30px; border-radius: 24px; color: #f9f6ef;",
+    "box-shadow: var(--pg-shadow-lg); border: 1px solid rgba(229, 184, 105, 0.28);",
+    "margin-bottom: 14px; animation: pgFadeUp 0.55s cubic-bezier(0.16,1,0.3,1) both;",
+    "}",
+    '.pg-hero::before { content: ""; position: absolute; top: -40%; right: -12%; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(229,184,105,0.22) 0%, transparent 68%); pointer-events: none; }',
+    '.pg-hero::after { content: ""; position: absolute; bottom: -48%; left: -8%; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(84,196,142,0.14) 0%, transparent 70%); pointer-events: none; }',
+    ".pg-hero-eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; background: rgba(229,184,105,0.14); border: 1px solid rgba(229,184,105,0.40); color: #f0cf8c; font-size: 0.70rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }",
+    ".pg-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #5eead4; display: inline-block; animation: pgPulseDot 2.1s ease-in-out infinite; }",
+    '.pg-hero h1 { font-family: "Playfair Display", "Noto Sans Telugu", "Noto Sans Kannada", Georgia, serif !important; color: #fffcf5 !important; font-size: clamp(1.85rem, 3.2vw, 2.55rem) !important; font-weight: 700 !important; margin: 0 0 6px 0 !important; letter-spacing: -0.015em; line-height: 1.15; position: relative; z-index: 2; }',
+    ".pg-hero p { color: #d6e7df !important; font-size: 1.02rem; margin: 0 0 14px 0; font-weight: 500; position: relative; z-index: 2; }",
+    ".pg-hero-pills { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 2; }",
+    ".pg-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); color: #eef5f1; font-size: 0.78rem; font-weight: 600; backdrop-filter: blur(6px); }",
+    ".pg-chip-gold { background: rgba(229,184,105,0.18); border-color: rgba(229,184,105,0.45); color: #f6dc9f; }",
+    "/* Interactive 3-Step Progress Tracker */",
+    ".pg-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px 0; animation: pgFadeUp 0.5s ease both; }",
+    ".pg-step { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; background: var(--pg-surface); border: 1px solid var(--pg-border); box-shadow: var(--pg-shadow-sm); transition: all 0.25s ease; }",
+    ".pg-step-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800; background: var(--pg-surface-alt); color: var(--pg-muted); flex-shrink: 0; }",
+    ".pg-step-label { font-size: 0.86rem; font-weight: 700; color: var(--pg-muted); line-height: 1.2; }",
+    ".pg-step-sub { font-size: 0.70rem; color: #7a8880; font-weight: 500; }",
+    ".pg-step.active { border-color: var(--pg-forest-mid); background: linear-gradient(135deg, #fffdfa 0%, #ecf5f0 100%); box-shadow: 0 6px 20px rgba(15,61,46,0.10); }",
+    ".pg-step.active .pg-step-num { background: var(--pg-forest); color: #fff; box-shadow: 0 0 0 4px rgba(25,92,68,0.14); }",
+    ".pg-step.active .pg-step-label { color: var(--pg-forest); }",
+    ".pg-step.done { border-color: #9fcbb6; background: #f2f9f5; }",
+    ".pg-step.done .pg-step-num { background: #15803d; color: #fff; }",
+    ".pg-step.done .pg-step-label { color: #14532d; }",
+    "/* Stat / Metric Cards Row */",
+    ".pg-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 18px 0; animation: pgFadeUp 0.6s ease both; }",
+    ".pg-stat-card { background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--pg-shadow-sm); transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }",
+    ".pg-stat-card:hover { transform: translateY(-2px); box-shadow: var(--pg-shadow-md); border-color: var(--pg-border-strong); }",
+    ".pg-stat-val { font-size: 1.45rem; font-weight: 800; color: var(--pg-forest); line-height: 1.15; }",
+    ".pg-stat-lbl { font-size: 0.78rem; font-weight: 700; color: var(--pg-ink); margin-top: 2px; }",
+    ".pg-stat-note { font-size: 0.71rem; color: var(--pg-muted); margin-top: 2px; }",
+    "/* Beta Pill Banner */",
+    ".pg-beta-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; background: var(--pg-gold-soft); border: 1px solid #ead3a4; color: #70490f; font-size: 0.88rem; font-weight: 600; margin: 8px 0 16px 0; }",
+    "/* Scanner Mode Cards & File Dropzone */",
+    ".pg-mode-banner { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; margin: 10px 0 14px 0; border: 1px solid var(--pg-border); box-shadow: var(--pg-shadow-sm); animation: pgFadeUp 0.35s ease both; }",
+    ".pg-mode-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }",
+    'div[data-testid="stFileUploaderDropzone"] { background: var(--pg-surface) !important; border: 2px dashed #9eb5a8 !important; border-radius: 18px !important; padding: 1.2rem !important; transition: all 0.25s ease !important; }',
+    'div[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--pg-forest) !important; background: #f1f8f4 !important; transform: translateY(-1px); }',
+    'div[data-testid="stCameraInput"] > div { border-radius: 18px !important; overflow: hidden; border: 2px solid var(--pg-border) !important; box-shadow: var(--pg-shadow-md) !important; }',
+    "/* Buttons */",
+    ".stButton > button { width: 100%; border-radius: 13px !important; font-weight: 700 !important; font-size: 0.96rem !important; padding: 0.68rem 1.2rem !important; transition: all 0.22s cubic-bezier(0.16,1,0.3,1) !important; border: 1px solid var(--pg-border-strong) !important; box-shadow: var(--pg-shadow-sm) !important; }",
+    ".stButton > button:hover { transform: translateY(-2px) !important; box-shadow: var(--pg-shadow-md) !important; }",
+    '.stButton > button[kind="primary"] { background: linear-gradient(135deg, #0f3d2e 0%, #195c44 100%) !important; color: #fffdf8 !important; border: 1px solid #0f3d2e !important; box-shadow: 0 8px 22px rgba(15,61,46,0.22) !important; }',
+    '.stButton > button[kind="primary"]:hover { background: linear-gradient(135deg, #134d3a 0%, #1f7053 100%) !important; box-shadow: 0 12px 26px rgba(15,61,46,0.30) !important; }',
+    '.stButton > button[kind="secondary"] { background: var(--pg-surface) !important; color: var(--pg-ink) !important; }',
+    '.stButton > button[kind="secondary"]:hover { border-color: var(--pg-forest-mid) !important; color: var(--pg-forest) !important; }',
+    ".stDownloadButton > button { width: 100%; border-radius: 13px !important; font-weight: 700 !important; background: var(--pg-gold-soft) !important; color: #6e470e !important; border: 1px solid #dfb972 !important; transition: all 0.22s ease !important; }",
+    ".stDownloadButton > button:hover { background: #f6e7c5 !important; transform: translateY(-1px) !important; }",
+    "/* Interactive Tabs */",
+    '.stTabs [data-baseweb="tab-list"] { gap: 8px; background: var(--pg-surface-alt); padding: 5px; border-radius: 14px; border: 1px solid var(--pg-border); }',
+    '.stTabs [data-baseweb="tab"] { border-radius: 10px !important; font-weight: 700 !important; font-size: 0.85rem !important; color: var(--pg-muted) !important; padding: 6px 14px !important; border: none !important; }',
+    '.stTabs [aria-selected="true"] { background: var(--pg-surface) !important; color: var(--pg-forest) !important; box-shadow: var(--pg-shadow-sm) !important; }',
+    "/* Diagnostic Gauge & Result Cards */",
+    ".pg-diag-card { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: 22px; padding: 22px 26px; box-shadow: var(--pg-shadow-md); margin: 14px 0 18px 0; animation: pgFadeUp 0.45s cubic-bezier(0.16,1,0.3,1) both; }",
+    ".pg-diag-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }",
+    ".pg-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; font-size: 0.80rem; font-weight: 700; border: 1px solid var(--pg-border); background: var(--pg-surface-alt); color: var(--pg-ink); }",
+    ".pg-pill-online { background: #e6f5ee; border-color: #9dd4b8; color: #0e5438; }",
+    ".pg-pill-offline { background: #f2f4f7; border-color: #cbd5e1; color: #334155; }",
+    ".pg-pill-warn { background: #fef3c7; border-color: #f3c969; color: #92400e; }",
+    "/* Severity Banner Cards */",
+    ".status-healthy { background: linear-gradient(135deg, #0d5b42 0%, #167a57 100%); color: #ffffff; padding: 26px 28px; border-radius: 22px; text-align: center; box-shadow: 0 14px 32px rgba(13,91,66,0.24); border: 1px solid #3ea37e; margin-bottom: 18px; animation: pgFadeUp 0.45s ease both; }",
+    ".status-healthy h1, .status-healthy h2, .status-healthy p { color: #ffffff !important; }",
+    ".status-low { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); color: #7c4209; padding: 22px 26px; border-radius: 20px; border: 1px solid #f5d07a; border-left: 8px solid #d97706; box-shadow: var(--pg-shadow-md); margin-bottom: 16px; animation: pgFadeUp 0.4s ease both; }",
+    ".status-medium { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); color: #8a2c0b; padding: 22px 26px; border-radius: 20px; border: 1px solid #fdba74; border-left: 8px solid #ea580c; box-shadow: var(--pg-shadow-md); margin-bottom: 16px; animation: pgFadeUp 0.4s ease both; }",
+    ".status-severe { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); color: #881337; padding: 22px 26px; border-radius: 20px; border: 1px solid #fca5a5; border-left: 8px solid #dc2626; box-shadow: var(--pg-shadow-md); margin-bottom: 16px; animation: pgFadeUp 0.4s ease both; }",
+    "/* Animated Candidate Confidence Bars */",
+    ".pg-bar-row { margin-bottom: 10px; }",
+    ".pg-bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: var(--pg-ink); margin-bottom: 4px; }",
+    ".pg-bar-track { height: 10px; background: #eae5da; border-radius: 999px; overflow: hidden; }",
+    ".pg-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f3d2e 0%, #2a8a63 100%); animation: pgBarGrow 0.75s cubic-bezier(0.16,1,0.3,1) both; }",
+    ".pg-bar-fill-alt { background: linear-gradient(90deg, #a67121 0%, #d9a045 100%); }",
+    "/* Triage Question Card */",
+    ".triage-card { background: var(--pg-surface); padding: 18px 22px; border-radius: 16px; border: 1px solid var(--pg-border); border-left: 5px solid var(--pg-forest-mid); margin: 12px 0 8px 0; box-shadow: var(--pg-shadow-sm); transition: all 0.2s ease; }",
+    ".triage-card:hover { border-color: var(--pg-forest-mid); box-shadow: var(--pg-shadow-md); }",
+    "/* Unified Treatment Card */",
+    ".chemical-card { background: var(--pg-surface); border-radius: 22px; padding: 24px 26px; border: 1px solid var(--pg-border); box-shadow: var(--pg-shadow-md); margin-top: 12px; animation: pgFadeUp 0.45s ease both; }",
+    ".pg-remedy-box { background: linear-gradient(135deg, #ecf5f0 0%, #f5faf7 100%); padding: 16px 20px; border-radius: 14px; border-left: 6px solid var(--pg-forest); font-size: 1.08rem; font-weight: 700; color: #0c392a; margin: 10px 0 14px 0; }",
+    ".pg-brand-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }",
+    ".pg-brand-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px; background: #fff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 0.88rem; font-weight: 600; box-shadow: 0 2px 6px rgba(30,64,175,0.06); }",
+    ".pg-symptom-item { background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: 14px; padding: 12px 15px; margin-bottom: 8px; transition: border-color 0.2s ease, transform 0.2s ease; }",
+    ".pg-symptom-item:hover { border-color: var(--pg-forest-mid); transform: translateX(3px); }",
+    "/* Clean Expanders & Radio Cards */",
+    'div[data-testid="stExpander"] { background: var(--pg-surface) !important; border: 1px solid var(--pg-border) !important; border-radius: 16px !important; box-shadow: var(--pg-shadow-sm) !important; }',
+    "/* Mobile Responsiveness */",
+    "@media (max-width: 720px) { .pg-stepper, .pg-stat-grid { grid-template-columns: 1fr !important; } .pg-hero { padding: 20px 18px; } .pg-diag-card { padding: 16px; gap: 14px; } }",
+    "</style>",
+])
+st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
 # 3. KNOWLEDGE BASE (48 PADDY HEALTH CATEGORIES: 27 DISEASES + 21 NUTRIENTS)
@@ -1333,6 +1362,143 @@ def render_cinematic_opening_splash(auto_dismiss_seconds: float = 3.8):
     st.markdown(splash_markup, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
+# PREMIUM INTERACTIVE UI COMPONENTS (FLUSH-LEFT HTML — ZERO CODE-BLOCK BUGS)
+# -----------------------------------------------------------------------------
+def _render_step_progress(active_step: int, cur_lang: str):
+    labels = {
+        "en": [
+            ("Scan Crop", "Photo, camera, or video"),
+            ("Field Triage", "Quick voice verification"),
+            ("Diagnosis & Plan", "ICAR/CIBRC advisory"),
+        ],
+        "te": [
+            ("పంట స్కాన్", "ఫోటో, కెమెరా లేదా వీడియో"),
+            ("వ్యాధి నిర్ధారణ", "వాయిస్ ప్రశ్నలు"),
+            ("చికిత్స సలహా", "ICAR/CIBRC మందులు"),
+        ],
+        "kn": [
+            ("ಬೆಳೆ ಸ್ಕ್ಯಾನ್", "ಫೋಟೋ, ಕ್ಯಾಮೆರಾ, ವೀಡಿಯೊ"),
+            ("ರೋಗ ದೃಢೀಕರಣ", "ಧ್ವನಿ ಪ್ರಶ್ನೆಗಳು"),
+            ("ಚಿಕಿತ್ಸಾ ಸಲಹೆ", "ICAR/CIBRC ಔಷಧ"),
+        ],
+    }.get(cur_lang, [
+        ("Scan Crop", "Photo, camera, or video"),
+        ("Field Triage", "Quick voice verification"),
+        ("Diagnosis & Plan", "ICAR/CIBRC advisory"),
+    ])
+    parts = ['<div class="pg-stepper">']
+    for i, (ttl, sub) in enumerate(labels, start=1):
+        cls = "pg-step done" if i < active_step else ("pg-step active" if i == active_step else "pg-step")
+        icon = "✓" if i < active_step else str(i)
+        parts.append(
+            f'<div class="{cls}"><div class="pg-step-num">{icon}</div>'
+            f'<div><div class="pg-step-label">{ttl}</div><div class="pg-step-sub">{sub}</div></div></div>'
+        )
+    parts.append("</div>")
+    st.markdown("\n".join(parts), unsafe_allow_html=True)
+
+
+def _render_confidence_gauge_svg(conf: float, color: str = "#0f3d2e") -> str:
+    pct = max(0.0, min(100.0, float(conf)))
+    r = 38.0
+    circ = 2.0 * 3.14159265 * r
+    dash = circ * (pct / 100.0)
+    return (
+        f'<svg width="96" height="96" viewBox="0 0 96 96" style="flex-shrink:0;">'
+        f'<circle cx="48" cy="48" r="{r}" fill="none" stroke="#e8e2d5" stroke-width="9"/>'
+        f'<circle cx="48" cy="48" r="{r}" fill="none" stroke="{color}" stroke-width="9" '
+        f'stroke-linecap="round" stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90 48 48)"/>'
+        f'<text x="48" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#1a2620">{pct:.0f}%</text>'
+        f'<text x="48" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#526159">CONF.</text>'
+        f'</svg>'
+    )
+
+
+def _render_candidate_bars(candidates: list):
+    rows = []
+    for idx, tc in enumerate(candidates):
+        name = str(tc.get("english", tc.get("disease_key", ""))).replace("<", "&lt;").replace(">", "&gt;")
+        pct = max(0.0, min(100.0, float(tc.get("confidence", 0.0))))
+        bar_cls = "pg-bar-fill" if idx == 0 else "pg-bar-fill pg-bar-fill-alt"
+        rows.append(
+            f'<div class="pg-bar-row">'
+            f'<div class="pg-bar-head"><span>{idx + 1}. {name}</span><span>{pct:.1f}%</span></div>'
+            f'<div class="pg-bar-track"><div class="{bar_cls}" style="width:{pct:.1f}%;"></div></div>'
+            f'</div>'
+        )
+    st.markdown("\n".join(rows), unsafe_allow_html=True)
+
+
+def _build_diagnostic_report_text(disease_info: dict, result: dict, severity: str, cur_lang: str) -> str:
+    lines = [
+        "============================================",
+        "PADDYGUARD AI (BETA) - DIAGNOSTIC REPORT",
+        "============================================",
+        f"Diagnosis (EN): {disease_info.get('english', result.get('predicted_raw_class', ''))}",
+        f"Diagnosis (TE): {disease_info.get('telugu', '')}",
+        f"Diagnosis (KN): {disease_info.get('kannada', '')}",
+        f"Category:       {disease_info.get('group', 'Paddy')}",
+        f"Severity:       {severity}",
+        f"Confidence:     {result.get('confidence', 0)}%",
+        f"Engine:         {result.get('source', 'Hybrid AI')}",
+        f"Lighting:       {result.get('lighting_condition', 'daylight')}",
+        "",
+        "RECOMMENDED REMEDY (ICAR / CIBRC):",
+        f"  {disease_info.get('chemical_cibrc', 'Consult local RBK / KVK agronomist')}",
+        "",
+        "DOSAGE:",
+        f"  {disease_info.get('dosage', 'Follow ICAR recommended dosage per acre')}",
+    ]
+    if result.get("agronomic_advice"):
+        lines.extend(["", "AGRONOMIC ADVISORY:", f"  {result['agronomic_advice']}"])
+    if disease_info.get("brands") and result.get("used_mode") in ("online", "hybrid"):
+        lines.extend(["", "BRAND NAMES:", "  " + ", ".join(disease_info["brands"])])
+    lines.extend(["", "Note: Beta advisory. Verify with your local KVK / RBK agronomist before large-scale spray."])
+    return "\n".join(lines)
+
+
+def _render_interactive_symptom_guide(cur_lang: str):
+    titles = {
+        "en": "📖 Interactive Paddy Field Quick-Guide (Tap a Category)",
+        "te": "📖 వరి పంట లక్షణాల త్వరిత మార్గదర్శి (విభాగాన్ని ఎంచుకోండి)",
+        "kn": "📖 ಭತ್ತದ ಬೆಳೆ ಲಕ್ಷಣಗಳ ಮಾರ್ಗದರ್ಶಿ (ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ)",
+    }
+    lang_key = "telugu" if cur_lang == "te" else ("kannada" if cur_lang == "kn" else "english")
+    with st.expander(titles.get(cur_lang, titles["en"]), expanded=False):
+        t1, t2, t3, t4 = st.tabs([
+            "🌿 Primary NPK",
+            "🧪 Secondary & Micro",
+            "☣️ Soil Toxicities",
+            "🦠 Major Diseases",
+        ])
+        groups = [
+            (t1, ["nitrogen_deficiency", "phosphorus_deficiency", "potassium_deficiency"]),
+            (t2, ["sulfur_deficiency", "calcium_deficiency", "magnesium_deficiency", "zinc_deficiency", "iron_deficiency", "boron_deficiency", "manganese_deficiency", "copper_deficiency"]),
+            (t3, ["iron_toxicity", "sulfide_toxicity", "aluminum_toxicity", "manganese_toxicity", "boron_toxicity", "salinity_toxicity"]),
+            (t4, ["rice_blast", "brown_spot", "sheath_blight", "bacterial_leaf_blight", "bacterial_leaf_streak", "rice_tungro", "leaf_scald", "leaf_smut", "dead_heart"]),
+        ]
+        for tab_obj, keys in groups:
+            with tab_obj:
+                html_rows = []
+                for dk in keys:
+                    entry = KNOWLEDGE_BASE.get(dk, {})
+                    if not entry:
+                        continue
+                    nm = str(entry.get(lang_key) or entry.get("english") or dk).replace("<", "&lt;")
+                    en_nm = str(entry.get("english", dk)).replace("<", "&lt;")
+                    rem = str(entry.get("chemical_cibrc", "")).replace("<", "&lt;")
+                    sub = f" · <span style='color:#526159;'>{en_nm}</span>" if cur_lang != "en" else ""
+                    html_rows.append(
+                        f'<div class="pg-symptom-item">'
+                        f'<div style="font-weight:800; color:#0f3d2e; font-size:0.94rem;">{nm}{sub}</div>'
+                        f'<div style="font-size:0.83rem; color:#334155; margin-top:3px;"><b>Remedy:</b> {rem}</div>'
+                        f'</div>'
+                    )
+                if html_rows:
+                    st.markdown("\n".join(html_rows), unsafe_allow_html=True)
+
+
+# -----------------------------------------------------------------------------
 # MAIN APPLICATION FLOW
 # -----------------------------------------------------------------------------
 def main():
@@ -1432,14 +1598,22 @@ def main():
         render_feedback_sidebar_summary(on_model_updated=load_pytorch_model.clear)
 
     with top_col1:
-        st.markdown(f"""
-        <div class="app-header">
-            <h1>{T['title']}</h1>
-            <p>{T['subtitle']}</p>
-        </div>
-        """, unsafe_allow_html=True)
+        hero_html = "\n".join([
+            '<div class="pg-hero">',
+            '<div class="pg-hero-eyebrow"><span class="pg-live-dot"></span> ORYZA SATIVA · ICAR &amp; CIBRC ALIGNED</div>',
+            f'<h1>{T["title"]}</h1>',
+            f'<p>{T["subtitle"]}</p>',
+            '<div class="pg-hero-pills">',
+            '<span class="pg-chip pg-chip-gold">⚡ 18 Offline AI Classes (incl. NPK)</span>',
+            '<span class="pg-chip">✨ 54 Gemini API Classes</span>',
+            '<span class="pg-chip">🎥 Multi-Angle Video</span>',
+            '<span class="pg-chip">🌙 Day &amp; Night Vision</span>',
+            '</div>',
+            '</div>',
+        ])
+        st.markdown(hero_html, unsafe_allow_html=True)
 
-    st.info(T["beta_banner"])
+    st.markdown(f'<div class="pg-beta-bar">{T["beta_banner"]}</div>', unsafe_allow_html=True)
 
     # Initialize session state variables
     for k, default in [
@@ -1454,6 +1628,24 @@ def main():
     ]:
         if k not in st.session_state:
             st.session_state[k] = default
+
+    # Live Interactive 3-Step Progress Tracker
+    _cur_step = 1
+    if st.session_state["scan_result"]:
+        _res_dk = st.session_state["scan_result"].get("disease_key", "")
+        _cur_step = 1 if _res_dk == "online_api_error" else 3
+    _render_step_progress(_cur_step, cur_lang)
+
+    # Show polished metric cards & interactive symptom quick-guide before a scan
+    if st.session_state["scan_result"] is None:
+        st.markdown("\n".join([
+            '<div class="pg-stat-grid">',
+            '<div class="pg-stat-card"><div class="pg-stat-val">88.6%</div><div class="pg-stat-lbl">Verified Offline Accuracy</div><div class="pg-stat-note">1,036 strictly unseen real-field photos</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">90.6%</div><div class="pg-stat-lbl">Offline NPK Detection</div><div class="pg-stat-note">Nitrogen, Phosphorus &amp; Potassium</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">3 Modes</div><div class="pg-stat-lbl">Auto · Online · Offline</div><div class="pg-stat-note">Seamless Gemini API + local backup</div></div>',
+            '</div>',
+        ]), unsafe_allow_html=True)
+        _render_interactive_symptom_guide(cur_lang)
 
     def reset_scanner():
         st.session_state["scan_result"] = None
@@ -1517,32 +1709,41 @@ def main():
     uploader_id = st.session_state.get("uploader_key", 0)
 
     if st.session_state["input_method"] == "camera":
-        st.markdown(f"""
-        <div style="background:#ecfdf5; border:2px solid #10b981; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
-            <div style="color:#065f46; font-weight:700; font-size:1.05rem;">📸 {T['take_photo']}</div>
-            <div style="color:#047857; font-size:0.85rem; margin-top:2px;">Works day & night (auto-enhances dark / flash photos)</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("\n".join([
+            '<div class="pg-mode-banner" style="background:linear-gradient(135deg,#f0f9f4 0%,#e6f4ec 100%);border-color:#a8d5be;">',
+            '<div class="pg-mode-icon" style="background:#0f3d2e;color:#fff;">📸</div>',
+            '<div>',
+            f'<div style="color:#0f3d2e;font-weight:800;font-size:1.02rem;">{T["take_photo"]}</div>',
+            '<div style="color:#366350;font-size:0.84rem;margin-top:2px;">Works day &amp; night — auto-enhances dark, shade &amp; flash captures</div>',
+            '</div>',
+            '</div>',
+        ]), unsafe_allow_html=True)
         camera_img = st.camera_input(label=T['take_photo'], label_visibility="collapsed", key=f"camera_widget_{uploader_id}")
         if camera_img:
             image_file = camera_img
     elif st.session_state["input_method"] == "upload":
-        st.markdown(f"""
-        <div style="background:#eff6ff; border:2px solid #3b82f6; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
-            <div style="color:#1e40af; font-weight:700; font-size:1.05rem;">📁 {T['upload_fallback']}</div>
-            <div style="color:#1d4ed8; font-size:0.85rem; margin-top:2px;">Supports single leaf or multi-leaf photos (detects co-occurring issues)</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("\n".join([
+            '<div class="pg-mode-banner" style="background:linear-gradient(135deg,#fdfaf3 0%,#f7efe0 100%);border-color:#e5cda0;">',
+            '<div class="pg-mode-icon" style="background:#a67121;color:#fff;">📁</div>',
+            '<div>',
+            f'<div style="color:#6d470e;font-weight:800;font-size:1.02rem;">{T["upload_fallback"]}</div>',
+            '<div style="color:#856026;font-size:0.84rem;margin-top:2px;">Supports single leaf or multi-leaf photos (detects co-occurring infections &amp; NPK stress)</div>',
+            '</div>',
+            '</div>',
+        ]), unsafe_allow_html=True)
         uploaded_img = st.file_uploader(label=T['upload_fallback'], type=["jpg", "jpeg", "png", "webp"], label_visibility="collapsed", key=f"uploader_widget_{uploader_id}")
         if uploaded_img:
             image_file = uploaded_img
     else:
-        st.markdown(f"""
-        <div style="background:#faf5ff; border:2px solid #9333ea; border-radius:14px; padding:14px 18px; margin:12px 0 16px 0;">
-            <div style="color:#6b21a8; font-weight:700; font-size:1.05rem;">🎥 {T['upload_video_label']}</div>
-            <div style="color:#7e22ce; font-size:0.85rem; margin-top:2px;">Walk slowly across plants/angles — extracts up to 8 sharp keyframes & aggregates all detected diseases/deficiencies</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("\n".join([
+            '<div class="pg-mode-banner" style="background:linear-gradient(135deg,#f4f7f5 0%,#e8eeeb 100%);border-color:#b8c8c0;">',
+            '<div class="pg-mode-icon" style="background:#215241;color:#fff;">🎥</div>',
+            '<div>',
+            f'<div style="color:#163d2f;font-weight:800;font-size:1.02rem;">{T["upload_video_label"]}</div>',
+            '<div style="color:#456357;font-size:0.84rem;margin-top:2px;">Walk slowly across plants &amp; angles — extracts sharp keyframes &amp; aggregates every issue</div>',
+            '</div>',
+            '</div>',
+        ]), unsafe_allow_html=True)
         if not CV2_AVAILABLE:
             st.warning("Video scanning requires opencv-python-headless. Please use Camera or Photo mode.")
         else:
@@ -1889,8 +2090,7 @@ def main():
             """, unsafe_allow_html=True)
             if result.get("top_candidates"):
                 with st.expander(T["diff_heading"], expanded=True):
-                    for tc in result["top_candidates"]:
-                        st.write(f"• **{tc.get('english', tc.get('disease_key'))}** — `{tc.get('confidence', 0)}%`")
+                    _render_candidate_bars(result["top_candidates"])
             col_act1, col_act2 = st.columns(2)
             with col_act1:
                 if st.button(f"🔊 {T['listen_btn']} (Safety Advisory)", key="uncertain_tts", use_container_width=True):
@@ -1908,14 +2108,31 @@ def main():
             )
             return
 
-        # Diagnostic Summary Badge
+        # Premium Diagnostic Hero Card with Animated SVG Confidence Ring Gauge
         engine_source = result.get("source", "Hybrid AI")
         multi_dets = result.get("multi_detections", []) or []
-        st.markdown(f"""
-        <div style="display:inline-block; padding: 8px 18px; border-radius: 24px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; font-weight: 700; font-size: 0.95rem; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            🎯 Primary: <b>{disease_info.get('english', result.get('predicted_raw_class'))}</b> &nbsp;|&nbsp; 📊 Confidence: <b>{result['confidence']}%</b> &nbsp;|&nbsp; {lighting_badge} &nbsp;|&nbsp; 🌐 <b>{engine_source}</b>
-        </div>
-        """, unsafe_allow_html=True)
+        is_gemini_hdr = "Gemini" in engine_source
+        pill_cls = "pg-pill pg-pill-online" if is_gemini_hdr else "pg-pill pg-pill-offline"
+        _prim_name = disease_info.get("telugu" if cur_lang == "te" else ("kannada" if cur_lang == "kn" else "english"), disease_info.get("english", result.get("predicted_raw_class")))
+        _prim_en = disease_info.get("english", result.get("predicted_raw_class", ""))
+        _gauge_color = "#0d5b42" if result["confidence"] >= 75 else ("#c58b32" if result["confidence"] >= 55 else "#dc2626")
+        _cat_lbl = "Nutrient / Soil" if _is_nutrient_group(disease_info.get("group", ""), disease_key) else disease_info.get("group", "Paddy Issue")
+        _sub_en = f'<div style="color:#526159;font-size:0.92rem;font-weight:600;margin-top:2px;">{_prim_en}</div>' if cur_lang != "en" else ""
+        st.markdown("\n".join([
+            '<div class="pg-diag-card">',
+            _render_confidence_gauge_svg(result["confidence"], _gauge_color),
+            '<div style="flex:1;min-width:220px;">',
+            f'<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#195c44;">PRIMARY DETECTION · {_cat_lbl}</div>',
+            f'<div style="font-size:1.45rem;font-weight:800;color:#0f3d2e;line-height:1.2;margin-top:2px;">{_prim_name}</div>',
+            _sub_en,
+            '<div class="pg-diag-meta">',
+            f'<span class="{pill_cls}">{"🌐" if is_gemini_hdr else "📡"} {engine_source}</span>',
+            f'<span class="pg-pill">{lighting_badge}</span>',
+            f'<span class="pg-pill pg-pill-warn">⚡ {result.get("base_severity", "Medium")}</span>',
+            '</div>',
+            '</div>',
+            '</div>',
+        ]), unsafe_allow_html=True)
 
         # MULTI-ISSUE BANNER (when 2+ distinct infections/deficiencies detected in one scan/video!)
         if len(multi_dets) > 1:
@@ -1934,11 +2151,10 @@ def main():
                     if md_info.get("dosage"):
                         st.write(f"• **{T['dosage_heading']}:** {md_info.get('dosage')}")
 
-        # Differential Candidates expander (transparency!)
+        # Differential Candidates expander with animated horizontal bars!
         if result.get("top_candidates") and len(result["top_candidates"]) > 1:
-            with st.expander(T["diff_heading"]):
-                for tc in result["top_candidates"]:
-                    st.write(f"• **{tc.get('english', tc.get('disease_key'))}** — `{tc.get('confidence', 0)}%`")
+            with st.expander(T["diff_heading"], expanded=True):
+                _render_candidate_bars(result["top_candidates"])
 
         questions = disease_info.get("questions", [])
 
@@ -2056,45 +2272,54 @@ def main():
                     st.info(f"🔊 {speech_text}")
 
         remedy_heading = T["nutrient_heading"] if is_nutrient else T["chemical_heading"]
-        st.markdown(f"""
-        <div class="chemical-card">
-            <h3 style="color:#0f172a; margin-top:0;">{remedy_heading}</h3>
-            <div style="background:#f1f5f9; padding:16px; border-radius:12px; border-left:6px solid #059669; font-size:1.15rem; font-weight:700; color:#064e3b; margin-bottom:12px;">
-                {'🌿' if is_nutrient else '🧪'} {disease_info.get('chemical_cibrc', 'Consult KVK/RBK')}
-            </div>
-            <p><b>{T['dosage_heading']}:</b> {disease_info.get('dosage', 'Refer to state agricultural university package of practices.')}</p>
-        """, unsafe_allow_html=True)
-
         used_online_engine = result.get("used_mode") in ("online", "hybrid")
+        card_parts = [
+            '<div class="chemical-card">',
+            f'<h3 style="color:#0f3d2e;margin-top:0;font-weight:800;">{remedy_heading}</h3>',
+            f'<div class="pg-remedy-box">{"🌿" if is_nutrient else "🧪"} {disease_info.get("chemical_cibrc", "Consult KVK/RBK")}</div>',
+            f'<p style="color:#1a2620;font-size:1.0rem;margin-bottom:8px;"><b>{T["dosage_heading"]}:</b> {disease_info.get("dosage", "Refer to state agricultural university package of practices.")}</p>',
+        ]
         if used_online_engine and disease_info.get("brands"):
-            brands_li = "".join(f"<li>📦 <b>{b}</b></li>" for b in disease_info["brands"])
-            st.markdown(f"""
-            <div style="margin-top:16px; padding:16px; background:#eff6ff; border-radius:12px; border:1px solid #bfdbfe;">
-                <h4 style="color:#1e40af; margin-top:0;">{T['brands_heading']}</h4>
-                <ul style="font-size:1.05rem; color:#1e3a8a; margin-bottom:0;">{brands_li}</ul>
-            </div>
-            """, unsafe_allow_html=True)
+            chips = "".join(f'<span class="pg-brand-chip">📦 {b}</span>' for b in disease_info["brands"])
+            card_parts.append(
+                '<div style="margin-top:14px;padding:14px 16px;background:#f4f8ff;border-radius:14px;border:1px solid #c7dcff;">'
+                f'<div style="color:#1e40af;font-weight:800;font-size:0.95rem;margin-bottom:6px;">{T["brands_heading"]}</div>'
+                f'<div class="pg-brand-grid">{chips}</div>'
+                '</div>'
+            )
         elif not used_online_engine:
-            st.markdown(f"""
-            <div style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:10px; border:1px dashed #94a3b8; color:#475569; font-size:0.95rem;">
-                📡 <i>{T['offline_footer_note']}</i>
-            </div>
-            """, unsafe_allow_html=True)
-
-        st.markdown("</div>", unsafe_allow_html=True)
+            card_parts.append(
+                '<div style="margin-top:12px;padding:12px 15px;background:#f6f4ee;border-radius:12px;border:1px dashed #b9b09f;color:#475569;font-size:0.92rem;">'
+                f'📡 <i>{T["offline_footer_note"]}</i>'
+                '</div>'
+            )
+        card_parts.append("</div>")
+        st.markdown("\n".join(card_parts), unsafe_allow_html=True)
 
         if result.get("agronomic_advice"):
-            st.markdown(f"""
-            <div style="background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 12px; padding: 16px 20px; margin-top: 14px; margin-bottom: 16px;">
-                <h4 style="color: #15803d; margin: 0 0 6px 0; font-size: 1.05rem;">🌾 ICAR / Agronomic Advisory (ఫీల్డ్ సలహా / ಕ್ಷೇತ್ರ ಸಲಹೆ):</h4>
-                <p style="color: #14532d; margin: 0; font-size: 0.98rem; line-height: 1.55; font-weight: 500;">{result['agronomic_advice']}</p>
-            </div>
-            """, unsafe_allow_html=True)
+            st.markdown("\n".join([
+                '<div style="background:linear-gradient(135deg,#f0f9f4 0%,#e9f5ee 100%);border:1px solid #b5dcc6;border-left:6px solid #0f3d2e;border-radius:16px;padding:16px 20px;margin-top:14px;margin-bottom:16px;">',
+                '<h4 style="color:#0f3d2e;margin:0 0 6px 0;font-size:1.02rem;font-weight:800;">🌾 ICAR / Agronomic Advisory (ఫీల్డ్ సలహా / ಕ್ಷೇತ್ರ ಸಲಹೆ)</h4>',
+                f'<p style="color:#1a3d2d;margin:0;font-size:0.96rem;line-height:1.58;font-weight:500;">{result["agronomic_advice"]}</p>',
+                '</div>',
+            ]), unsafe_allow_html=True)
 
-        # Reset button
+        # Action row: Save/Share Report + Scan Another Crop
         st.markdown("<br>", unsafe_allow_html=True)
-        if st.button(f"{T['reset_btn']}", key="btn_reset_bottom", use_container_width=True, type="primary"):
-            reset_scanner()
+        act_c1, act_c2 = st.columns([1.2, 1.8])
+        with act_c1:
+            report_txt = _build_diagnostic_report_text(disease_info, result, final_severity, cur_lang)
+            st.download_button(
+                label="📄 Download Report (.txt)",
+                data=report_txt.encode("utf-8"),
+                file_name=f"paddyguard_report_{disease_key}.txt",
+                mime="text/plain",
+                use_container_width=True,
+                key="btn_download_report",
+            )
+        with act_c2:
+            if st.button(f"{T['reset_btn']}", key="btn_reset_bottom", use_container_width=True, type="primary"):
+                reset_scanner()
 
         # Trilingual Beta Testing Feedback Popup (auto-pops once per scan + reopen button!)
         st.markdown("<br>", unsafe_allow_html=True)
