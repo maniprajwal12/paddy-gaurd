@@ -3,7 +3,7 @@
   "dual_head": true,
   "img_size": 224,
   "temperature": 0.85,
-  "num_classes": 16,
+  "num_classes": 18,
   "classes": [
     "00_Healthy_Paddy",
     "01_Fungal_Rice_Blast_Magnaporthe_oryzae",
@@ -15,6 +15,8 @@
     "13_Bacterial_Leaf_Streak_Xanthomonas_oryzicola",
     "14_Bacterial_Panicle_Blight_Burkholderia_glumae",
     "16_Viral_Rice_Tungro_Virus_RTBV_RTSV",
+    "28_Nutrient_Nitrogen_Deficiency",
+    "29_Nutrient_Phosphorus_Deficiency",
     "30_Nutrient_Potassium_Deficiency",
     "49_Fungal_Leaf_Scald_Microdochium_oryzae",
     "50_Pest_Dead_Heart_Stem_Borer",
@@ -33,12 +35,14 @@
     "13_Bacterial_Leaf_Streak_Xanthomonas_oryzicola": 7,
     "14_Bacterial_Panicle_Blight_Burkholderia_glumae": 8,
     "16_Viral_Rice_Tungro_Virus_RTBV_RTSV": 9,
-    "30_Nutrient_Potassium_Deficiency": 10,
-    "49_Fungal_Leaf_Scald_Microdochium_oryzae": 11,
-    "50_Pest_Dead_Heart_Stem_Borer": 12,
-    "51_Fungal_Downy_Mildew_Sclerophthora_macrospora": 13,
-    "52_Pest_Rice_Hispa_Dicladispa_armigera": 14,
-    "99_Invalid_Non_Plant": 15
+    "28_Nutrient_Nitrogen_Deficiency": 10,
+    "29_Nutrient_Phosphorus_Deficiency": 11,
+    "30_Nutrient_Potassium_Deficiency": 12,
+    "49_Fungal_Leaf_Scald_Microdochium_oryzae": 13,
+    "50_Pest_Dead_Heart_Stem_Borer": 14,
+    "51_Fungal_Downy_Mildew_Sclerophthora_macrospora": 15,
+    "52_Pest_Rice_Hispa_Dicladispa_armigera": 16,
+    "99_Invalid_Non_Plant": 17
   },
   "idx_to_class": {
     "0": "00_Healthy_Paddy",
@@ -51,11 +55,13 @@
     "7": "13_Bacterial_Leaf_Streak_Xanthomonas_oryzicola",
     "8": "14_Bacterial_Panicle_Blight_Burkholderia_glumae",
     "9": "16_Viral_Rice_Tungro_Virus_RTBV_RTSV",
-    "10": "30_Nutrient_Potassium_Deficiency",
-    "11": "49_Fungal_Leaf_Scald_Microdochium_oryzae",
-    "12": "50_Pest_Dead_Heart_Stem_Borer",
-    "13": "51_Fungal_Downy_Mildew_Sclerophthora_macrospora",
-    "14": "52_Pest_Rice_Hispa_Dicladispa_armigera",
-    "15": "99_Invalid_Non_Plant"
+    "10": "28_Nutrient_Nitrogen_Deficiency",
+    "11": "29_Nutrient_Phosphorus_Deficiency",
+    "12": "30_Nutrient_Potassium_Deficiency",
+    "13": "49_Fungal_Leaf_Scald_Microdochium_oryzae",
+    "14": "50_Pest_Dead_Heart_Stem_Borer",
+    "15": "51_Fungal_Downy_Mildew_Sclerophthora_macrospora",
+    "16": "52_Pest_Rice_Hispa_Dicladispa_armigera",
+    "17": "99_Invalid_Non_Plant"
   }
 }

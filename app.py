@@ -703,18 +703,31 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
 
         valid_keys = ", ".join(k for k in KNOWLEDGE_BASE.keys() if k not in ("uncertain",))
         prompt = (
-            "You are an expert Indian ICAR/CIBRC agricultural plant pathologist and soil agronomist for rice/paddy (Oryza sativa). "
+            "You are an expert Indian ICAR/IRRI Rice Doctor plant pathologist AND soil nutrient agronomist for rice/paddy (Oryza sativa). "
             "Carefully inspect this image regardless of lighting (daylight, shade, dusk, night flash), angle, or growth stage (seedling to grain filling). "
-            "The image may show: "
-            "(1) A healthy paddy leaf, "
-            "(2) A non-plant / invalid object (face, skin, room, desk, wall, screen, food, etc.), "
-            "(3) ONE OR MULTIPLE simultaneous paddy diseases (fungal, bacterial, viral, phytoplasma, nematode, pest damage like dead heart/hispa, leaf scald, downy mildew), "
-            "(4) ONE OR MULTIPLE nutrient deficiency or soil toxicity disorders (N, P, K, S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si, Fe toxicity, H2S Akiochi, Al toxicity, Mn toxicity, B toxicity, Salinity). "
+            "First, distinguish **NUTRIENT DEFICIENCY / SOIL TOXICITY** vs **PATHOGEN INFECTION / PEST** using the IRRI Rice Knowledge Bank rubric:\n"
+            "• Nitrogen (N) deficiency (`nitrogen_deficiency`): Uniform pale green to lemon-yellow chlorosis starting on OLDER/lower leaves or whole canopy, stunted narrow erect leaves, NO discrete fungal spots.\n"
+            "• Phosphorus (P) deficiency (`phosphorus_deficiency`): Dark/dirty green, narrow, erect leaves, thin stems, poor tillering, sometimes reddish-purple tint or brown drying from tips on older leaves WITHOUT wavy yellow bacterial ooze borders.\n"
+            "• Potassium (K) deficiency (`potassium_deficiency`): Dark green leaves with yellowish-brown to rusty MARGINAL SCORCHING / tip-edge drying starting on older leaves, brown specks between veins, weak droopy stems (distinguish from Bacterial Leaf Streak which shows translucent water-soaked interveinal streaks).\n"
+            "• Sulfur (S) deficiency (`sulfur_deficiency`): Uniform pale yellow chlorosis on YOUNGER/upper leaves first (unlike Tungro which shows patchy orange-yellow discoloration with stunting & leafhopper field pattern).\n"
+            "• Calcium (Ca) deficiency (`calcium_deficiency`): Whitened, rolled, hooked, or necrotic tips of YOUNGEST leaves.\n"
+            "• Magnesium (Mg) deficiency (`magnesium_deficiency`): Orange-yellow interveinal chlorosis (green 'string of beads' stripes) on OLDER leaves.\n"
+            "• Zinc (Zn) deficiency / Khaira (`zinc_deficiency`): Dusty reddish-brown spots/patches on lower-middle leaves WITH bleached white midrib near the leaf base, stunted plants.\n"
+            "• Iron (Fe) deficiency (`iron_deficiency`): Sharp interveinal yellowing turning papery WHITE on YOUNGEST emerging leaves.\n"
+            "• Boron (B) deficiency (`boron_deficiency`): White rolled young leaf tips, deformed leaves, or empty chaffy panicles.\n"
+            "• Manganese (Mn) deficiency (`manganese_deficiency`): Interveinal necrotic dark brown streaks, soft droopy leaves.\n"
+            "• Iron (Fe) toxicity / Bronzing (`iron_toxicity`): Tiny orange-brown to purplish-brown specks starting at tips of lower leaves merging into uniform leaf BRONZING (unlike Brown Spot which forms distinct oval dark-brown lesions WITH yellow halos).\n"
+            "• Salinity / Sodium toxicity (`salinity_toxicity`): White dry rolled leaf tips, patchy scorched drying of older plants in standing/saline water, stunted pale leaves.\n"
+            "• Hydrogen Sulfide / Akiochi (`sulfide_toxicity`): Black rotting roots (distinct from foliar salt drying!) and severe brown spotting in poorly drained soil.\n"
+            "• Pathogens/Pests: Rice Blast (diamond/spindle grey-white center lesions with brown border), Brown Spot (distinct oval dark-brown spots with yellow halo), Bacterial Leaf Blight (wavy straw-yellow water-soaked marginal blight), Bacterial Leaf Streak (translucent water-soaked narrow interveinal streaks), Rice Tungro (bright yellow-orange stunting in patches), Sheath Blight (irregular grey-green water-soaked bands on sheath near waterline).\n"
+            "• Key Lookalike Tie-Breakers: (a) BLB vs Potassium def: BLB has wavy straw-yellow/translucent water-soaked edges advancing down ONE side/vein with bacterial ooze; K def has symmetrical rusty-brown marginal scorching/dry tips on dark-green older leaves. (b) Tungro vs Nitrogen/Sulfur def: Tungro has vivid patchy yellow-orange mottling + stunting/interveinal twisting in isolated field patches; N def is uniform pale lemon-yellow across older leaves; S def is uniform pale yellow on youngest upper leaves. (c) Brown Spot vs Fe toxicity: Brown Spot forms distinct oval dark-brown spots WITH yellow halos; Fe toxicity shows tiny pinpoint rust-brown specks merging into diffuse orange-bronze blades.\n"
             f"Valid canonical disease_key values: {valid_keys}. "
+            "Weigh pathogen vs nutrient evidence objectively—do not bias toward either group. "
             "Be HONEST with confidence (0-100): if blurry, dark, or uncertain, give lower confidence (<70). Do NOT inflate confidence. "
             "Respond ONLY in valid JSON with these exact keys: "
             "is_paddy_crop (boolean), "
             "health_status ('healthy' | 'infected' | 'nutrient_deficiency' | 'toxicity_stress' | 'multi_issue' | 'invalid_specimen'), "
+            "primary_category ('nutrient_deficiency' | 'soil_toxicity' | 'fungal' | 'bacterial' | 'viral' | 'pest' | 'healthy' | 'invalid'), "
             "growth_stage (string: 'seedling' | 'tillering' | 'booting' | 'flowering' | 'grain_filling' | 'unknown'), "
             "disease_key (string: primary canonical key), "
             "disease_name_en (string), disease_name_te (string in Telugu script), disease_name_kn (string in Kannada script), "
@@ -1409,12 +1422,11 @@ def main():
         st.markdown("---")
         st.markdown("### 🌾 Model Coverage (BETA)")
         st.caption(
-            "• **Offline Local AI (16 verified real-field classes):** Healthy, Rice Blast, Brown Spot, Sheath Blight, "
+            "• **Offline Local AI (18 verified real-field classes):** Healthy, Rice Blast, Brown Spot, Sheath Blight, "
             "Narrow Brown Spot, Leaf Smut, BLB, Bacterial Leaf Streak, Bacterial Panicle Blight, Rice Tungro, "
-            "Potassium Deficiency, Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa + Non-Plant Guard\n"
-            "• **Online Gemini API & Beta Feedback (All 54 classes):** Rare viral/nematode diseases, "
-            "Nitrogen/Phosphorus/Micronutrient deficiencies & soil toxicities\n"
-            "• **Note:** Low-sample / non-leaf internet images were purged from Offline AI to prevent false detections."
+            "**Nitrogen / Phosphorus / Potassium Deficiencies**, Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa + Non-Plant Guard\n"
+            "• **Online Gemini API & Beta Feedback (All 54 classes):** Secondary/Micronutrient deficiencies (S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si), "
+            "soil toxicities (Fe, H₂S, Al, Mn, B, Salinity), and rare viral/nematode diseases — enhanced with the IRRI differential symptom rubric."
         )
         st.markdown("---")
         render_feedback_sidebar_summary(on_model_updated=load_pytorch_model.clear)

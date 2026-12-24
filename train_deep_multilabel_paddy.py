@@ -60,7 +60,7 @@ MAX_TRAIN_PER_CLASS = 650
 P1_HEAD_EPOCHS = 24
 P2_FINETUNE_EPOCHS = 6
 P2_SAMPLES_PER_EPOCH = 3200
-CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_16cls_cache.pt"
+CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_18cls_cache.pt"
 
 
 class AgronomicLightingTransform:
@@ -578,8 +578,8 @@ def main():
         history.append({"phase": 1, "epoch": ep, "train_loss": round(tot / len(tr_f_both), 4), **{k: v for k, v in ev.items() if k not in ("per_cls", "preds")}})
 
     model.load_state_dict(best_state)
-    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_16cls.pth")
-    print(f"  Phase 1 best cached to scratch/p1_best_16cls.pth! sel_score={best_score:.2f}", flush=True)
+    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_18cls.pth")
+    print(f"  Phase 1 best cached to scratch/p1_best_18cls.pth! sel_score={best_score:.2f}", flush=True)
 
     # ---------------- PHASE 2: FULL END-TO-END BN-FROZEN FINE-TUNING (features[5:]) ----------------
     print(f"\n--- Phase 2: End-to-End BN-Frozen Fine-Tuning features[5:] ({P2_FINETUNE_EPOCHS} epochs x {P2_SAMPLES_PER_EPOCH} samples) ---", flush=True)
