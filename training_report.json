@@ -6,39 +6,44 @@
   "dual_head_multilabel": true,
   "temperature_calibration": 0.8,
   "total_classes": 18,
-  "total_train_samples": 9638,
-  "total_unseen_val_samples": 1414,
-  "verified_val_top1_percent": 90.59,
-  "verified_val_top3_percent": 97.38,
-  "verified_val_macro_f1_percent": 90.7,
-  "avg_calibrated_confidence_percent": 91.01,
-  "night_glare_blur_stress_top1_percent": 78.85,
-  "night_glare_blur_stress_top3_percent": 93.85,
+  "total_train_samples": 11870,
+  "total_unseen_val_samples": 1446,
+  "verified_val_top1_percent": 88.45,
+  "verified_val_top3_percent": 97.58,
+  "verified_val_macro_f1_percent": 88.96,
+  "avg_calibrated_confidence_percent": 89.01,
+  "night_glare_blur_stress_top1_percent": 72.13,
+  "night_glare_blur_stress_top3_percent": 89.35,
   "multi_issue_composite_eval": {
-    "pairs_tested": 109,
-    "both_detected_in_top4_percent": 44.04,
-    "at_least_one_in_top4_percent": 94.5
+    "pairs_tested": 113,
+    "both_detected_in_top4_percent": 46.02,
+    "at_least_one_in_top4_percent": 91.15
   },
   "per_source_unseen_accuracy": {
     "agmlbd": {
-      "correct": 96,
-      "total": 119,
-      "accuracy": 80.67
+      "correct": 92,
+      "total": 116,
+      "accuracy": 79.31
     },
     "agmlin": {
-      "correct": 125,
-      "total": 128,
-      "accuracy": 97.66
+      "correct": 50,
+      "total": 56,
+      "accuracy": 89.29
     },
     "agmlin2": {
-      "correct": 51,
-      "total": 52,
-      "accuracy": 98.08
+      "correct": 35,
+      "total": 36,
+      "accuracy": 97.22
     },
     "dhan": {
-      "correct": 67,
-      "total": 89,
-      "accuracy": 75.28
+      "correct": 54,
+      "total": 69,
+      "accuracy": 78.26
+    },
+    "dhan0": {
+      "correct": 29,
+      "total": 32,
+      "accuracy": 90.62
     },
     "hfnp": {
       "correct": 8,
@@ -51,442 +56,519 @@
       "accuracy": 0.0
     },
     "pdoc": {
-      "correct": 289,
-      "total": 320,
-      "accuracy": 90.31
+      "correct": 282,
+      "total": 315,
+      "accuracy": 89.52
     },
     "pdoc2": {
-      "correct": 167,
-      "total": 190,
-      "accuracy": 87.89
+      "correct": 157,
+      "total": 188,
+      "accuracy": 83.51
+    },
+    "pdoc3": {
+      "correct": 119,
+      "total": 135,
+      "accuracy": 88.15
     },
     "rld": {
-      "correct": 63,
+      "correct": 64,
       "total": 64,
-      "accuracy": 98.44
+      "accuracy": 100.0
     },
     "rld0": {
-      "correct": 63,
+      "correct": 62,
       "total": 66,
-      "accuracy": 95.45
+      "accuracy": 93.94
     },
     "rld1": {
-      "correct": 60,
+      "correct": 53,
       "total": 65,
-      "accuracy": 92.31
+      "accuracy": 81.54
     },
     "ti": {
+      "correct": 31,
+      "total": 32,
+      "accuracy": 96.88
+    },
+    "ti2": {
+      "correct": 13,
+      "total": 13,
+      "accuracy": 100.0
+    },
+    "ti3": {
       "correct": 32,
       "total": 32,
       "accuracy": 100.0
     },
-    "ti2": {
-      "correct": 12,
-      "total": 13,
-      "accuracy": 92.31
-    },
     "uci": {
-      "correct": 16,
+      "correct": 17,
       "total": 18,
-      "accuracy": 88.89
+      "accuracy": 94.44
     },
     "vn": {
-      "correct": 93,
-      "total": 96,
-      "accuracy": 96.88
+      "correct": 53,
+      "total": 54,
+      "accuracy": 98.15
     },
     "vndis2": {
-      "correct": 55,
-      "total": 57,
-      "accuracy": 96.49
+      "correct": 17,
+      "total": 18,
+      "accuracy": 94.44
+    },
+    "vndis3": {
+      "correct": 32,
+      "total": 32,
+      "accuracy": 100.0
     },
     "vnnpk": {
-      "correct": 84,
+      "correct": 79,
       "total": 96,
-      "accuracy": 87.5
+      "accuracy": 82.29
     }
   },
   "training_history": [
     {
       "phase": 1,
       "epoch": 1,
-      "train_loss": 1.4419,
-      "top1": 75.88,
-      "top3": 93.42,
-      "macro_f1": 77.04,
-      "avg_conf": 71.4,
-      "n_val": 1414
+      "train_loss": 1.5849,
+      "top1": 69.09,
+      "top3": 90.39,
+      "macro_f1": 73.47,
+      "avg_conf": 63.12,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 2,
-      "train_loss": 1.0955,
-      "top1": 79.28,
-      "top3": 94.84,
-      "macro_f1": 79.34,
-      "avg_conf": 76.55,
-      "n_val": 1414
+      "train_loss": 1.2058,
+      "top1": 71.72,
+      "top3": 93.29,
+      "macro_f1": 76.05,
+      "avg_conf": 71.23,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 3,
-      "train_loss": 0.9616,
-      "top1": 84.16,
-      "top3": 95.9,
-      "macro_f1": 84.36,
-      "avg_conf": 77.49,
-      "n_val": 1414
+      "train_loss": 1.0622,
+      "top1": 77.52,
+      "top3": 93.98,
+      "macro_f1": 78.44,
+      "avg_conf": 72.82,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 4,
-      "train_loss": 0.8879,
-      "top1": 83.52,
-      "top3": 97.1,
-      "macro_f1": 83.81,
-      "avg_conf": 80.45,
-      "n_val": 1414
+      "train_loss": 0.9641,
+      "top1": 80.01,
+      "top3": 94.47,
+      "macro_f1": 82.79,
+      "avg_conf": 73.29,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 5,
-      "train_loss": 0.8215,
-      "top1": 85.5,
-      "top3": 96.68,
-      "macro_f1": 85.98,
-      "avg_conf": 82.55,
-      "n_val": 1414
+      "train_loss": 0.8925,
+      "top1": 83.54,
+      "top3": 95.92,
+      "macro_f1": 85.54,
+      "avg_conf": 77.31,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 6,
-      "train_loss": 0.7786,
-      "top1": 86.07,
-      "top3": 97.24,
-      "macro_f1": 86.26,
-      "avg_conf": 82.72,
-      "n_val": 1414
+      "train_loss": 0.8335,
+      "top1": 83.54,
+      "top3": 96.27,
+      "macro_f1": 84.87,
+      "avg_conf": 79.09,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 7,
-      "train_loss": 0.751,
-      "top1": 88.05,
-      "top3": 97.38,
-      "macro_f1": 87.88,
-      "avg_conf": 83.57,
-      "n_val": 1414
+      "train_loss": 0.7897,
+      "top1": 84.92,
+      "top3": 96.47,
+      "macro_f1": 86.28,
+      "avg_conf": 80.38,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 8,
-      "train_loss": 0.7202,
-      "top1": 88.19,
-      "top3": 97.67,
-      "macro_f1": 88.21,
-      "avg_conf": 84.21,
-      "n_val": 1414
+      "train_loss": 0.747,
+      "top1": 85.34,
+      "top3": 96.33,
+      "macro_f1": 86.85,
+      "avg_conf": 80.79,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 9,
-      "train_loss": 0.6868,
-      "top1": 88.05,
-      "top3": 97.45,
-      "macro_f1": 88.64,
-      "avg_conf": 83.91,
-      "n_val": 1414
+      "train_loss": 0.7185,
+      "top1": 85.48,
+      "top3": 96.47,
+      "macro_f1": 86.7,
+      "avg_conf": 81.3,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 10,
-      "train_loss": 0.6605,
-      "top1": 89.53,
-      "top3": 97.17,
-      "macro_f1": 89.69,
-      "avg_conf": 85.24,
-      "n_val": 1414
+      "train_loss": 0.6915,
+      "top1": 85.82,
+      "top3": 96.89,
+      "macro_f1": 87.31,
+      "avg_conf": 81.62,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 11,
-      "train_loss": 0.6396,
-      "top1": 88.68,
-      "top3": 97.03,
-      "macro_f1": 88.45,
-      "avg_conf": 84.93,
-      "n_val": 1414
+      "train_loss": 0.6698,
+      "top1": 87.21,
+      "top3": 97.1,
+      "macro_f1": 87.85,
+      "avg_conf": 82.03,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 12,
-      "train_loss": 0.6245,
-      "top1": 88.4,
-      "top3": 97.45,
-      "macro_f1": 88.29,
-      "avg_conf": 84.64,
-      "n_val": 1414
+      "train_loss": 0.6404,
+      "top1": 86.03,
+      "top3": 97.16,
+      "macro_f1": 86.51,
+      "avg_conf": 82.7,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 13,
-      "train_loss": 0.6082,
-      "top1": 88.61,
-      "top3": 97.03,
-      "macro_f1": 88.24,
-      "avg_conf": 84.95,
-      "n_val": 1414
+      "train_loss": 0.6258,
+      "top1": 86.79,
+      "top3": 97.16,
+      "macro_f1": 87.43,
+      "avg_conf": 83.49,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 14,
-      "train_loss": 0.5951,
-      "top1": 89.82,
-      "top3": 97.6,
-      "macro_f1": 90.07,
-      "avg_conf": 85.39,
-      "n_val": 1414
+      "train_loss": 0.6047,
+      "top1": 87.41,
+      "top3": 97.3,
+      "macro_f1": 88.29,
+      "avg_conf": 83.58,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 15,
-      "train_loss": 0.5862,
-      "top1": 89.6,
-      "top3": 97.45,
-      "macro_f1": 90.11,
-      "avg_conf": 85.52,
-      "n_val": 1414
+      "train_loss": 0.592,
+      "top1": 87.0,
+      "top3": 97.3,
+      "macro_f1": 87.69,
+      "avg_conf": 83.58,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 16,
-      "train_loss": 0.5751,
-      "top1": 89.82,
-      "top3": 97.24,
-      "macro_f1": 90.28,
-      "avg_conf": 85.58,
-      "n_val": 1414
+      "train_loss": 0.5836,
+      "top1": 87.69,
+      "top3": 97.3,
+      "macro_f1": 87.86,
+      "avg_conf": 83.13,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 17,
-      "train_loss": 0.568,
-      "top1": 89.89,
-      "top3": 97.45,
-      "macro_f1": 90.01,
-      "avg_conf": 85.3,
-      "n_val": 1414
+      "train_loss": 0.5728,
+      "top1": 88.04,
+      "top3": 97.58,
+      "macro_f1": 88.14,
+      "avg_conf": 83.5,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 18,
-      "train_loss": 0.564,
-      "top1": 89.96,
-      "top3": 97.52,
-      "macro_f1": 89.76,
-      "avg_conf": 85.55,
-      "n_val": 1414
+      "train_loss": 0.5598,
+      "top1": 88.04,
+      "top3": 97.51,
+      "macro_f1": 88.1,
+      "avg_conf": 84.0,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 19,
-      "train_loss": 0.5519,
-      "top1": 90.59,
-      "top3": 97.52,
-      "macro_f1": 90.43,
-      "avg_conf": 85.86,
-      "n_val": 1414
+      "train_loss": 0.5531,
+      "top1": 88.38,
+      "top3": 97.65,
+      "macro_f1": 88.51,
+      "avg_conf": 83.59,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 20,
-      "train_loss": 0.5501,
-      "top1": 90.17,
-      "top3": 97.6,
-      "macro_f1": 90.49,
-      "avg_conf": 86.04,
-      "n_val": 1414
+      "train_loss": 0.5465,
+      "top1": 87.69,
+      "top3": 97.86,
+      "macro_f1": 87.95,
+      "avg_conf": 83.66,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 21,
-      "train_loss": 0.5421,
-      "top1": 90.59,
-      "top3": 97.38,
-      "macro_f1": 90.7,
-      "avg_conf": 86.1,
-      "n_val": 1414
+      "train_loss": 0.5404,
+      "top1": 88.04,
+      "top3": 97.37,
+      "macro_f1": 88.01,
+      "avg_conf": 83.72,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 22,
-      "train_loss": 0.5421,
-      "top1": 90.31,
-      "top3": 97.6,
-      "macro_f1": 90.6,
-      "avg_conf": 86.2,
-      "n_val": 1414
+      "train_loss": 0.5322,
+      "top1": 88.24,
+      "top3": 97.51,
+      "macro_f1": 88.26,
+      "avg_conf": 83.05,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 23,
-      "train_loss": 0.5409,
-      "top1": 90.38,
-      "top3": 97.38,
-      "macro_f1": 90.44,
-      "avg_conf": 86.05,
-      "n_val": 1414
+      "train_loss": 0.5319,
+      "top1": 88.59,
+      "top3": 97.86,
+      "macro_f1": 88.63,
+      "avg_conf": 83.78,
+      "n_val": 1446
     },
     {
       "phase": 1,
       "epoch": 24,
-      "train_loss": 0.5382,
-      "top1": 90.31,
-      "top3": 97.38,
-      "macro_f1": 90.44,
-      "avg_conf": 86.08,
-      "n_val": 1414
+      "train_loss": 0.5261,
+      "top1": 88.66,
+      "top3": 97.86,
+      "macro_f1": 88.64,
+      "avg_conf": 83.65,
+      "n_val": 1446
+    },
+    {
+      "phase": 1,
+      "epoch": 25,
+      "train_loss": 0.5209,
+      "top1": 88.45,
+      "top3": 97.72,
+      "macro_f1": 88.36,
+      "avg_conf": 83.7,
+      "n_val": 1446
+    },
+    {
+      "phase": 1,
+      "epoch": 26,
+      "train_loss": 0.5198,
+      "top1": 88.17,
+      "top3": 97.51,
+      "macro_f1": 88.14,
+      "avg_conf": 83.63,
+      "n_val": 1446
+    },
+    {
+      "phase": 1,
+      "epoch": 27,
+      "train_loss": 0.5163,
+      "top1": 88.52,
+      "top3": 97.44,
+      "macro_f1": 88.58,
+      "avg_conf": 83.52,
+      "n_val": 1446
+    },
+    {
+      "phase": 1,
+      "epoch": 28,
+      "train_loss": 0.5135,
+      "top1": 88.38,
+      "top3": 97.51,
+      "macro_f1": 88.79,
+      "avg_conf": 83.49,
+      "n_val": 1446
+    },
+    {
+      "phase": 1,
+      "epoch": 29,
+      "train_loss": 0.5153,
+      "top1": 88.66,
+      "top3": 97.86,
+      "macro_f1": 88.62,
+      "avg_conf": 83.53,
+      "n_val": 1446
+    },
+    {
+      "phase": 1,
+      "epoch": 30,
+      "train_loss": 0.5122,
+      "top1": 88.45,
+      "top3": 97.58,
+      "macro_f1": 88.96,
+      "avg_conf": 83.7,
+      "n_val": 1446
     },
     {
       "phase": 2,
       "epoch": 1,
-      "train_loss": 1.0724,
-      "top1": 88.19,
-      "top3": 97.74,
-      "macro_f1": 87.55,
-      "avg_conf": 79.36,
-      "n_val": 1414
+      "train_loss": 1.2106,
+      "top1": 84.65,
+      "top3": 95.71,
+      "macro_f1": 86.03,
+      "avg_conf": 77.7,
+      "n_val": 1446
     },
     {
       "phase": 2,
       "epoch": 2,
-      "train_loss": 0.9382,
-      "top1": 89.04,
-      "top3": 97.74,
-      "macro_f1": 88.2,
-      "avg_conf": 83.16,
-      "n_val": 1414
+      "train_loss": 1.0683,
+      "top1": 85.75,
+      "top3": 97.44,
+      "macro_f1": 87.15,
+      "avg_conf": 79.93,
+      "n_val": 1446
     },
     {
       "phase": 2,
       "epoch": 3,
-      "train_loss": 0.8804,
-      "top1": 88.47,
-      "top3": 97.81,
-      "macro_f1": 86.77,
-      "avg_conf": 83.73,
-      "n_val": 1414
+      "train_loss": 0.9833,
+      "top1": 85.06,
+      "top3": 97.16,
+      "macro_f1": 86.74,
+      "avg_conf": 81.12,
+      "n_val": 1446
     },
     {
       "phase": 2,
       "epoch": 4,
-      "train_loss": 0.8362,
-      "top1": 89.25,
-      "top3": 97.95,
-      "macro_f1": 88.53,
-      "avg_conf": 85.76,
-      "n_val": 1414
+      "train_loss": 0.9263,
+      "top1": 86.65,
+      "top3": 97.65,
+      "macro_f1": 88.02,
+      "avg_conf": 80.68,
+      "n_val": 1446
     },
     {
       "phase": 2,
       "epoch": 5,
-      "train_loss": 0.7985,
-      "top1": 89.67,
-      "top3": 97.81,
-      "macro_f1": 89.41,
-      "avg_conf": 85.34,
-      "n_val": 1414
+      "train_loss": 0.8649,
+      "top1": 87.21,
+      "top3": 97.3,
+      "macro_f1": 88.34,
+      "avg_conf": 82.09,
+      "n_val": 1446
     },
     {
       "phase": 2,
       "epoch": 6,
-      "train_loss": 0.7546,
-      "top1": 90.31,
-      "top3": 97.81,
-      "macro_f1": 89.87,
-      "avg_conf": 86.61,
-      "n_val": 1414
+      "train_loss": 0.8881,
+      "top1": 87.9,
+      "top3": 97.93,
+      "macro_f1": 88.59,
+      "avg_conf": 82.56,
+      "n_val": 1446
     }
   ],
   "class_statistics": {
     "00_Healthy_Paddy": {
-      "total_unique": 1192,
-      "train": 820,
-      "val": 100,
+      "total_unique": 1114,
+      "train": 1000,
+      "val": 99,
       "sources": {
-        "agmlbd": 102,
-        "pdoc": 320,
-        "pdoc2": 120,
-        "rld": 645,
+        "agmlbd": 101,
+        "pdoc": 276,
+        "pdoc2": 115,
+        "rld": 617,
         "rld1": 5
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 97,
-      "val_accuracy": 97.0,
-      "val_f1": 93.27
+      "val_correct": 86,
+      "val_accuracy": 86.87,
+      "val_f1": 88.66
     },
     "01_Fungal_Rice_Blast_Magnaporthe_oryzae": {
-      "total_unique": 1720,
-      "train": 820,
-      "val": 181,
+      "total_unique": 1428,
+      "train": 1000,
+      "val": 150,
       "sources": {
         "agmlbd": 133,
-        "agmlin": 250,
-        "agmlin2": 80,
-        "dhan": 198,
-        "pdoc": 320,
-        "pdoc2": 120,
-        "rld0": 619
+        "agmlin": 68,
+        "agmlin2": 58,
+        "dhan": 164,
+        "pdoc": 283,
+        "pdoc2": 116,
+        "rld0": 606
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 147,
-      "val_accuracy": 81.22,
-      "val_f1": 84.73
+      "val_correct": 115,
+      "val_accuracy": 76.67,
+      "val_f1": 80.42
     },
     "02_Fungal_Brown_Spot_Bipolaris_oryzae": {
-      "total_unique": 1625,
-      "train": 820,
-      "val": 163,
+      "total_unique": 1354,
+      "train": 1000,
+      "val": 140,
       "sources": {
-        "agmlbd": 182,
-        "agmlin": 246,
-        "agmlin2": 80,
-        "pdoc": 320,
-        "pdoc2": 120,
-        "rld1": 637,
+        "agmlbd": 176,
+        "agmlin": 93,
+        "agmlin2": 53,
+        "pdoc": 252,
+        "pdoc2": 118,
+        "rld1": 622,
         "uci": 40
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 149,
-      "val_accuracy": 91.41,
-      "val_f1": 90.03
+      "val_correct": 108,
+      "val_accuracy": 77.14,
+      "val_f1": 81.82
     },
     "03_Fungal_Sheath_Blight_Rhizoctonia_solani": {
-      "total_unique": 721,
-      "train": 674,
-      "val": 47,
+      "total_unique": 819,
+      "train": 755,
+      "val": 64,
       "sources": {
-        "dhan": 93,
-        "rld0": 628
+        "dhan": 72,
+        "dhan0": 128,
+        "rld0": 619
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 44,
-      "val_accuracy": 93.62,
-      "val_f1": 89.8
+      "val_correct": 60,
+      "val_accuracy": 93.75,
+      "val_f1": 88.89
     },
     "08_Fungal_Narrow_Brown_Leaf_Spot_Cercospora_janseana": {
-      "total_unique": 630,
-      "train": 561,
-      "val": 69,
+      "total_unique": 567,
+      "train": 489,
+      "val": 78,
       "sources": {
         "agmlbd": 113,
-        "vn": 400,
-        "vndis2": 117
+        "vn": 152,
+        "vndis2": 24,
+        "vndis3": 278
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 65,
-      "val_accuracy": 94.2,
-      "val_f1": 94.89
+      "val_correct": 76,
+      "val_accuracy": 97.44,
+      "val_f1": 95.6
     },
     "09_Fungal_Leaf_Smut_Entyloma_oryzae": {
       "total_unique": 40,
@@ -498,181 +580,189 @@
       "split_type": "source_stratified_heldout",
       "val_correct": 6,
       "val_accuracy": 100.0,
-      "val_f1": 85.71
+      "val_f1": 92.31
     },
     "12_Bacterial_Leaf_Blight_Xanthomonas_oryzae": {
-      "total_unique": 1878,
-      "train": 820,
-      "val": 205,
+      "total_unique": 1394,
+      "train": 1000,
+      "val": 154,
       "sources": {
-        "agmlbd": 111,
-        "agmlin": 252,
-        "agmlin2": 80,
-        "pdoc": 320,
-        "pdoc2": 120,
+        "agmlbd": 103,
+        "agmlin": 60,
+        "agmlin2": 48,
+        "pdoc": 215,
+        "pdoc2": 118,
         "rld0": 11,
-        "rld1": 625,
-        "uci": 40,
-        "vn": 200,
-        "vndis2": 119
+        "rld1": 621,
+        "uci": 39,
+        "vn": 129,
+        "vndis2": 50
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 186,
-      "val_accuracy": 90.73,
-      "val_f1": 92.77
+      "val_correct": 134,
+      "val_accuracy": 87.01,
+      "val_f1": 90.85
     },
     "13_Bacterial_Leaf_Streak_Xanthomonas_oryzicola": {
-      "total_unique": 440,
-      "train": 389,
+      "total_unique": 316,
+      "train": 265,
       "val": 51,
       "sources": {
-        "pdoc": 320,
-        "pdoc2": 120
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 51,
-      "val_accuracy": 100.0,
-      "val_f1": 97.14
-    },
-    "14_Bacterial_Panicle_Blight_Burkholderia_glumae": {
-      "total_unique": 440,
-      "train": 389,
-      "val": 51,
-      "sources": {
-        "pdoc": 320,
-        "pdoc2": 120
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 51,
-      "val_accuracy": 100.0,
-      "val_f1": 99.03
-    },
-    "16_Viral_Rice_Tungro_Virus_RTBV_RTSV": {
-      "total_unique": 893,
-      "train": 778,
-      "val": 115,
-      "sources": {
-        "agmlin": 254,
-        "agmlin2": 80,
-        "dhan": 119,
-        "pdoc": 320,
-        "pdoc2": 120
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 102,
-      "val_accuracy": 88.7,
-      "val_f1": 87.93
-    },
-    "28_Nutrient_Nitrogen_Deficiency": {
-      "total_unique": 504,
-      "train": 472,
-      "val": 32,
-      "sources": {
-        "irrinut": 2,
-        "vnnpk": 440,
-        "train_only_aspect": 62
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 30,
-      "val_accuracy": 93.75,
-      "val_f1": 93.75
-    },
-    "29_Nutrient_Phosphorus_Deficiency": {
-      "total_unique": 394,
-      "train": 362,
-      "val": 32,
-      "sources": {
-        "irrinut": 4,
-        "vnnpk": 333,
-        "train_only_aspect": 57
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 31,
-      "val_accuracy": 96.88,
-      "val_f1": 88.57
-    },
-    "30_Nutrient_Potassium_Deficiency": {
-      "total_unique": 429,
-      "train": 396,
-      "val": 33,
-      "sources": {
-        "irrinut": 5,
-        "vnnpk": 383,
-        "train_only_aspect": 41
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 23,
-      "val_accuracy": 69.7,
-      "val_f1": 79.31
-    },
-    "49_Fungal_Leaf_Scald_Microdochium_oryzae": {
-      "total_unique": 1197,
-      "train": 820,
-      "val": 123,
-      "sources": {
-        "agmlbd": 107,
-        "dhan": 143,
-        "rld": 628,
-        "vn": 200,
-        "vndis2": 119
-      },
-      "split_type": "source_stratified_heldout",
-      "val_correct": 108,
-      "val_accuracy": 87.8,
-      "val_f1": 88.89
-    },
-    "50_Pest_Dead_Heart_Stem_Borer": {
-      "total_unique": 440,
-      "train": 389,
-      "val": 51,
-      "sources": {
-        "pdoc": 320,
-        "pdoc2": 120
+        "pdoc": 176,
+        "pdoc2": 110,
+        "pdoc3": 30
       },
       "split_type": "source_stratified_heldout",
       "val_correct": 49,
       "val_accuracy": 96.08,
-      "val_f1": 98.0
+      "val_f1": 96.08
+    },
+    "14_Bacterial_Panicle_Blight_Burkholderia_glumae": {
+      "total_unique": 325,
+      "train": 273,
+      "val": 52,
+      "sources": {
+        "pdoc": 195,
+        "pdoc2": 117,
+        "pdoc3": 13
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 51,
+      "val_accuracy": 98.08,
+      "val_f1": 98.08
+    },
+    "16_Viral_Rice_Tungro_Virus_RTBV_RTSV": {
+      "total_unique": 949,
+      "train": 810,
+      "val": 139,
+      "sources": {
+        "agmlin": 127,
+        "agmlin2": 66,
+        "dhan": 84,
+        "dhan0": 75,
+        "pdoc": 273,
+        "pdoc2": 119,
+        "pdoc3": 205
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 120,
+      "val_accuracy": 86.33,
+      "val_f1": 87.27
+    },
+    "28_Nutrient_Nitrogen_Deficiency": {
+      "total_unique": 360,
+      "train": 328,
+      "val": 32,
+      "sources": {
+        "irrinut": 2,
+        "vnnpk": 300,
+        "train_only_aspect": 58
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 25,
+      "val_accuracy": 78.12,
+      "val_f1": 87.72
+    },
+    "29_Nutrient_Phosphorus_Deficiency": {
+      "total_unique": 339,
+      "train": 307,
+      "val": 32,
+      "sources": {
+        "irrinut": 4,
+        "vnnpk": 286,
+        "train_only_aspect": 49
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 29,
+      "val_accuracy": 90.62,
+      "val_f1": 84.06
+    },
+    "30_Nutrient_Potassium_Deficiency": {
+      "total_unique": 359,
+      "train": 326,
+      "val": 33,
+      "sources": {
+        "irrinut": 5,
+        "vnnpk": 319,
+        "train_only_aspect": 35
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 25,
+      "val_accuracy": 75.76,
+      "val_f1": 75.76
+    },
+    "49_Fungal_Leaf_Scald_Microdochium_oryzae": {
+      "total_unique": 914,
+      "train": 832,
+      "val": 82,
+      "sources": {
+        "agmlbd": 105,
+        "dhan": 111,
+        "rld": 606,
+        "vn": 57,
+        "vndis2": 35
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 73,
+      "val_accuracy": 89.02,
+      "val_f1": 87.95
+    },
+    "50_Pest_Dead_Heart_Stem_Borer": {
+      "total_unique": 1127,
+      "train": 1000,
+      "val": 83,
+      "sources": {
+        "pdoc": 271,
+        "pdoc2": 118,
+        "pdoc3": 738
+      },
+      "split_type": "source_stratified_heldout",
+      "val_correct": 83,
+      "val_accuracy": 100.0,
+      "val_f1": 98.81
     },
     "51_Fungal_Downy_Mildew_Sclerophthora_macrospora": {
-      "total_unique": 440,
-      "train": 389,
-      "val": 51,
+      "total_unique": 534,
+      "train": 451,
+      "val": 83,
       "sources": {
-        "pdoc": 320,
-        "pdoc2": 120
+        "pdoc": 218,
+        "pdoc2": 116,
+        "pdoc3": 200
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 48,
-      "val_accuracy": 94.12,
-      "val_f1": 84.96
+      "val_correct": 78,
+      "val_accuracy": 93.98,
+      "val_f1": 84.32
     },
     "52_Pest_Rice_Hispa_Dicladispa_armigera": {
-      "total_unique": 440,
-      "train": 389,
-      "val": 51,
+      "total_unique": 1138,
+      "train": 1000,
+      "val": 83,
       "sources": {
-        "pdoc": 320,
-        "pdoc2": 120
+        "pdoc": 283,
+        "pdoc2": 119,
+        "pdoc3": 736
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 42,
-      "val_accuracy": 82.35,
-      "val_f1": 84.85
+      "val_correct": 77,
+      "val_accuracy": 92.77,
+      "val_f1": 83.24
     },
     "99_Invalid_Non_Plant": {
-      "total_unique": 369,
-      "train": 316,
-      "val": 53,
+      "total_unique": 1174,
+      "train": 1000,
+      "val": 85,
       "sources": {
         "hfnp": 49,
-        "ti": 240,
-        "ti2": 80
+        "ti": 234,
+        "ti2": 80,
+        "ti3": 811
       },
       "split_type": "source_stratified_heldout",
-      "val_correct": 52,
-      "val_accuracy": 98.11,
-      "val_f1": 99.05
+      "val_correct": 84,
+      "val_accuracy": 98.82,
+      "val_f1": 99.41
     }
   },
   "checkpoint_size_mb": 18.14

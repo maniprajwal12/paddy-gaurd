@@ -56,12 +56,96 @@ ARCH = "efficientnet_b0"
 IMG_SIZE = 224
 BATCH_SIZE = 48
 MIN_CLASS_SAMPLES = 30
-MAX_TRAIN_PER_CLASS = 820
-P1_HEAD_EPOCHS = 24
+MAX_TRAIN_PER_CLASS = 1000
+TARGET_VIEWS_PER_CLASS = 1000
+P1_HEAD_EPOCHS = 30
 P2_FINETUNE_EPOCHS = 6
 P2_SAMPLES_PER_EPOCH = 3600
 TRAIN_ONLY_PREFIXES = ("vnnpk2_",)
-CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_18cls_v2_cache.pt"
+CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_18cls_1000pc_cache.pt"
+
+
+def build_situation_transform(situation: str):
+    """6 explicit real-world field situations for balanced 1,000-per-class training."""
+    if situation == "clean_daylight":
+        return get_eval_transform(IMG_SIZE)
+    if situation == "angle_flip_zoom":
+        return transforms.Compose([
+            transforms.RandomResizedCrop(IMG_SIZE, scale=(0.64, 1.0), ratio=(0.80, 1.25)),
+            transforms.RandomHorizontalFlip(p=0.6),
+            transforms.RandomVerticalFlip(p=0.18),
+            transforms.RandomAffine(degrees=26, translate=(0.06, 0.06), shear=6),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+        ])
+    if situation == "night_low_light":
+        def _night(img):
+            arr = np.array(img, dtype=np.float32)
+            h, w, _ = arr.shape
+            if random.random() < 0.5:
+                yy, xx = np.ogrid[:h, :w]
+                cy, cx = h * random.uniform(0.32, 0.68), w * random.uniform(0.32, 0.68)
+                dist = np.sqrt(((xx - cx) / max(w * 0.55, 1.0)) ** 2 + ((yy - cy) / max(h * 0.55, 1.0)) ** 2)
+                mask = np.clip(1.25 - 0.88 * (dist ** 1.6), 0.20, 1.30)[:, :, None]
+                arr = np.clip(arr * mask + np.random.normal(0, random.uniform(2.0, 6.0), arr.shape), 0, 255)
+            else:
+                gamma = random.uniform(1.35, 2.05)
+                arr = np.clip(255.0 * ((np.clip(arr, 0, 255) / 255.0) ** gamma) + np.random.normal(0, random.uniform(2.0, 5.5), arr.shape), 0, 255)
+            out = Image.fromarray(arr.astype(np.uint8))
+            if random.random() < 0.78:
+                out, _ = enhance_low_light(out)
+            return out
+        return transforms.Compose([
+            transforms.RandomResizedCrop(IMG_SIZE, scale=(0.68, 1.0), ratio=(0.82, 1.22)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.Lambda(_night),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+        ])
+    if situation == "harsh_midday_glare":
+        def _glare(img):
+            arr = np.array(img, dtype=np.float32)
+            arr = np.clip(arr * random.uniform(1.14, 1.36) + random.uniform(6.0, 20.0), 0, 255)
+            return Image.fromarray(arr.astype(np.uint8))
+        return transforms.Compose([
+            transforms.RandomResizedCrop(IMG_SIZE, scale=(0.66, 1.0), ratio=(0.82, 1.22)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.Lambda(_glare),
+            transforms.ColorJitter(contrast=0.10, saturation=0.10),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+        ])
+    if situation == "shade_overcast_blur":
+        def _shade(img):
+            arr = np.array(img, dtype=np.float32)
+            arr *= random.uniform(0.68, 0.88)
+            arr[:, :, 2] = np.clip(arr[:, :, 2] * 1.07, 0, 255)
+            return Image.fromarray(arr.astype(np.uint8))
+        return transforms.Compose([
+            transforms.RandomResizedCrop(IMG_SIZE, scale=(0.65, 1.0), ratio=(0.80, 1.25)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.Lambda(_shade),
+            FastFieldBlur(prob=0.55),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+        ])
+    # wide_aspect_color (dusk/regional camera white-balance/occlusion/crop)
+    def _dusk(img):
+        arr = np.array(img, dtype=np.float32)
+        arr *= random.uniform(0.78, 0.98)
+        arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.09, 0, 255)
+        arr[:, :, 2] *= 0.90
+        return Image.fromarray(arr.astype(np.uint8))
+    return transforms.Compose([
+        transforms.RandomResizedCrop(IMG_SIZE, scale=(0.56, 0.98), ratio=(0.76, 1.30)),
+        transforms.RandomHorizontalFlip(p=0.5),
+        transforms.RandomAffine(degrees=18, translate=(0.05, 0.05), shear=6),
+        transforms.Lambda(_dusk),
+        transforms.ColorJitter(brightness=0.09, contrast=0.09, saturation=0.12, hue=0.014),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+        transforms.RandomErasing(p=0.14, scale=(0.02, 0.09)),
+    ])
 
 
 class AgronomicLightingTransform:
@@ -179,12 +263,23 @@ def make_composite_pil(img_a: Image.Image, img_b: Image.Image) -> Image.Image:
     return Image.fromarray(np.clip(arr_a * (1.0 - alpha) + arr_b * alpha, 0, 255).astype(np.uint8))
 
 
-def _orient_hashes(im: Image.Image):
-    base = im.convert("L").resize((16, 16))
-    return [
-        hashlib.md5(v.tobytes()).hexdigest()
-        for v in (base, ImageOps.mirror(base), base.rotate(180), ImageOps.mirror(base.rotate(180)))
-    ]
+def _dhash64_orient_min(im: Image.Image) -> int:
+    """64-bit orientation-invariant difference hash (9x8 grayscale) catches re-encoded JPEGs."""
+    g = im.convert("L").resize((9, 8), Image.Resampling.BILINEAR)
+    best = None
+    for v in (g, ImageOps.mirror(g), g.rotate(180), ImageOps.mirror(g.rotate(180))):
+        a = np.asarray(v, dtype=np.int16)
+        bits = (a[:, 1:] > a[:, :-1]).flatten()
+        val = 0
+        for b in bits:
+            val = (val << 1) | int(b)
+        if best is None or val < best:
+            best = val
+    return best
+
+
+def _dhash_bands(h: int):
+    return ((0, (h >> 48) & 0xFFFF), (1, (h >> 32) & 0xFFFF), (2, (h >> 16) & 0xFFFF), (3, h & 0xFFFF))
 
 
 def load_and_split_dataset(data_dir: str):
@@ -193,9 +288,20 @@ def load_and_split_dataset(data_dir: str):
         if os.path.isdir(os.path.join(data_dir, d))
         and any(f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) for f in os.listdir(os.path.join(data_dir, d)))
     ])
-    seen_md5, seen_ph = set(), set()
+    seen_md5, buckets = set(), {}
     by_class_raw = defaultdict(list)
     dupes = 0
+
+    def _is_near_dupe(h: int) -> bool:
+        checked = set()
+        for bk in _dhash_bands(h):
+            for eh in buckets.get(bk, ()):
+                if eh in checked:
+                    continue
+                checked.add(eh)
+                if (h ^ eh).bit_count() <= 3:
+                    return True
+        return False
 
     for c in raw_dirs:
         p = os.path.join(data_dir, c)
@@ -210,13 +316,13 @@ def load_and_split_dataset(data_dir: str):
                     dupes += 1
                     continue
                 im = Image.open(io.BytesIO(raw)).convert("RGB")
-                ohs = _orient_hashes(im)
-                if any(h in seen_ph for h in ohs):
+                dh = _dhash64_orient_min(im)
+                if _is_near_dupe(dh):
                     dupes += 1
                     continue
                 seen_md5.add(m)
-                for h in ohs:
-                    seen_ph.add(h)
+                for bk in _dhash_bands(dh):
+                    buckets.setdefault(bk, []).append(dh)
                 by_class_raw[c].append({"path": fp, "class_name": c, "src": fn.split("_")[0]})
             except Exception:
                 continue
@@ -239,12 +345,12 @@ def load_and_split_dataset(data_dir: str):
                     if m in seen_md5:
                         continue
                     im = Image.open(io.BytesIO(raw)).convert("RGB")
-                    ohs = _orient_hashes(im)
-                    if any(h in seen_ph for h in ohs):
+                    dh = _dhash64_orient_min(im)
+                    if _is_near_dupe(dh):
                         continue
                     seen_md5.add(m)
-                    for h in ohs:
-                        seen_ph.add(h)
+                    for bk in _dhash_bands(dh):
+                        buckets.setdefault(bk, []).append(dh)
                     by_class_raw[c].append({"path": fp, "class_name": c, "src": "usercorr"})
                     corr_added += 1
                 except Exception:
@@ -510,46 +616,70 @@ def main():
     ce_loss = nn.CrossEntropyLoss(label_smoothing=0.05)
     bce_loss = nn.BCEWithLogitsLoss(pos_weight=pos_w)
 
-    # ---------------- PHASE 1: TRIPLE-VIEW MULTI-ASPECT CACHED FEATURE WARMUP ----------------
+    # ---------------- PHASE 1: BALANCED 1,000-PER-CLASS MULTI-SITUATION FEATURES ----------------
     eval_tf = get_eval_transform(IMG_SIZE)
-    aug_tf_mild = build_train_transform(mild=True)
-    aug_tf_aspect = build_train_transform(mild=False)
+    situations = [
+        "clean_daylight",
+        "angle_flip_zoom",
+        "night_low_light",
+        "harsh_midday_glare",
+        "shade_overcast_blur",
+        "wide_aspect_color",
+    ]
+    sit_tfs = {s: build_situation_transform(s) for s in situations}
+
     if os.path.exists(CACHE_FILE):
-        print(f"\n--- Phase 1: Loading cached 3-view features from {CACHE_FILE} ---", flush=True)
+        print(f"\n--- Phase 1: Loading cached 1,000/class multi-situation features from {CACHE_FILE} ---", flush=True)
         cache = torch.load(CACHE_FILE, map_location="cpu", weights_only=False)
-        tr_f_clean, tr_f_aug, tr_f_aspect, tr_y = cache["tr_f_clean"], cache["tr_f_aug"], cache["tr_f_aspect"], cache["tr_y"]
+        tr_f_both, tr_y_both = cache["tr_f_1k"], cache["tr_y_1k"]
         va_f_clean, va_y = cache["va_f_clean"], cache["va_y"]
     else:
-        print("\n--- Phase 1: Extracting 3-View Multi-Aspect EfficientNet-B0 features (clean + field angle + night/zoom/glare) ---", flush=True)
-        tr_f_clean, tr_y = extract_features(model, train_items, eval_tf, device, desc="train_clean")
-        tr_f_aug, _ = extract_features(model, train_items, aug_tf_mild, device, desc="train_angle_zoom")
-        tr_f_aspect, _ = extract_features(model, train_items, aug_tf_aspect, device, desc="train_night_glare_aspect")
+        print(f"\n--- Phase 1: Extracting EXACTLY {TARGET_VIEWS_PER_CLASS} multi-situation vectors/class ({num_classes*TARGET_VIEWS_PER_CLASS} total) ---", flush=True)
+        by_cls_tr = defaultdict(list)
+        for it in train_items:
+            by_cls_tr[it["label"]].append(it)
+
+        feats_all, ys_all = [], []
+        model.eval()
+        rng_p1 = random.Random(SEED + 77)
+        for c_idx in range(num_classes):
+            t_c = time.time()
+            pool = list(by_cls_tr[c_idx])
+            rng_p1.shuffle(pool)
+            # First pass uses EVERY unique real image (up to TARGET_VIEWS_PER_CLASS) balanced across 6 situations;
+            # remaining slots cycle evenly across unique images with fresh situation transforms!
+            sit_items = defaultdict(list)
+            for slot in range(TARGET_VIEWS_PER_CLASS):
+                it = pool[slot % len(pool)]
+                # Guarantee first occurrence of every real image gets clean daylight if enough slots
+                sit = situations[0] if (slot < len(pool) and slot % 3 == 0) else situations[slot % len(situations)]
+                sit_items[sit].append(it)
+            c_feats = []
+            for sit in situations:
+                s_list = sit_items[sit]
+                if not s_list:
+                    continue
+                f_s, _ = extract_features(model, s_list, sit_tfs[sit], device, desc=f"c{c_idx:02d}_{sit}")
+                c_feats.append(f_s)
+            cf = torch.cat(c_feats, dim=0)
+            feats_all.append(cf)
+            ys_all.append(torch.full((cf.size(0),), c_idx, dtype=torch.long))
+            print(f"  [Class {c_idx:02d}/{num_classes-1}] {classes[c_idx][:30]:30s} | real_unique={len(pool):4d} -> {cf.size(0)} vectors ({time.time()-t_c:.1f}s)", flush=True)
+
+        tr_f_both = torch.cat(feats_all, dim=0)
+        tr_y_both = torch.cat(ys_all, dim=0)
         va_f_clean, va_y = extract_features(model, val_items, eval_tf, device, desc="val_clean")
         torch.save(
-            {
-                "tr_f_clean": tr_f_clean,
-                "tr_f_aug": tr_f_aug,
-                "tr_f_aspect": tr_f_aspect,
-                "tr_y": tr_y,
-                "va_f_clean": va_f_clean,
-                "va_y": va_y,
-            },
+            {"tr_f_1k": tr_f_both, "tr_y_1k": tr_y_both, "va_f_clean": va_f_clean, "va_y": va_y},
             CACHE_FILE,
         )
-        print(f"  Cached 3-view features saved to {CACHE_FILE}!", flush=True)
+        print(f"  Cached 1,000/class multi-situation features saved to {CACHE_FILE}!", flush=True)
 
-    tr_f_both = torch.cat([tr_f_clean, tr_f_aug, tr_f_aspect], dim=0)
-    tr_y_both = torch.cat([tr_y, tr_y, tr_y], dim=0)
-
+    # Phase 1 dataset is ALREADY perfectly balanced at 1,000 examples per class!
     w_cls = np.clip(1.0 / np.sqrt(np.maximum(counts, 1.0)), 0.04, 0.35)
-    sw_p1 = [float(w_cls[int(lbl)]) for lbl in tr_y_both]
-    head_loader = DataLoader(
-        TensorDataset(tr_f_both, tr_y_both),
-        batch_size=96,
-        sampler=WeightedRandomSampler(sw_p1, len(tr_f_both), replacement=True),
-    )
+    head_loader = DataLoader(TensorDataset(tr_f_both, tr_y_both), batch_size=96, shuffle=True)
 
-    print(f"\n--- Phase 1: Dual-Head + Manifold Mixup Warmup ({P1_HEAD_EPOCHS} epochs) ---", flush=True)
+    print(f"\n--- Phase 1: Balanced 1,000/Class Dual-Head + Manifold Mixup Warmup ({P1_HEAD_EPOCHS} epochs x {len(tr_f_both)}) ---", flush=True)
     opt1 = torch.optim.AdamW(
         list(model.neck.parameters()) + list(model.head_cls.parameters()) + list(model.head_multi.parameters()),
         lr=1.5e-3,
@@ -591,13 +721,13 @@ def main():
             best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
             best_phase = 1
             mark = " ★"
-        if ep in (1, 5, 10, 15, P1_HEAD_EPOCHS):
+        if ep in (1, 5, 10, 15, 20, 25, P1_HEAD_EPOCHS):
             print(f"  [P1 {ep:02d}/{P1_HEAD_EPOCHS}] Loss={tot/len(tr_f_both):.4f} | Val Top-1={ev['top1']:.2f}% | Top-3={ev['top3']:.2f}% | MacroF1={ev['macro_f1']:.2f}%{mark}", flush=True)
         history.append({"phase": 1, "epoch": ep, "train_loss": round(tot / len(tr_f_both), 4), **{k: v for k, v in ev.items() if k not in ("per_cls", "preds")}})
 
     model.load_state_dict(best_state)
-    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_18cls_v2.pth")
-    print(f"  Phase 1 best cached to scratch/p1_best_18cls_v2.pth! sel_score={best_score:.2f}", flush=True)
+    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_18cls_1000pc.pth")
+    print(f"  Phase 1 best cached to scratch/p1_best_18cls_1000pc.pth! sel_score={best_score:.2f}", flush=True)
 
     # ---------------- PHASE 2: FULL END-TO-END BN-FROZEN FINE-TUNING (features[5:]) ----------------
     print(f"\n--- Phase 2: End-to-End BN-Frozen Fine-Tuning features[5:] ({P2_FINETUNE_EPOCHS} epochs x {P2_SAMPLES_PER_EPOCH} samples) ---", flush=True)

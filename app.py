@@ -300,7 +300,7 @@ UI_STRINGS = {
         "mode_auto": "🔄 Auto Mode (Smart Local + Gemini API)",
         "mode_online": "🌐 Online Mode (Gemini API Only)",
         "mode_offline": "📡 Offline Mode (Local Edge AI Only)",
-        "mode_auto_status": "🔄 Smart Auto Active: Runs verified 90.6% Local AI first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes).",
+        "mode_auto_status": "🔄 Smart Auto Active: Runs verified 88.5% Local AI (1,000/class multi-situation) first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes).",
         "mode_online_status": "🟢 Online Mode Active: Uses Google Gemini API only (no silent offline fallback).",
         "mode_offline_status": "📡 Offline Mode Active: Runs Local EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan (no API calls).",
         "fallback_notice": "🔄 Gemini API unavailable ({reason}) — automatically switched to Local Offline AI.",
@@ -358,7 +358,7 @@ UI_STRINGS = {
         "mode_auto": "🔄 ఆటో మోడ్ (లోకల్ AI + Gemini API)",
         "mode_online": "🌐 ఆన్‌లైన్ మోడ్ (Gemini API మాత్రమే)",
         "mode_offline": "📡 ఆఫ్‌లైన్ మోడ్ (లోకల్ ఎడ్జ్ AI మాత్రమే)",
-        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ప్రధాన రోగాలు & NPK కోసం ముందుగా 90.6% నిర్ధారిత లోకల్ AIని ఉపయోగిస్తుంది; తక్కువ నమ్మకం లేదా అరుదైన పోషక లోపాలకు స్వయంచాలకంగా Google Gemini API (54 తరగతులు)ని అడుగుతుంది.",
+        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ప్రధాన రోగాలు & NPK కోసం ముందుగా 88.5% నిర్ధారిత లోకల్ AIని ఉపయోగిస్తుంది; తక్కువ నమ్మకం లేదా అరుదైన పోషక లోపాలకు స్వయంచాలకంగా Google Gemini API (54 తరగతులు)ని అడుగుతుంది.",
         "mode_online_status": "🟢 ఆన్‌లైన్ మోడ్ సక్రియం: కేవలం Google Gemini API మాత్రమే వాడుతుంది (ఆఫ్‌లైన్‌కి స్వయంగా మారదు).",
         "mode_offline_status": "📡 ఆఫ్‌లైన్ మోడ్ సక్రియం: లోకల్ EfficientNet-B0 AI మోడల్ మాత్రమే పనిచేస్తుంది (API కాల్స్ ఉండవు).",
         "fallback_notice": "🔄 Gemini API అందుబాటులో లేదు ({reason}) — స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారింది.",
@@ -416,7 +416,7 @@ UI_STRINGS = {
         "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (ಲೋಕಲ್ AI + Gemini API)",
         "mode_online": "🌐 ಆನ್‌ಲೈನ್ ಮೋಡ್ (Gemini API ಮಾತ್ರ)",
         "mode_offline": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ (ಲೋಕಲ್ ಎಡ್ಜ್ AI ಮಾತ್ರ)",
-        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಪ್ರಮುಖ ರೋಗಗಳು & NPK ಗಾಗಿ ಮೊದಲು 90.6% ದೃಢೀಕೃತ ಲೋಕಲ್ AI ಬಳಸುತ್ತದೆ; ಕಡಿಮೆ ವಿಶ್ವಾಸ ಅಥವಾ ಅಪರೂಪದ ಕೊರತೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ Google Gemini API (54 ವರ್ಗಗಳು) ಬಳಸುತ್ತದೆ.",
+        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಪ್ರಮುಖ ರೋಗಗಳು & NPK ಗಾಗಿ ಮೊದಲು 88.5% ದೃಢೀಕೃತ ಲೋಕಲ್ AI ಬಳಸುತ್ತದೆ; ಕಡಿಮೆ ವಿಶ್ವಾಸ ಅಥವಾ ಅಪರೂಪದ ಕೊರತೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ Google Gemini API (54 ವರ್ಗಗಳು) ಬಳಸುತ್ತದೆ.",
         "mode_online_status": "🟢 ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಕೇವಲ Google Gemini API ಮಾತ್ರ ಬಳಸುತ್ತದೆ (ಆಫ್‌ಲೈನ್‌ಗೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುವುದಿಲ್ಲ).",
         "mode_offline_status": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಲೋಕಲ್ EfficientNet-B0 AI ಮಾತ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ (API ಕರೆಗಳು ಇರುವುದಿಲ್ಲ).",
         "fallback_notice": "🔄 Gemini API ಲಭ್ಯವಿಲ್ಲ ({reason}) — ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿದೆ.",
@@ -707,10 +707,11 @@ def test_gemini_api_key(api_key: str) -> tuple[bool, str]:
     return False, last_err
 
 
-def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None):
+def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None, local_hints: list = None):
     """
     Calls Google Gemini API with fast-first model fallback, ListModels recovery,
-    sanitized Google error reporting, and retry on timeouts/503s.
+    sanitized Google error reporting, balanced IRRI nutrient/pathogen rubric, and
+    optional Smart Auto top-3 differential hints.
     Returns (result_dict, error_reason_str). On success, error_reason_str is "".
     """
     key = _clean_api_key(api_key if api_key else GEMINI_API_KEY)
@@ -730,29 +731,37 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
         enhanced_img.save(buf, format="JPEG", quality=85)
         img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
+        hint_block = ""
+        if local_hints:
+            h_txt = ", ".join(f"{h['disease_key']} ({h['confidence']:.0f}%)" for h in local_hints[:3])
+            hint_block = (
+                f"Context from local 18-class AI (low-confidence, non-binding): [{h_txt}]. "
+                "Consider both those and the 36 rare deficiencies/toxicities not covered locally. "
+            )
+
         valid_keys = ", ".join(k for k in KNOWLEDGE_BASE.keys() if k not in ("uncertain",))
         prompt = (
             "You are an expert Indian ICAR/IRRI Rice Doctor plant pathologist AND soil nutrient agronomist for rice/paddy (Oryza sativa). "
             "Carefully inspect this image regardless of lighting (daylight, shade, dusk, night flash), angle, or growth stage (seedling to grain filling). "
-            "First, distinguish **NUTRIENT DEFICIENCY / SOIL TOXICITY** vs **PATHOGEN INFECTION / PEST** using the IRRI Rice Knowledge Bank rubric:\n"
-            "• Nitrogen (N) deficiency (`nitrogen_deficiency`): Uniform pale green to lemon-yellow chlorosis starting on OLDER/lower leaves or whole canopy, stunted narrow erect leaves, NO discrete fungal spots.\n"
-            "• Phosphorus (P) deficiency (`phosphorus_deficiency`): Dark/dirty green, narrow, erect leaves, thin stems, poor tillering, sometimes reddish-purple tint or brown drying from tips on older leaves WITHOUT wavy yellow bacterial ooze borders.\n"
-            "• Potassium (K) deficiency (`potassium_deficiency`): Dark green leaves with yellowish-brown to rusty MARGINAL SCORCHING / tip-edge drying starting on older leaves, brown specks between veins, weak droopy stems (distinguish from Bacterial Leaf Streak which shows translucent water-soaked interveinal streaks).\n"
-            "• Sulfur (S) deficiency (`sulfur_deficiency`): Uniform pale yellow chlorosis on YOUNGER/upper leaves first (unlike Tungro which shows patchy orange-yellow discoloration with stunting & leafhopper field pattern).\n"
-            "• Calcium (Ca) deficiency (`calcium_deficiency`): Whitened, rolled, hooked, or necrotic tips of YOUNGEST leaves.\n"
-            "• Magnesium (Mg) deficiency (`magnesium_deficiency`): Orange-yellow interveinal chlorosis (green 'string of beads' stripes) on OLDER leaves.\n"
-            "• Zinc (Zn) deficiency / Khaira (`zinc_deficiency`): Dusty reddish-brown spots/patches on lower-middle leaves WITH bleached white midrib near the leaf base, stunted plants.\n"
-            "• Iron (Fe) deficiency (`iron_deficiency`): Sharp interveinal yellowing turning papery WHITE on YOUNGEST emerging leaves.\n"
+            "Use the balanced IRRI Rice Knowledge Bank rubric:\n"
+            "• Nitrogen (N) deficiency (`nitrogen_deficiency`): Uniform pale green to lemon-yellow chlorosis on older/lower leaves or whole canopy, NO discrete fungal spots.\n"
+            "• Phosphorus (P) deficiency (`phosphorus_deficiency`): Dark/dirty green, narrow erect leaves, poor tillering, reddish-purple tint or brown tip drying.\n"
+            "• Potassium (K) deficiency (`potassium_deficiency`): Dark green leaves with symmetrical rusty yellowish-brown marginal scorching/tip-edge drying on older leaves.\n"
+            "• Sulfur (S) deficiency (`sulfur_deficiency`): Uniform pale yellow chlorosis on younger/upper leaves first.\n"
+            "• Calcium (Ca) deficiency (`calcium_deficiency`): Whitened, rolled, hooked, or necrotic tips on youngest leaves.\n"
+            "• Magnesium (Mg) deficiency (`magnesium_deficiency`): Orange-yellow interveinal chlorosis (green stripes) on older leaves.\n"
+            "• Zinc (Zn) deficiency / Khaira (`zinc_deficiency`): Dusty reddish-brown spots on lower-middle leaves WITH bleached white midrib near base.\n"
+            "• Iron (Fe) deficiency (`iron_deficiency`): Interveinal yellowing turning papery white on youngest emerging leaves.\n"
             "• Boron (B) deficiency (`boron_deficiency`): White rolled young leaf tips, deformed leaves, or empty chaffy panicles.\n"
             "• Manganese (Mn) deficiency (`manganese_deficiency`): Interveinal necrotic dark brown streaks, soft droopy leaves.\n"
-            "• Iron (Fe) toxicity / Bronzing (`iron_toxicity`): Tiny orange-brown to purplish-brown specks starting at tips of lower leaves merging into uniform leaf BRONZING (unlike Brown Spot which forms distinct oval dark-brown lesions WITH yellow halos).\n"
-            "• Salinity / Sodium toxicity (`salinity_toxicity`): White dry rolled leaf tips, patchy scorched drying of older plants in standing/saline water, stunted pale leaves.\n"
-            "• Hydrogen Sulfide / Akiochi (`sulfide_toxicity`): Black rotting roots (distinct from foliar salt drying!) and severe brown spotting in poorly drained soil.\n"
-            "• Pathogens/Pests: Rice Blast (diamond/spindle grey-white center lesions with brown border), Brown Spot (distinct oval dark-brown spots with yellow halo), Bacterial Leaf Blight (wavy straw-yellow water-soaked marginal blight), Bacterial Leaf Streak (translucent water-soaked narrow interveinal streaks), Rice Tungro (bright yellow-orange stunting in patches), Sheath Blight (irregular grey-green water-soaked bands on sheath near waterline).\n"
-            "• Key Lookalike Tie-Breakers: (a) BLB vs Potassium def: BLB has wavy straw-yellow/translucent water-soaked edges advancing down ONE side/vein with bacterial ooze; K def has symmetrical rusty-brown marginal scorching/dry tips on dark-green older leaves. (b) Tungro vs Nitrogen/Sulfur def: Tungro has vivid patchy yellow-orange mottling + stunting/interveinal twisting in isolated field patches; N def is uniform pale lemon-yellow across older leaves; S def is uniform pale yellow on youngest upper leaves. (c) Brown Spot vs Fe toxicity: Brown Spot forms distinct oval dark-brown spots WITH yellow halos; Fe toxicity shows tiny pinpoint rust-brown specks merging into diffuse orange-bronze blades.\n"
+            "• Iron (Fe) toxicity / Bronzing (`iron_toxicity`): Tiny pinpoint orange-brown specks merging into diffuse leaf bronzing (unlike Brown Spot's oval dark-brown spots with yellow halos).\n"
+            "• Salinity / Sodium toxicity (`salinity_toxicity`): White dry rolled leaf tips, patchy scorched drying in saline/standing water.\n"
+            "• Hydrogen Sulfide / Akiochi (`sulfide_toxicity`): Black rotting roots with severe brown spotting in poorly drained soil.\n"
+            "• Pathogens/Pests: Rice Blast (diamond grey-white center lesions with brown border), Brown Spot (distinct oval dark-brown spots with yellow halos), Sheath Blight (irregular grey-green water-soaked bands on sheath near waterline), Bacterial Leaf Blight (wavy straw-yellow water-soaked marginal blight), Bacterial Leaf Streak (translucent narrow interveinal streaks), Rice Tungro (bright patchy orange-yellow stunting), Leaf Scald (chevron bands from tip).\n"
+            f"{hint_block}"
             f"Valid canonical disease_key values: {valid_keys}. "
-            "Weigh pathogen vs nutrient evidence objectively—do not bias toward either group. "
-            "Be HONEST with confidence (0-100): if blurry, dark, or uncertain, give lower confidence (<70). Do NOT inflate confidence. "
+            "Weigh pathogen vs nutrient evidence objectively without biasing toward either group. "
+            "Be HONEST with confidence (0-100): give <70 if blurry, dark, or ambiguous. "
             "Respond ONLY in valid JSON with these exact keys: "
             "is_paddy_crop (boolean), "
             "health_status ('healthy' | 'infected' | 'nutrient_deficiency' | 'toxicity_stress' | 'multi_issue' | 'invalid_specimen'), "
@@ -762,7 +771,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
             "disease_name_en (string), disease_name_te (string in Telugu script), disease_name_kn (string in Kannada script), "
             "confidence (number 0-100), "
             "severity ('Low' | 'Medium' | 'Severe' | 'Healthy' | 'Invalid'), "
-            "detections (array of 1 to 4 objects for ALL distinct issues visible, each with: disease_key, confidence, severity, name_en, name_te, name_kn, chemical_cibrc, dosage, regions), "
+            "detections (array of 1 to 4 objects, each with: disease_key, confidence, severity, name_en, name_te, name_kn, chemical_cibrc, dosage, regions), "
             "chemical_cibrc (string: CIBRC approved technical ingredient or ICAR fertilizer recommendation), "
             "dosage (string: per acre in 200 L water), "
             "brands (array of strings: Indian brands), "
@@ -1104,7 +1113,9 @@ def detect_disease(
         if dk_loc not in ("uncertain", "invalid_specimen") and conf_loc >= AUTO_ESCALATE_CONF:
             return _finalize_offline(local_res)
 
-        gemini_res, api_err = _predict_with_gemini_vision_detailed(image, api_key=custom_api_key)
+        gemini_res, api_err = _predict_with_gemini_vision_detailed(
+            image, api_key=custom_api_key, local_hints=local_res.get("top_candidates") or []
+        )
         if gemini_res is not None:
             g_dk = gemini_res.get("disease_key", "uncertain")
             g_conf = float(gemini_res.get("confidence", 0.0))
@@ -1573,7 +1584,7 @@ def main():
             format_func=lambda m: mode_labels[m],
             key="connectivity_mode_selector",
             help=(
-                "Auto: Runs verified 90.6% Local AI first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes). "
+                "Auto: Runs verified 88.5% Local AI (1,000/class multi-situation) first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes). "
                 "Online: Uses Google Gemini API only (no silent offline fallback). "
                 "Offline: Uses Local EfficientNet-B0 Dual-Head TTA model only (no API calls)."
             ),
@@ -1665,9 +1676,9 @@ def main():
     if st.session_state["scan_result"] is None:
         st.markdown("\n".join([
             '<div class="pg-stat-grid">',
-            '<div class="pg-stat-card"><div class="pg-stat-val">90.6%</div><div class="pg-stat-lbl">Verified Offline Accuracy</div><div class="pg-stat-note">1,414 strictly unseen real-field photos</div></div>',
-            '<div class="pg-stat-card"><div class="pg-stat-val">87.5%</div><div class="pg-stat-lbl">Offline NPK Val (vnnpk)</div><div class="pg-stat-note">93.8% N · 96.9% P · 71.9% K (69.7% w/ IRRI)</div></div>',
-            '<div class="pg-stat-card"><div class="pg-stat-val">78.9%</div><div class="pg-stat-lbl">Night / Glare Stress Top-1</div><div class="pg-stat-note">93.9% Top-3 · Auto / Online / Offline</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">88.5%</div><div class="pg-stat-lbl">dHash-Clean Offline Top-1</div><div class="pg-stat-note">97.6% Top-3 · 1,446 leak-free unseen photos</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">82.3%</div><div class="pg-stat-lbl">Offline NPK Val (vnnpk)</div><div class="pg-stat-note">78.1% N · 90.6% P · 78.1% K (75.8% w/ IRRI)</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">18,000</div><div class="pg-stat-lbl">Multi-Situation Training</div><div class="pg-stat-note">1,000/class × 6 situations · Smart Auto + Gemini</div></div>',
             '</div>',
         ]), unsafe_allow_html=True)
         _render_interactive_symptom_guide(cur_lang)

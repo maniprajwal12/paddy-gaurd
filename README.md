@@ -2,47 +2,48 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EfficientNet--B0%20Dual--Head-orange.svg)](https://pytorch.org)
-[![Held-Out Top-1](https://img.shields.io/badge/Unseen%20Val%20Top--1-90.59%25-brightgreen.svg)](#model-performance--honest-validation)
-[![Held-Out Top-3](https://img.shields.io/badge/Unseen%20Val%20Top--3-97.38%25-blue.svg)](#model-performance--honest-validation)
-[![Macro-F1](https://img.shields.io/badge/Macro--F1-90.70%25-teal.svg)](#model-performance--honest-validation)
+[![Held-Out Top-1](https://img.shields.io/badge/Unseen%20Val%20Top--1-88.45%25-brightgreen.svg)](#model-performance--honest-validation)
+[![Held-Out Top-3](https://img.shields.io/badge/Unseen%20Val%20Top--3-97.58%25-blue.svg)](#model-performance--honest-validation)
+[![Macro-F1](https://img.shields.io/badge/Macro--F1-88.96%25-teal.svg)](#model-performance--honest-validation)
 [![Deploy with Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=maniprajwal12/paddy-gaurd&branch=main&mainModule=app.py)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**PaddyGuard AI (BETA)** is an offline-capable, multi-issue diagnostic advisory system for Indian paddy farmers combining a **clean, real-field 18-class local EfficientNet-B0 Dual-Head model** (trained with **3-view multi-aspect feature training** across **`9,638` train images = `28,914` angle/zoom/lighting vectors**, incl. **Nitrogen, Phosphorus & Potassium deficiencies**) with the **54-class Google Gemini API** (`gemini-flash-lite-latest` / `gemini-3.5-flash-lite` enhanced with the **IRRI differential nutrient rubric**), **Auto / Online / Offline connectivity modes**, **field video keyframe scanning**, **day & night/low-light auto-enhancement**, **trilingual voice advisory (Telugu, Kannada, English)**, and a **Beta Testing Feedback Popup** with autocorrect and safe continual learning.
+**PaddyGuard AI (BETA)** is an offline-capable, multi-issue diagnostic advisory system for Indian paddy farmers combining a **clean, real-field 18-class local EfficientNet-B0 Dual-Head model** (trained with **balanced `1,000` training examples per class = `18,000` multi-situation vectors** across **6 real-world lighting/angle/blur situations** on **`11,870` `dHash`-deduplicated real images**, incl. **Nitrogen, Phosphorus & Potassium deficiencies**) with **Smart Auto Escalation** to the **54-class Google Gemini API** (`gemini-flash-lite-latest` / `gemini-3.5-flash-lite` enhanced with the **balanced IRRI nutrient rubric**, scoring **`3/3`** on authentic IRRI nutrient checks), **field video keyframe scanning**, **day & night/low-light auto-enhancement**, **trilingual voice advisory (Telugu, Kannada, English)**, and a **Beta Testing Feedback Popup** with autocorrect and safe continual learning.
 
 ---
 
 ## 🎯 Model Performance & Honest Validation
 
-Following a forensic dataset audit and multi-aspect expansion (`+3,378` unique real-field images across Paddy Doctor, AgML India, Vietnam diseases, `rld_shard0` *Sheath Blight*/*Blast*, Tiny-ImageNet non-plant, and train-only secondary-region NPK crops), the **Offline EfficientNet-B0 Dual-Head** classifier was retrained with **3-view multi-aspect features** (`clean` + `angle/zoom` + `night/glare/aspect`) and orientation-invariant deduplication **before** source-stratified splitting (`MIN_CLASS_SAMPLES=30`, `MAX_TRAIN_PER_CLASS=820`, `vnnpk2_` strictly train-only):
+Following a **strict 64-bit orientation-invariant `dHash` (`Hamming <= 3`) deduplication audit** that blocked **`2,818` near-duplicate copies** (eliminating re-encoded JPEG leakage across sources) and a **`+3,225` real-photo expansion** (`17,069` pooled across Paddy Doctor, AgML India/BD, Dhan-Shomadhan shards `0+1`, Vietnam diseases + unwarped NPK, RLD shards `0/1/2`, UCI Gujarat, IRRI, and Tiny-ImageNet), the **Offline EfficientNet-B0 Dual-Head** classifier was retrained with **exact `1,000` multi-situation training vectors per class (`18,000` balanced Phase 1 vectors)** followed by Phase 2 BN-frozen fine-tuning:
 
-* **Clean Offline Dataset:** **11,052 unique images** in split (**9,638** train / **1,414** strictly unseen held-out val across **18 verified classes** from **India [Paddy Doctor, AgML India, UCI Gujarat], Bangladesh [AgML BD, Dhan-Shomadhan], Vietnam [diseases + unwarped NPK], RLD, IRRI, and everyday non-plant photos**; selected from **13,834** clean pooled images).
-* **Clean Unseen Validation Top-1:** **90.59%** (`n=1,414`) *(+1.98% over previous 18-class model)*
-* **Clean Unseen Validation Top-3:** **97.38%**
-* **Clean Unseen Validation Macro-F1:** **90.70%** *(+2.47 points over previous 18-class model)*
-* **Night / Flash / Glare / Blur Stress Unseen Top-1:** **78.85%** *(+3.85 points!)* (Top-3: **93.85%**)
-* **Multi-Issue Composite Eval (109 unseen pairs):** **94.50%** ≥1 in Top-4, **44.04%** both in Top-4
-* **Primary Macronutrient (NPK) Unseen Accuracy (`vnnpk`, `n=96`):** **87.5%** overall — **Phosphorus `96.88%`** (`31/32`, `F1 88.57%`), **Nitrogen `93.75%`** (`30/32`, `F1 93.75%`), **Potassium `71.88%`** (`23/32` `vnnpk`; `69.70%` / `23/33` incl. `1` wide-field `irrinut` image, `F1 79.31%`, minor confusion with marginal-burn P).
+* **Clean Offline Dataset (`dHash`-Deduped):** **13,316 unique images** in split (**11,870** train / **1,446** strictly leak-free unseen val across **18 verified classes**; **`2,818` near-duplicates blocked**; `MIN_CLASS_SAMPLES=30`, `MAX_TRAIN_PER_CLASS=1000`, `vnnpk2_` strictly train-only).
+* **Leak-Free Unseen Validation Top-1:** **88.45%** (`n=1,446`)
+* **Leak-Free Unseen Validation Top-3:** **97.58%**
+* **Leak-Free Unseen Validation Macro-F1:** **88.96%**
+* **Night / Flash / Glare / Blur Stress Unseen Top-1:** **72.13%** (Top-3: **89.35%**)
+* **Multi-Issue Composite Eval (113 unseen pairs):** **91.15%** ≥1 in Top-4, **46.02%** both in Top-4
+* **Primary Macronutrient (NPK) Unseen Accuracy (`vnnpk`, `n=96`):** **82.3%** (`79/96`) — **Phosphorus `90.62%`** (`29/32`, `F1 84.06%`), **Nitrogen `78.12%`** (`25/32`, `F1 87.72%`), **Potassium `78.12%`** (`25/32` `vnnpk`; `75.76%` / `25/33` incl. `1` wide-field `irrinut` image, `F1 75.76%`).
 * **Temperature Calibration:** `T = 0.80`
 * **Model Checkpoint Size:** `paddyguard_model.pth` (**18.14 MB**)
 
-### Per-Class Unseen Validation (All 18 Verified Offline Classes)
-* *Bacterial Panicle Blight*: **100.0%** (F1 **99.0%**) | *Bacterial Leaf Streak*: **100.0%** (F1 **97.1%**)
-* *Leaf Smut (UCI)*: **100.0%** (F1 **85.7%**) | *Non-Plant Guard*: **98.1%** (F1 **99.1%**)
-* *Healthy Paddy*: **97.0%** (F1 **93.3%**) | *Phosphorus Deficiency*: **96.9%** (F1 **88.6%**)
-* *Dead Heart (Stem Borer)*: **96.1%** (F1 **98.0%**) | *Narrow Brown Spot*: **94.2%** (F1 **94.9%**)
-* *Downy Mildew*: **94.1%** (F1 **85.0%**) | *Nitrogen Deficiency*: **93.8%** (F1 **93.8%**)
-* *Sheath Blight*: **93.6%** (F1 **89.8%**) | *Brown Spot*: **91.4%** (F1 **90.0%**)
-* *Bacterial Leaf Blight*: **90.7%** (F1 **92.8%**) | *Rice Tungro*: **88.7%** (F1 **87.9%**)
-* *Leaf Scald*: **87.8%** (F1 **88.9%**) | *Rice Hispa*: **82.4%** (F1 **84.9%**)
-* *Rice Blast*: **81.2%** (F1 **84.7%**) | *Potassium Deficiency*: **69.7%** (F1 **79.3%**)
+### Per-Class Leak-Free Unseen Validation (All 18 Verified Offline Classes)
+* *Leaf Smut (UCI)*: **100.0%** (F1 **92.3%**) | *Dead Heart (Stem Borer)*: **100.0%** (F1 **98.8%**)
+* *Non-Plant Guard*: **98.8%** (F1 **99.4%**) | *Bacterial Panicle Blight*: **98.1%** (F1 **98.1%**)
+* *Narrow Brown Spot*: **97.4%** (F1 **95.6%**) | *Bacterial Leaf Streak*: **96.1%** (F1 **96.1%**)
+* *Downy Mildew*: **94.0%** (F1 **84.3%**) | *Sheath Blight*: **93.8%** (F1 **88.9%**)
+* *Rice Hispa*: **92.8%** (F1 **83.2%**) | *Phosphorus Deficiency*: **90.6%** (F1 **84.1%**)
+* *Leaf Scald*: **89.0%** (F1 **88.0%**) | *Bacterial Leaf Blight*: **87.0%** (F1 **90.9%**)
+* *Healthy Paddy*: **86.9%** (F1 **88.7%**) | *Rice Tungro*: **86.3%** (F1 **87.3%**)
+* *Nitrogen Deficiency*: **78.1%** (F1 **87.7%**) | *Brown Spot*: **77.1%** (F1 **81.8%**)
+* *Rice Blast*: **76.7%** (F1 **80.4%**) | *Potassium Deficiency*: **75.8%** (F1 **75.8%**)
 
-### Per-Source Unseen Accuracy (Cross-Region Generalization)
-* `hfnp` / `ti` / `ti2`: **100.0% / 100.0% / 92.3%** | `rld` / `rld0` / `rld1`: **98.4% / 95.5% / 92.3%**
-* `agmlin` / `agmlin2` (India): **97.7% / 98.1%** | `vn` / `vndis2` / `vnnpk` (Vietnam): **96.9% / 96.5% / 87.5%**
-* `pdoc` / `pdoc2` (Tamil Nadu): **90.3% / 87.9%** | `uci` (Gujarat): **88.9%** | `agmlbd` / `dhan` (Bangladesh): **80.7% / 75.3%**
+### Per-Source Leak-Free Unseen Accuracy (Cross-Region Generalization)
+* `hfnp` / `ti3` / `ti2` / `ti`: **100.0% / 100.0% / 100.0% / 96.9%** | `rld` / `rld0` / `rld1`: **100.0% / 93.9% / 81.5%**
+* `vndis3` / `vn` / `vndis2` / `vnnpk` (Vietnam): **100.0% / 98.2% / 94.4% / 82.3%** | `uci` (Gujarat): **94.4%**
+* `agmlin2` / `agmlin` (India): **97.2% / 89.3%** | `pdoc` / `pdoc3` / `pdoc2` (Tamil Nadu): **89.5% / 88.2% / 83.5%**
+* `dhan0` / `dhan` / `agmlbd` (Bangladesh): **90.6% / 78.3% / 79.3%**
 
-> **Secondary/Micronutrients & Soil Toxicities (S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si + Toxicities):** Open-access datasets for these rare disorders currently contain mostly charts/diagrams rather than real field photos. They remain covered by **Online/Auto Mode (Google Gemini API)** equipped with the **IRRI differential nutrient rubric** (improving live IRRI benchmark accuracy from `2/8` → `5/8`–`6/8`, catching *N*, *Zn*, *Fe def*, *Fe toxicity*, and *Salinity*), and verified farmer photos submitted via the Beta popup are automatically saved to `feedback_data/verified_corrections/` for future full retraining.
+> **Smart Auto + Online Mode (All 54 Disorders):** Hosted Google Gemini model weights cannot be retrained via a standard API key, so **Smart Auto** runs the verified local `1,000`/class specialist first (core diseases + NPK + Non-Plant) and escalates low-confidence / rare-disorder scans (`<60%`) to **Google Gemini API** with the balanced IRRI rubric — scoring **`11/11` (`9/9` Core+NonPlant + `2/2` rare IRRI `Zn` & `Fe Toxicity`)** end-to-end, while the standalone balanced IRRI Gemini prompt scores **`3/3`** on authentic IRRI nutrient checks (*K*, *Zn*, *Fe Toxicity*). The 36 rare disorders lacking 1,000 real field photos remain handled via Smart Auto escalation and Beta feedback saving (`feedback_data/verified_corrections/`).
 
 ---
 
