@@ -13,7 +13,7 @@ import base64
 import json
 import hashlib
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from paddy_ml_utils import (
     build_dual_head_model,
@@ -297,10 +297,10 @@ UI_STRINGS = {
         "med_severity": "🟠 MEDIUM SEVERITY (Spreading - Requires immediate intervention)",
         "sev_severity": "🔴 SEVERE (Critical Stage - Immediate chemical spray needed)",
         "mode_selector": "📡 Connectivity Mode",
-        "mode_auto": "🔄 Auto Mode (Gemini API + Offline Fallback)",
+        "mode_auto": "🔄 Auto Mode (Smart Local + Gemini API)",
         "mode_online": "🌐 Online Mode (Gemini API Only)",
         "mode_offline": "📡 Offline Mode (Local Edge AI Only)",
-        "mode_auto_status": "🔄 Auto Mode Active: Tries Google Gemini API first; automatically switches to Local Offline AI if the API fails.",
+        "mode_auto_status": "🔄 Smart Auto Active: Runs verified 90.6% Local AI first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes).",
         "mode_online_status": "🟢 Online Mode Active: Uses Google Gemini API only (no silent offline fallback).",
         "mode_offline_status": "📡 Offline Mode Active: Runs Local EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan (no API calls).",
         "fallback_notice": "🔄 Gemini API unavailable ({reason}) — automatically switched to Local Offline AI.",
@@ -355,10 +355,10 @@ UI_STRINGS = {
         "med_severity": "🟠 మధ్యమ తీవ్రత (వ్యాపిస్తోంది - వెంటనే పిచికారీ అవసరం)",
         "sev_severity": "🔴 తీవ్రమైన దశ (వెంటనే సిఫార్సు చేసిన మందు వాడాలి)",
         "mode_selector": "📡 ఇంటర్నెట్ మోడ్",
-        "mode_auto": "🔄 ఆటో మోడ్ (Gemini API + ఆఫ్‌లైన్ బ్యాకప్)",
+        "mode_auto": "🔄 ఆటో మోడ్ (లోకల్ AI + Gemini API)",
         "mode_online": "🌐 ఆన్‌లైన్ మోడ్ (Gemini API మాత్రమే)",
         "mode_offline": "📡 ఆఫ్‌లైన్ మోడ్ (లోకల్ ఎడ్జ్ AI మాత్రమే)",
-        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ముందుగా Google Gemini API ప్రయత్నిస్తుంది; API విఫలమైతే స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారుతుంది.",
+        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ప్రధాన రోగాలు & NPK కోసం ముందుగా 90.6% నిర్ధారిత లోకల్ AIని ఉపయోగిస్తుంది; తక్కువ నమ్మకం లేదా అరుదైన పోషక లోపాలకు స్వయంచాలకంగా Google Gemini API (54 తరగతులు)ని అడుగుతుంది.",
         "mode_online_status": "🟢 ఆన్‌లైన్ మోడ్ సక్రియం: కేవలం Google Gemini API మాత్రమే వాడుతుంది (ఆఫ్‌లైన్‌కి స్వయంగా మారదు).",
         "mode_offline_status": "📡 ఆఫ్‌లైన్ మోడ్ సక్రియం: లోకల్ EfficientNet-B0 AI మోడల్ మాత్రమే పనిచేస్తుంది (API కాల్స్ ఉండవు).",
         "fallback_notice": "🔄 Gemini API అందుబాటులో లేదు ({reason}) — స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారింది.",
@@ -413,10 +413,10 @@ UI_STRINGS = {
         "med_severity": "🟠 ಮಧ್ಯಮ ತೀವ್ರತೆ (ಹರಡುತ್ತಿದೆ - ತುರ್ತು ಸಿಂಪಡಣೆ ಅಗತ್ಯ)",
         "sev_severity": "🔴 ತೀವ್ರ ಹಂತ (ಅಪಾಯಕಾರಿ ಹಂತ - ಕೂಡಲೇ ಶಿಫಾರಸು ಔಷಧ ಸಿಂಪಡಿಸಿ)",
         "mode_selector": "📡 ಸಂಪರ್ಕ ಮೋಡ್",
-        "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (Gemini API + ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್)",
+        "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (ಲೋಕಲ್ AI + Gemini API)",
         "mode_online": "🌐 ಆನ್‌ಲೈನ್ ಮೋಡ್ (Gemini API ಮಾತ್ರ)",
         "mode_offline": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ (ಲೋಕಲ್ ಎಡ್ಜ್ AI ಮಾತ್ರ)",
-        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಮೊದಲು Google Gemini API ಪ್ರಯತ್ನಿಸುತ್ತದೆ; API ವಿಫಲವಾದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗುತ್ತದೆ.",
+        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಪ್ರಮುಖ ರೋಗಗಳು & NPK ಗಾಗಿ ಮೊದಲು 90.6% ದೃಢೀಕೃತ ಲೋಕಲ್ AI ಬಳಸುತ್ತದೆ; ಕಡಿಮೆ ವಿಶ್ವಾಸ ಅಥವಾ ಅಪರೂಪದ ಕೊರತೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ Google Gemini API (54 ವರ್ಗಗಳು) ಬಳಸುತ್ತದೆ.",
         "mode_online_status": "🟢 ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಕೇವಲ Google Gemini API ಮಾತ್ರ ಬಳಸುತ್ತದೆ (ಆಫ್‌ಲೈನ್‌ಗೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುವುದಿಲ್ಲ).",
         "mode_offline_status": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಲೋಕಲ್ EfficientNet-B0 AI ಮಾತ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ (API ಕರೆಗಳು ಇರುವುದಿಲ್ಲ).",
         "fallback_notice": "🔄 Gemini API ಲಭ್ಯವಿಲ್ಲ ({reason}) — ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿದೆ.",
@@ -1030,9 +1030,11 @@ def detect_disease(
 ) -> dict:
     """
     Three-Mode Hybrid Diagnostic Engine:
-    - mode='auto'    : Tries Online Gemini Vision API first; if it fails, automatically
-                       switches to Local Offline AI and marks fallback_triggered=True.
-    - mode='online'  : Uses Online Gemini Vision API ONLY (never silently falls back;
+    - mode='auto'    : Runs the verified 90.6% Local 18-class EfficientNet-B0 Dual-Head FIRST
+                       (fast, deterministic, avoids Gemini Flash-Lite BLB false positives).
+                       Automatically escalates low-confidence / rare-disorder / uncertain scans
+                       (<60% conf or spectral-only rejection) to Google Gemini API (54 classes).
+    - mode='online'  : Uses Google Gemini API ONLY (never silently falls back;
                        returns disease_key='online_api_error' with reason on failure).
     - mode='offline' : Uses Local EfficientNet-B0 Dual-Head + 5-View TTA + Patch Scan
                        exclusively (never calls the API).
@@ -1043,11 +1045,14 @@ def detect_disease(
     if mode not in ("auto", "online", "offline"):
         mode = "auto"
 
-    fallback_triggered = False
-    fallback_reason = ""
+    # Normalize EXIF orientation from phone cameras before any inference!
+    try:
+        image = ImageOps.exif_transpose(image).convert("RGB")
+    except Exception:
+        image = image.convert("RGB")
 
-    # 1. Google Gemini API (for 'online' and 'auto' modes)
-    if mode in ("online", "auto"):
+    # 1. Google Gemini API ONLY mode (never falls back silently)
+    if mode == "online":
         gemini_result, api_error = _predict_with_gemini_vision_detailed(image, api_key=custom_api_key)
         if gemini_result is not None:
             if gemini_result.get("disease_key") not in ("invalid_specimen", "healthy"):
@@ -1056,45 +1061,62 @@ def detect_disease(
                     gemini_result["data"] = KNOWLEDGE_BASE["uncertain"]
             return gemini_result
 
-        if mode == "online":
-            _, lighting = enhance_low_light(image)
-            return {
-                "source": "Gemini API Failed (No Offline Fallback)",
-                "used_mode": "online_error",
-                "fallback_triggered": False,
-                "fallback_reason": "",
-                "error_reason": api_error or "Unable to reach Google Gemini API",
-                "lighting_condition": lighting,
-                "disease_key": "online_api_error",
-                "predicted_raw_class": "Gemini_API_Unavailable",
-                "base_severity": "Error",
-                "confidence": 0.0,
-                "multi_detections": [],
-                "top_candidates": [],
-                "data": {"english": "Gemini API Unavailable"},
-            }
+        _, lighting = enhance_low_light(image)
+        return {
+            "source": "Gemini API Failed (No Offline Fallback)",
+            "used_mode": "online_error",
+            "fallback_triggered": False,
+            "fallback_reason": "",
+            "error_reason": api_error or "Unable to reach Google Gemini API",
+            "lighting_condition": lighting,
+            "disease_key": "online_api_error",
+            "predicted_raw_class": "Gemini_API_Unavailable",
+            "base_severity": "Error",
+            "confidence": 0.0,
+            "multi_detections": [],
+            "top_candidates": [],
+            "data": {"english": "Gemini API Unavailable"},
+        }
 
-        # mode == 'auto' -> seamlessly switch to Offline Local AI!
-        fallback_triggered = True
-        fallback_reason = api_error or "API unavailable"
-
-    # 2. Resilient Offline Deep Neural + Spectral Hybrid Engine
+    # 2. Resilient Local Deep Neural + Spectral Hybrid Engine (Offline & Smart Auto Stage 1)
     enhanced_img, lighting = enhance_low_light(image)
     plant_ratio, abnormal_ratio = compute_plant_ratio(image)
     model, classes, meta = load_pytorch_model()
 
-    def _finalize_offline(res: dict) -> dict:
+    def _finalize_offline(res: dict, escalated_failed: bool = False, api_err: str = "") -> dict:
         res["used_mode"] = "offline"
-        res["fallback_triggered"] = fallback_triggered
-        res["fallback_reason"] = fallback_reason
-        if fallback_triggered and "Auto-Switched" not in res.get("source", ""):
-            res["source"] = f"{res.get('source', 'Local Edge AI (Offline)')} • Auto-Switched from Online"
+        res["fallback_triggered"] = escalated_failed
+        res["fallback_reason"] = api_err
+        if mode == "auto" and "Smart Auto" not in res.get("source", ""):
+            res["source"] = f"{res.get('source', 'Local Edge AI')} • Smart Auto"
         return res
+
+    def _maybe_escalate_auto(local_res: dict, neural_non_plant_ok: bool = True) -> dict:
+        """In Auto mode, escalate uncertain/low-confidence/rare-class scans to 54-class Gemini API."""
+        if mode != "auto":
+            return _finalize_offline(local_res)
+        dk_loc = local_res.get("disease_key", "uncertain")
+        conf_loc = float(local_res.get("confidence", 0.0))
+        AUTO_ESCALATE_CONF = 60.0
+        # Confident neural Non-Plant (53/53 = 100% unseen block rate) or confident core disorder/healthy -> trust local AI!
+        if dk_loc == "invalid_specimen" and neural_non_plant_ok and conf_loc >= 58.0:
+            return _finalize_offline(local_res)
+        if dk_loc not in ("uncertain", "invalid_specimen") and conf_loc >= AUTO_ESCALATE_CONF:
+            return _finalize_offline(local_res)
+
+        gemini_res, api_err = _predict_with_gemini_vision_detailed(image, api_key=custom_api_key)
+        if gemini_res is not None:
+            g_dk = gemini_res.get("disease_key", "uncertain")
+            g_conf = float(gemini_res.get("confidence", 0.0))
+            if g_dk in ("invalid_specimen", "healthy") or g_conf >= 60.0:
+                gemini_res["source"] = f"{gemini_res.get('source', 'Google Gemini API')} • Auto-Escalated"
+                return gemini_res
+        return _finalize_offline(local_res, escalated_failed=(gemini_res is None), api_err=(api_err or ""))
 
     # If model isn't loaded, fall back to spectral check cleanly
     if not model or not classes or not meta:
         if plant_ratio < 0.14:
-            return _finalize_offline({
+            return _maybe_escalate_auto({
                 "source": "Local Spectral Gatekeeper (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "invalid_specimen",
@@ -1104,8 +1126,8 @@ def detect_disease(
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE["invalid_specimen"],
-            })
-        return _finalize_offline({
+            }, neural_non_plant_ok=False)
+        return _maybe_escalate_auto({
             "source": "Local Edge Inference (Offline)",
             "lighting_condition": lighting,
             "disease_key": "uncertain",
@@ -1115,7 +1137,7 @@ def detect_disease(
             "multi_detections": [],
             "top_candidates": [],
             "data": KNOWLEDGE_BASE["uncertain"],
-        })
+        }, neural_non_plant_ok=False)
 
     # Run 5-view TTA + 4-quadrant multi-region patch scanning!
     try:
@@ -1154,7 +1176,7 @@ def detect_disease(
             "Non_Plant" not in top_class and non_plant_prob < 0.25 and top_conf >= 55.0
         )
         if non_plant_prob >= 0.58 or (plant_ratio < 0.12 and healthy_prob < 0.35 and not neural_is_confident_paddy):
-            return _finalize_offline({
+            return _maybe_escalate_auto({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "invalid_specimen",
@@ -1164,12 +1186,12 @@ def detect_disease(
                 "multi_detections": [],
                 "top_candidates": [],
                 "data": KNOWLEDGE_BASE["invalid_specimen"],
-            })
+            }, neural_non_plant_ok=(non_plant_prob >= 0.58))
 
         # STAGE 2A: Healthy crop detection (trust neural Healthy class — never override an infected detection!)
         if "Healthy" in top_class and top_conf >= 42.0:
             h_conf = round(max(healthy_prob * 100.0, top_conf), 2)
-            return _finalize_offline({
+            return _maybe_escalate_auto({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "healthy",
@@ -1222,7 +1244,7 @@ def detect_disease(
         # do NOT fake certainty — show Uncertain WITH top differential matches so farmer can still review!
         CONFIDENCE_THRESHOLD = 48.0
         if top_conf < CONFIDENCE_THRESHOLD and not multi_dets_rich:
-            return _finalize_offline({
+            return _maybe_escalate_auto({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
                 "disease_key": "uncertain",
@@ -1239,7 +1261,7 @@ def detect_disease(
             top_conf = multi_dets_rich[0]["confidence"]
 
         kb_entry = KNOWLEDGE_BASE.get(detected_key, KNOWLEDGE_BASE["uncertain"])
-        return _finalize_offline({
+        return _maybe_escalate_auto({
             "source": f"Local {arch_label} Dual-Head TTA (Offline)",
             "lighting_condition": lighting,
             "disease_key": detected_key,
@@ -1551,7 +1573,7 @@ def main():
             format_func=lambda m: mode_labels[m],
             key="connectivity_mode_selector",
             help=(
-                "Auto: Tries Google Gemini API first and automatically switches to Local Offline AI if the API fails. "
+                "Auto: Runs verified 90.6% Local AI first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes). "
                 "Online: Uses Google Gemini API only (no silent offline fallback). "
                 "Offline: Uses Local EfficientNet-B0 Dual-Head TTA model only (no API calls)."
             ),
@@ -1761,7 +1783,7 @@ def main():
     if image_file:
         img_bytes = image_file.getvalue()
         img_hash = hashlib.md5(img_bytes).hexdigest()[:12]
-        pil_img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+        pil_img = ImageOps.exif_transpose(Image.open(io.BytesIO(img_bytes))).convert("RGB")
 
         col_thumb, col_clear = st.columns([2.2, 1.8])
         with col_thumb:
