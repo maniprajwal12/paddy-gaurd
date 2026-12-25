@@ -56,11 +56,12 @@ ARCH = "efficientnet_b0"
 IMG_SIZE = 224
 BATCH_SIZE = 48
 MIN_CLASS_SAMPLES = 30
-MAX_TRAIN_PER_CLASS = 650
+MAX_TRAIN_PER_CLASS = 820
 P1_HEAD_EPOCHS = 24
 P2_FINETUNE_EPOCHS = 6
-P2_SAMPLES_PER_EPOCH = 3200
-CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_18cls_cache.pt"
+P2_SAMPLES_PER_EPOCH = 3600
+TRAIN_ONLY_PREFIXES = ("vnnpk2_",)
+CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_18cls_v2_cache.pt"
 
 
 class AgronomicLightingTransform:
@@ -268,10 +269,15 @@ def load_and_split_dataset(data_dir: str):
             it["label"] = class_to_idx[c]
         rng.shuffle(items)
         n = len(items)
-        # Stratify by source inside class so EVERY source appears proportionally in both Train and Val!
+        # Stratify by source inside class so EVERY real source appears in both Train and Val!
+        # Keep secondary-region crops (TRAIN_ONLY_PREFIXES) strictly in TRAIN ONLY (zero val leakage!).
         by_src = defaultdict(list)
+        train_only_extra = []
         for it in items:
-            by_src[it["src"]].append(it)
+            if any(os.path.basename(it["path"]).startswith(p) for p in TRAIN_ONLY_PREFIXES):
+                train_only_extra.append(it)
+            else:
+                by_src[it["src"]].append(it)
         val_part, train_part = [], []
         for s_name, s_items in sorted(by_src.items()):
             rng.shuffle(s_items)
@@ -282,12 +288,15 @@ def load_and_split_dataset(data_dir: str):
                 train_part.extend(s_items[n_val_s:])
             else:
                 train_part.extend(s_items)
+        train_part.extend(train_only_extra)
         if len(train_part) > MAX_TRAIN_PER_CLASS:
             rng.shuffle(train_part)
             train_part = train_part[:MAX_TRAIN_PER_CLASS]
         val_items.extend(val_part)
         train_items.extend(train_part)
         src_counts = {s: len(v) for s, v in sorted(by_src.items())}
+        if train_only_extra:
+            src_counts["train_only_aspect"] = len(train_only_extra)
         split_stats[c] = {
             "total_unique": n,
             "train": len(train_part),
@@ -501,27 +510,36 @@ def main():
     ce_loss = nn.CrossEntropyLoss(label_smoothing=0.05)
     bce_loss = nn.BCEWithLogitsLoss(pos_weight=pos_w)
 
-    # ---------------- PHASE 1: DUAL-VIEW CACHED FEATURE WARMUP ----------------
+    # ---------------- PHASE 1: TRIPLE-VIEW MULTI-ASPECT CACHED FEATURE WARMUP ----------------
     eval_tf = get_eval_transform(IMG_SIZE)
-    aug_tf = build_train_transform(mild=True)
+    aug_tf_mild = build_train_transform(mild=True)
+    aug_tf_aspect = build_train_transform(mild=False)
     if os.path.exists(CACHE_FILE):
-        print(f"\n--- Phase 1: Loading cached EfficientNet-B0 features from {CACHE_FILE} ---", flush=True)
+        print(f"\n--- Phase 1: Loading cached 3-view features from {CACHE_FILE} ---", flush=True)
         cache = torch.load(CACHE_FILE, map_location="cpu", weights_only=False)
-        tr_f_clean, tr_f_aug, tr_y = cache["tr_f_clean"], cache["tr_f_aug"], cache["tr_y"]
+        tr_f_clean, tr_f_aug, tr_f_aspect, tr_y = cache["tr_f_clean"], cache["tr_f_aug"], cache["tr_f_aspect"], cache["tr_y"]
         va_f_clean, va_y = cache["va_f_clean"], cache["va_y"]
     else:
-        print("\n--- Phase 1: Extracting Dual-View EfficientNet-B0 features (clean + field aug) ---", flush=True)
+        print("\n--- Phase 1: Extracting 3-View Multi-Aspect EfficientNet-B0 features (clean + field angle + night/zoom/glare) ---", flush=True)
         tr_f_clean, tr_y = extract_features(model, train_items, eval_tf, device, desc="train_clean")
-        tr_f_aug, _ = extract_features(model, train_items, aug_tf, device, desc="train_aug")
+        tr_f_aug, _ = extract_features(model, train_items, aug_tf_mild, device, desc="train_angle_zoom")
+        tr_f_aspect, _ = extract_features(model, train_items, aug_tf_aspect, device, desc="train_night_glare_aspect")
         va_f_clean, va_y = extract_features(model, val_items, eval_tf, device, desc="val_clean")
         torch.save(
-            {"tr_f_clean": tr_f_clean, "tr_f_aug": tr_f_aug, "tr_y": tr_y, "va_f_clean": va_f_clean, "va_y": va_y},
+            {
+                "tr_f_clean": tr_f_clean,
+                "tr_f_aug": tr_f_aug,
+                "tr_f_aspect": tr_f_aspect,
+                "tr_y": tr_y,
+                "va_f_clean": va_f_clean,
+                "va_y": va_y,
+            },
             CACHE_FILE,
         )
-        print(f"  Cached features saved to {CACHE_FILE}!", flush=True)
+        print(f"  Cached 3-view features saved to {CACHE_FILE}!", flush=True)
 
-    tr_f_both = torch.cat([tr_f_clean, tr_f_aug], dim=0)
-    tr_y_both = torch.cat([tr_y, tr_y], dim=0)
+    tr_f_both = torch.cat([tr_f_clean, tr_f_aug, tr_f_aspect], dim=0)
+    tr_y_both = torch.cat([tr_y, tr_y, tr_y], dim=0)
 
     w_cls = np.clip(1.0 / np.sqrt(np.maximum(counts, 1.0)), 0.04, 0.35)
     sw_p1 = [float(w_cls[int(lbl)]) for lbl in tr_y_both]
@@ -578,8 +596,8 @@ def main():
         history.append({"phase": 1, "epoch": ep, "train_loss": round(tot / len(tr_f_both), 4), **{k: v for k, v in ev.items() if k not in ("per_cls", "preds")}})
 
     model.load_state_dict(best_state)
-    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_18cls.pth")
-    print(f"  Phase 1 best cached to scratch/p1_best_18cls.pth! sel_score={best_score:.2f}", flush=True)
+    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_18cls_v2.pth")
+    print(f"  Phase 1 best cached to scratch/p1_best_18cls_v2.pth! sel_score={best_score:.2f}", flush=True)
 
     # ---------------- PHASE 2: FULL END-TO-END BN-FROZEN FINE-TUNING (features[5:]) ----------------
     print(f"\n--- Phase 2: End-to-End BN-Frozen Fine-Tuning features[5:] ({P2_FINETUNE_EPOCHS} epochs x {P2_SAMPLES_PER_EPOCH} samples) ---", flush=True)

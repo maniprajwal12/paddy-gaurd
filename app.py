@@ -1147,8 +1147,13 @@ def detect_disease(
             elif "Healthy" in cname:
                 healthy_prob = max(healthy_prob, float(tta_res["avg_cls_probs"][ci]))
 
-        # STAGE 1: Non-plant rejection (neural OR strong spectral absence of foliage!)
-        if non_plant_prob >= 0.58 or (plant_ratio < 0.12 and healthy_prob < 0.35):
+        # STAGE 1: Non-plant rejection (neural OR spectral absence of foliage when neural isn't confident on a paddy disorder)
+        top_class = tta_res["top_class"]
+        top_conf = tta_res["top_confidence"]
+        neural_is_confident_paddy = (
+            "Non_Plant" not in top_class and non_plant_prob < 0.25 and top_conf >= 55.0
+        )
+        if non_plant_prob >= 0.58 or (plant_ratio < 0.12 and healthy_prob < 0.35 and not neural_is_confident_paddy):
             return _finalize_offline({
                 "source": f"Local {arch_label} TTA (Offline)",
                 "lighting_condition": lighting,
@@ -1162,8 +1167,6 @@ def detect_disease(
             })
 
         # STAGE 2A: Healthy crop detection (trust neural Healthy class — never override an infected detection!)
-        top_class = tta_res["top_class"]
-        top_conf = tta_res["top_confidence"]
         if "Healthy" in top_class and top_conf >= 42.0:
             h_conf = round(max(healthy_prob * 100.0, top_conf), 2)
             return _finalize_offline({
@@ -1640,9 +1643,9 @@ def main():
     if st.session_state["scan_result"] is None:
         st.markdown("\n".join([
             '<div class="pg-stat-grid">',
-            '<div class="pg-stat-card"><div class="pg-stat-val">88.6%</div><div class="pg-stat-lbl">Verified Offline Accuracy</div><div class="pg-stat-note">1,036 strictly unseen real-field photos</div></div>',
-            '<div class="pg-stat-card"><div class="pg-stat-val">90.6%</div><div class="pg-stat-lbl">Offline NPK Detection</div><div class="pg-stat-note">Nitrogen, Phosphorus &amp; Potassium</div></div>',
-            '<div class="pg-stat-card"><div class="pg-stat-val">3 Modes</div><div class="pg-stat-lbl">Auto · Online · Offline</div><div class="pg-stat-note">Seamless Gemini API + local backup</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">90.6%</div><div class="pg-stat-lbl">Verified Offline Accuracy</div><div class="pg-stat-note">1,414 strictly unseen real-field photos</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">87.5%</div><div class="pg-stat-lbl">Offline NPK Val (vnnpk)</div><div class="pg-stat-note">93.8% N · 96.9% P · 71.9% K (69.7% w/ IRRI)</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">78.9%</div><div class="pg-stat-lbl">Night / Glare Stress Top-1</div><div class="pg-stat-note">93.9% Top-3 · Auto / Online / Offline</div></div>',
             '</div>',
         ]), unsafe_allow_html=True)
         _render_interactive_symptom_guide(cur_lang)
