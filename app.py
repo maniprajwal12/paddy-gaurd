@@ -300,9 +300,9 @@ UI_STRINGS = {
         "mode_auto": "🔄 Auto Mode (Smart Local + Gemini API)",
         "mode_online": "🌐 Online Mode (Gemini API Only)",
         "mode_offline": "📡 Offline Mode (Local Edge AI Only)",
-        "mode_auto_status": "🔄 Smart Auto Active: Runs verified 88.5% Local AI (1,000/class multi-situation) first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes).",
+        "mode_auto_status": "🔄 Smart Auto Active: Runs verified 90.3% Local EfficientNet-B2 AI (20 classes, 260px) first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes).",
         "mode_online_status": "🟢 Online Mode Active: Uses Google Gemini API only (no silent offline fallback).",
-        "mode_offline_status": "📡 Offline Mode Active: Runs Local EfficientNet-B0 Dual-Head + 5-View TTA + Multi-Region Patch Scan (no API calls).",
+        "mode_offline_status": "📡 Offline Mode Active: Runs Local EfficientNet-B2 Dual-Head (260px) + 5-View TTA + Multi-Region Patch Scan (no API calls).",
         "fallback_notice": "🔄 Gemini API unavailable ({reason}) — automatically switched to Local Offline AI.",
         "online_err_title": "🌐 Gemini API Unavailable",
         "online_err_sub": "Online Mode uses the Google Gemini API only and did not switch to Offline AI.",
@@ -358,9 +358,9 @@ UI_STRINGS = {
         "mode_auto": "🔄 ఆటో మోడ్ (లోకల్ AI + Gemini API)",
         "mode_online": "🌐 ఆన్‌లైన్ మోడ్ (Gemini API మాత్రమే)",
         "mode_offline": "📡 ఆఫ్‌లైన్ మోడ్ (లోకల్ ఎడ్జ్ AI మాత్రమే)",
-        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ప్రధాన రోగాలు & NPK కోసం ముందుగా 88.5% నిర్ధారిత లోకల్ AIని ఉపయోగిస్తుంది; తక్కువ నమ్మకం లేదా అరుదైన పోషక లోపాలకు స్వయంచాలకంగా Google Gemini API (54 తరగతులు)ని అడుగుతుంది.",
+        "mode_auto_status": "🔄 ఆటో మోడ్ సక్రియం: ప్రధాన రోగాలు & NPK కోసం ముందుగా 90.3% నిర్ధారిత లోకల్ EfficientNet-B2 (20 తరగతులు)ని ఉపయోగిస్తుంది; తక్కువ నమ్మకం లేదా అరుదైన పోషక లోపాలకు స్వయంచాలకంగా Google Gemini API (54 తరగతులు)ని అడుగుతుంది.",
         "mode_online_status": "🟢 ఆన్‌లైన్ మోడ్ సక్రియం: కేవలం Google Gemini API మాత్రమే వాడుతుంది (ఆఫ్‌లైన్‌కి స్వయంగా మారదు).",
-        "mode_offline_status": "📡 ఆఫ్‌లైన్ మోడ్ సక్రియం: లోకల్ EfficientNet-B0 AI మోడల్ మాత్రమే పనిచేస్తుంది (API కాల్స్ ఉండవు).",
+        "mode_offline_status": "📡 ఆఫ్‌లైన్ మోడ్ సక్రియం: లోకల్ EfficientNet-B2 (260px) AI మోడల్ మాత్రమే పనిచేస్తుంది (API కాల్స్ ఉండవు).",
         "fallback_notice": "🔄 Gemini API అందుబాటులో లేదు ({reason}) — స్వయంచాలకంగా ఆఫ్‌లైన్ AIకి మారింది.",
         "online_err_title": "🌐 Gemini API అందుబాటులో లేదు",
         "online_err_sub": "ఆన్‌లైన్ మోడ్ కేవలం Google Gemini APIని మాత్రమే ఉపయోగిస్తుంది కాబట్టి ఆఫ్‌లైన్ AIకి మారలేదు.",
@@ -416,9 +416,9 @@ UI_STRINGS = {
         "mode_auto": "🔄 ಆಟೋ ಮೋಡ್ (ಲೋಕಲ್ AI + Gemini API)",
         "mode_online": "🌐 ಆನ್‌ಲೈನ್ ಮೋಡ್ (Gemini API ಮಾತ್ರ)",
         "mode_offline": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ (ಲೋಕಲ್ ಎಡ್ಜ್ AI ಮಾತ್ರ)",
-        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಪ್ರಮುಖ ರೋಗಗಳು & NPK ಗಾಗಿ ಮೊದಲು 88.5% ದೃಢೀಕೃತ ಲೋಕಲ್ AI ಬಳಸುತ್ತದೆ; ಕಡಿಮೆ ವಿಶ್ವಾಸ ಅಥವಾ ಅಪರೂಪದ ಕೊರತೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ Google Gemini API (54 ವರ್ಗಗಳು) ಬಳಸುತ್ತದೆ.",
+        "mode_auto_status": "🔄 ಆಟೋ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಪ್ರಮುಖ ರೋಗಗಳು & NPK ಗಾಗಿ ಮೊದಲು 90.3% ದೃಢೀಕೃತ ಲೋಕಲ್ EfficientNet-B2 (20 ವರ್ಗಗಳು) ಬಳಸುತ್ತದೆ; ಕಡಿಮೆ ವಿಶ್ವಾಸ ಅಥವಾ ಅಪರೂಪದ ಕೊರತೆಗಳಿಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ Google Gemini API (54 ವರ್ಗಗಳು) ಬಳಸುತ್ತದೆ.",
         "mode_online_status": "🟢 ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಕೇವಲ Google Gemini API ಮಾತ್ರ ಬಳಸುತ್ತದೆ (ಆಫ್‌ಲೈನ್‌ಗೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುವುದಿಲ್ಲ).",
-        "mode_offline_status": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಲೋಕಲ್ EfficientNet-B0 AI ಮಾತ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ (API ಕರೆಗಳು ಇರುವುದಿಲ್ಲ).",
+        "mode_offline_status": "📡 ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ: ಲೋಕಲ್ EfficientNet-B2 (260px) AI ಮಾತ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ (API ಕರೆಗಳು ಇರುವುದಿಲ್ಲ).",
         "fallback_notice": "🔄 Gemini API ಲಭ್ಯವಿಲ್ಲ ({reason}) — ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿದೆ.",
         "online_err_title": "🌐 Gemini API ಲಭ್ಯವಿಲ್ಲ",
         "online_err_sub": "ಆನ್‌ಲೈನ್ ಮೋಡ್ ಕೇವಲ Google Gemini APIಯನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತದೆ; ಆಫ್‌ಲೈನ್ AIಗೆ ಬದಲಾಗಿಲ್ಲ.",
@@ -735,7 +735,7 @@ def _predict_with_gemini_vision_detailed(image: Image.Image, api_key: str = None
         if local_hints:
             h_txt = ", ".join(f"{h['disease_key']} ({h['confidence']:.0f}%)" for h in local_hints[:3])
             hint_block = (
-                f"Context from local 18-class AI (low-confidence, non-binding): [{h_txt}]. "
+                f"Context from local 20-class AI (low-confidence, non-binding): [{h_txt}]. "
                 "Consider both those and the 36 rare deficiencies/toxicities not covered locally. "
             )
 
@@ -1584,9 +1584,9 @@ def main():
             format_func=lambda m: mode_labels[m],
             key="connectivity_mode_selector",
             help=(
-                "Auto: Runs verified 88.5% Local AI (1,000/class multi-situation) first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes). "
+                "Auto: Runs verified 90.3% Local EfficientNet-B2 (20 classes, 260px) first for core diseases & NPK; automatically escalates low-confidence or rare disorders to Google Gemini API (54 classes). "
                 "Online: Uses Google Gemini API only (no silent offline fallback). "
-                "Offline: Uses Local EfficientNet-B0 Dual-Head TTA model only (no API calls)."
+                "Offline: Uses Local EfficientNet-B2 Dual-Head TTA model only (no API calls)."
             ),
         )
         use_online_api = conn_mode in ("auto", "online")
@@ -1624,7 +1624,7 @@ def main():
         st.markdown("---")
         st.markdown("### 🌾 Model Coverage (BETA)")
         st.caption(
-            "• **Offline Local AI (18 verified real-field classes):** Healthy, Rice Blast, Brown Spot, Sheath Blight, "
+            "• **Offline Local AI (20 verified real-field classes, EfficientNet-B2 260px):** Healthy, Rice Blast, Brown Spot, Sheath Blight, **False Smut, Bakanae**, "
             "Narrow Brown Spot, Leaf Smut, BLB, Bacterial Leaf Streak, Bacterial Panicle Blight, Rice Tungro, "
             "**Nitrogen / Phosphorus / Potassium Deficiencies**, Leaf Scald, Dead Heart, Downy Mildew, Rice Hispa + Non-Plant Guard\n"
             "• **Online Gemini API & Beta Feedback (All 54 classes):** Secondary/Micronutrient deficiencies (S, Ca, Mg, Zn, Fe, B, Mn, Cu, Mo, Cl, Ni, Si), "
@@ -1640,7 +1640,7 @@ def main():
             f'<h1>{T["title"]}</h1>',
             f'<p>{T["subtitle"]}</p>',
             '<div class="pg-hero-pills">',
-            '<span class="pg-chip pg-chip-gold">⚡ 18 Offline AI Classes (incl. NPK)</span>',
+            '<span class="pg-chip pg-chip-gold">⚡ 20 Offline AI Classes (B2 · incl. NPK)</span>',
             '<span class="pg-chip">✨ 54 Gemini API Classes</span>',
             '<span class="pg-chip">🎥 Multi-Angle Video</span>',
             '<span class="pg-chip">🌙 Day &amp; Night Vision</span>',
@@ -1676,9 +1676,9 @@ def main():
     if st.session_state["scan_result"] is None:
         st.markdown("\n".join([
             '<div class="pg-stat-grid">',
-            '<div class="pg-stat-card"><div class="pg-stat-val">88.5%</div><div class="pg-stat-lbl">dHash-Clean Offline Top-1</div><div class="pg-stat-note">97.6% Top-3 · 1,446 leak-free unseen photos</div></div>',
-            '<div class="pg-stat-card"><div class="pg-stat-val">82.3%</div><div class="pg-stat-lbl">Offline NPK Val (vnnpk)</div><div class="pg-stat-note">78.1% N · 90.6% P · 78.1% K (75.8% w/ IRRI)</div></div>',
-            '<div class="pg-stat-card"><div class="pg-stat-val">18,000</div><div class="pg-stat-lbl">Multi-Situation Training</div><div class="pg-stat-note">1,000/class × 6 situations · Smart Auto + Gemini</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">90.3%</div><div class="pg-stat-lbl">dHash-Clean Offline Top-1</div><div class="pg-stat-note">97.5% Top-3 · 1,571 leak-free unseen photos</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">82.3%</div><div class="pg-stat-lbl">Offline NPK Val (vnnpk)</div><div class="pg-stat-note">81.3% N · 87.5% P · 78.1% K (75.8% w/ IRRI)</div></div>',
+            '<div class="pg-stat-card"><div class="pg-stat-val">26,000</div><div class="pg-stat-lbl">Multi-Situation Training</div><div class="pg-stat-note">20 classes × 1,300 · EfficientNet-B2 (260px)</div></div>',
             '</div>',
         ]), unsafe_allow_html=True)
         _render_interactive_symptom_guide(cur_lang)

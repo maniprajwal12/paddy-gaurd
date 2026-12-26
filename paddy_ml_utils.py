@@ -149,6 +149,12 @@ def build_dual_head_model(num_classes: int, arch: str = "efficientnet_b0", pretr
                 self.features = base.features
                 self.pool = base.avgpool
                 feat_dim = base.classifier[1].in_features
+            elif backbone_name == "efficientnet_b2":
+                w = models.EfficientNet_B2_Weights.DEFAULT if use_pretrained else None
+                base = models.efficientnet_b2(weights=w)
+                self.features = base.features
+                self.pool = base.avgpool
+                feat_dim = base.classifier[1].in_features
             elif backbone_name == "mobilenet_v3_large":
                 w = models.MobileNet_V3_Large_Weights.DEFAULT if use_pretrained else None
                 base = models.mobilenet_v3_large(weights=w)

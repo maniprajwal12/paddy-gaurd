@@ -52,17 +52,17 @@ torch.manual_seed(SEED)
 torch.set_num_threads(12)
 
 DATA_DIR = r"C:\Users\likit\.gemini\antigravity\scratch\paddy_clean_dataset"
-ARCH = "efficientnet_b0"
-IMG_SIZE = 224
-BATCH_SIZE = 48
+ARCH = "efficientnet_b2"
+IMG_SIZE = 260
+BATCH_SIZE = 32
 MIN_CLASS_SAMPLES = 30
 MAX_TRAIN_PER_CLASS = 1000
-TARGET_VIEWS_PER_CLASS = 1000
-P1_HEAD_EPOCHS = 30
+TARGET_VIEWS_PER_CLASS = 1300
+P1_HEAD_EPOCHS = 32
 P2_FINETUNE_EPOCHS = 6
-P2_SAMPLES_PER_EPOCH = 3600
+P2_SAMPLES_PER_EPOCH = 3200
 TRAIN_ONLY_PREFIXES = ("vnnpk2_",)
-CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_18cls_1000pc_cache.pt"
+CACHE_FILE = r"C:\Users\likit\.gemini\antigravity\scratch\p1_features_20cls_b2_cache.pt"
 
 
 def build_situation_transform(situation: str):
@@ -646,13 +646,22 @@ def main():
             t_c = time.time()
             pool = list(by_cls_tr[c_idx])
             rng_p1.shuffle(pool)
-            # First pass uses EVERY unique real image (up to TARGET_VIEWS_PER_CLASS) balanced across 6 situations;
-            # remaining slots cycle evenly across unique images with fresh situation transforms!
+            # PASS 1 (FIX!): EVERY single unique real training image ALWAYS gets a clean_daylight vector!
             sit_items = defaultdict(list)
-            for slot in range(TARGET_VIEWS_PER_CLASS):
+            sit_items["clean_daylight"].extend(pool)
+            # PASS 2: Fill remaining slots up to TARGET_VIEWS_PER_CLASS (1,300/class) evenly across ALL 5
+            # non-clean situations (guarantees harsh_midday_glare, night/flash, angle/zoom, shade/blur, dusk/crop!).
+            aug_sits = [
+                "angle_flip_zoom",
+                "night_low_light",
+                "harsh_midday_glare",
+                "shade_overcast_blur",
+                "wide_aspect_color",
+            ]
+            n_extra = max(len(aug_sits) * 50, TARGET_VIEWS_PER_CLASS - len(pool))
+            for slot in range(n_extra):
+                sit = aug_sits[slot % len(aug_sits)]
                 it = pool[slot % len(pool)]
-                # Guarantee first occurrence of every real image gets clean daylight if enough slots
-                sit = situations[0] if (slot < len(pool) and slot % 3 == 0) else situations[slot % len(situations)]
                 sit_items[sit].append(it)
             c_feats = []
             for sit in situations:
@@ -664,7 +673,7 @@ def main():
             cf = torch.cat(c_feats, dim=0)
             feats_all.append(cf)
             ys_all.append(torch.full((cf.size(0),), c_idx, dtype=torch.long))
-            print(f"  [Class {c_idx:02d}/{num_classes-1}] {classes[c_idx][:30]:30s} | real_unique={len(pool):4d} -> {cf.size(0)} vectors ({time.time()-t_c:.1f}s)", flush=True)
+            print(f"  [Class {c_idx:02d}/{num_classes-1}] {classes[c_idx][:30]:30s} | real_unique={len(pool):4d} clean + {n_extra:4d} aug (5 sits) -> {cf.size(0)} vectors ({time.time()-t_c:.1f}s)", flush=True)
 
         tr_f_both = torch.cat(feats_all, dim=0)
         tr_y_both = torch.cat(ys_all, dim=0)
@@ -726,11 +735,11 @@ def main():
         history.append({"phase": 1, "epoch": ep, "train_loss": round(tot / len(tr_f_both), 4), **{k: v for k, v in ev.items() if k not in ("per_cls", "preds")}})
 
     model.load_state_dict(best_state)
-    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_18cls_1000pc.pth")
-    print(f"  Phase 1 best cached to scratch/p1_best_18cls_1000pc.pth! sel_score={best_score:.2f}", flush=True)
+    torch.save(best_state, r"C:\Users\likit\.gemini\antigravity\scratch\p1_best_20cls_b2.pth")
+    print(f"  Phase 1 best cached to scratch/p1_best_20cls_b2.pth! sel_score={best_score:.2f}", flush=True)
 
-    # ---------------- PHASE 2: FULL END-TO-END BN-FROZEN FINE-TUNING (features[5:]) ----------------
-    print(f"\n--- Phase 2: End-to-End BN-Frozen Fine-Tuning features[5:] ({P2_FINETUNE_EPOCHS} epochs x {P2_SAMPLES_PER_EPOCH} samples) ---", flush=True)
+    # ---------------- PHASE 2: GENTLE END-TO-END BN-FROZEN FINE-TUNING (features[5:]) ----------------
+    print(f"\n--- Phase 2: Gentle End-to-End BN-Frozen Fine-Tuning features[5:] ({P2_FINETUNE_EPOCHS} epochs x {P2_SAMPLES_PER_EPOCH} samples) ---", flush=True)
     for i, block in enumerate(model.features):
         req = (i >= 5)
         for p in block.parameters():
@@ -742,14 +751,15 @@ def main():
 
     sw_p2 = [float(w_cls[it["label"]]) for it in train_items]
     train_ds = PaddyTrainDataset(train_items, num_classes, build_train_transform(mild=False), composite_prob=0.14)
-    val_loader = DataLoader(PaddyEvalDataset(val_items, eval_tf), batch_size=48, shuffle=False, num_workers=0)
-    stress_loader = DataLoader(PaddyEvalDataset(val_items, build_stress_eval_transform()), batch_size=48, shuffle=False, num_workers=0)
+    val_loader = DataLoader(PaddyEvalDataset(val_items, eval_tf), batch_size=32, shuffle=False, num_workers=0)
+    stress_loader = DataLoader(PaddyEvalDataset(val_items, build_stress_eval_transform()), batch_size=32, shuffle=False, num_workers=0)
 
+    # Gentle LRs prevent shocking the converged Phase 1 neck (earlier 2.8e-4 caused loss spike 0.51 -> 1.21!)
     opt2 = torch.optim.AdamW([
-        {"params": [p for i, b in enumerate(model.features) if i >= 5 for p in b.parameters() if p.requires_grad], "lr": 1.0e-4, "weight_decay": 1e-4},
-        {"params": list(model.neck.parameters()) + list(model.head_cls.parameters()) + list(model.head_multi.parameters()), "lr": 2.8e-4, "weight_decay": 2e-4},
+        {"params": [p for i, b in enumerate(model.features) if i >= 5 for p in b.parameters() if p.requires_grad], "lr": 3.5e-5, "weight_decay": 1e-4},
+        {"params": list(model.neck.parameters()) + list(model.head_cls.parameters()) + list(model.head_multi.parameters()), "lr": 8.0e-5, "weight_decay": 2e-4},
     ])
-    sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=P2_FINETUNE_EPOCHS, eta_min=1.0e-5)
+    sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=P2_FINETUNE_EPOCHS, eta_min=5.0e-6)
 
     for ep in range(1, P2_FINETUNE_EPOCHS + 1):
         t0 = time.time()
